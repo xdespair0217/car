@@ -3,20 +3,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>電動車保固與保養規範專屬查詢 | 尚鵬汽車</title>
+    <title>STELLANTIS 電動車專屬作業與定保查詢系統</title>
     <style>
         :root {
-            --bg-main: #0f172a;
-            --bg-card: #1e293b;
-            --bg-card-hover: #273549;
-            --text-primary: #f8fafc;
-            --text-secondary: #94a3b8;
-            --accent-blue: #38bdf8;
-            --accent-amber: #f59e0b;
-            --accent-green: #10b981;
-            --accent-purple: #a78bfa;
-            --border-color: #334155;
-            --table-header: #0284c7;
+            --header-bg: #1e293b;
+            --header-border: #334155;
+            --body-bg: #f1f5f9;
+            --card-bg: #ffffff;
+            --dark-panel-bg: #111827;
+            --dark-card-bg: #1f2937;
+            --text-dark: #0f172a;
+            --text-muted: #64748b;
+            --border-light: #e2e8f0;
+            --brand-orange: #f97316;
+            --brand-orange-hover: #ea580c;
+            --brand-blue: #2563eb;
+            --brand-cyan: #0891b2;
+            --brand-green: #10b981;
+            --brand-amber: #f59e0b;
         }
 
         * {
@@ -27,223 +31,91 @@
         }
 
         body {
-            background-color: var(--bg-main);
-            color: var(--text-primary);
-            line-height: 1.6;
-            padding-bottom: 40px;
+            background-color: var(--body-bg);
+            color: var(--text-dark);
+            line-height: 1.5;
+            padding-bottom: 48px;
         }
 
-        /* Header */
-        header {
-            background: linear-gradient(135deg, #0284c7 0%, #1e3a8a 100%);
-            padding: 24px 20px;
-            text-align: center;
-            border-bottom: 2px solid var(--accent-blue);
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-        }
-
-        header h1 {
-            font-size: 1.6rem;
-            letter-spacing: 1px;
-            margin-bottom: 6px;
-        }
-
-        header p {
-            font-size: 0.9rem;
-            color: #e0f2fe;
-        }
-
-        .container {
-            max-width: 1100px;
-            margin: 0 auto;
-            padding: 20px 16px;
-        }
-
-        /* 公告提醒橫幅 */
-        .notice-banner {
-            background-color: rgba(245, 158, 11, 0.12);
-            border: 1px solid var(--accent-amber);
-            border-left: 5px solid var(--accent-amber);
-            border-radius: 8px;
-            padding: 16px 20px;
-            margin-bottom: 24px;
-        }
-
-        .notice-banner h2 {
-            color: var(--accent-amber);
-            font-size: 1.1rem;
-            margin-bottom: 8px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .notice-banner ul {
-            list-style: none;
-            padding-left: 4px;
-        }
-
-        .notice-banner li {
-            margin-bottom: 4px;
-            font-size: 0.95rem;
-        }
-
-        .notice-banner li strong {
-            color: #fcd34d;
-        }
-
-        /* 導覽分頁 Tabs */
-        .tabs {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 8px;
-            margin-bottom: 24px;
-        }
-
-        .tab-btn {
-            background-color: var(--bg-card);
-            color: var(--text-secondary);
-            border: 1px solid var(--border-color);
-            padding: 12px 8px;
-            border-radius: 8px;
-            font-size: 0.95rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            text-align: center;
-        }
-
-        .tab-btn:hover {
-            background-color: var(--bg-card-hover);
-            color: var(--text-primary);
-        }
-
-        .tab-btn.active {
-            background-color: var(--table-header);
+        /* 頂部深色導覽列 */
+        .top-navbar {
+            background-color: var(--header-bg);
             color: #ffffff;
-            border-color: var(--accent-blue);
-            box-shadow: 0 2px 8px rgba(56, 189, 248, 0.3);
-        }
-
-        .tab-content {
-            display: none;
-            animation: fadeIn 0.25s ease;
-        }
-
-        .tab-content.active {
-            display: block;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(4px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        /* 卡片設計 */
-        .card {
-            background-color: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: 10px;
-            padding: 20px;
-            margin-bottom: 20px;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
-        }
-
-        .card-header {
+            padding: 14px 24px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            border-bottom: 1px solid var(--border-color);
-            padding-bottom: 12px;
-            margin-bottom: 16px;
             flex-wrap: wrap;
-            gap: 8px;
+            gap: 14px;
+            border-bottom: 3px solid var(--brand-orange);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
         }
 
-        .card-title {
+        .brand-area {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .brand-icon {
+            width: 42px;
+            height: 42px;
+            background: linear-gradient(135deg, #f97316, #ea580c);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            box-shadow: 0 2px 8px rgba(249, 115, 22, 0.4);
+        }
+
+        .brand-meta {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.78rem;
+            margin-bottom: 2px;
+        }
+
+        .brand-tag {
+            color: #fb923c;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .date-pill {
+            background-color: #334155;
+            color: #cbd5e1;
+            padding: 1px 8px;
+            border-radius: 99px;
+            font-size: 0.75rem;
+        }
+
+        .brand-title {
             font-size: 1.15rem;
             font-weight: 700;
-            color: var(--accent-blue);
+            letter-spacing: 0.3px;
         }
 
-        .badge {
-            padding: 4px 10px;
-            border-radius: 20px;
-            font-size: 0.8rem;
+        /* 右上角工具按鈕列 */
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            border: 1px solid #475569;
+            background-color: #334155;
+            color: #f8fafc;
+            padding: 7px 12px;
+            border-radius: 6px;
+            font-size: 0.82rem;
             font-weight: 600;
-        }
-
-        .badge-green { background: rgba(16, 185, 129, 0.2); color: #34d399; border: 1px solid #10b981; }
-        .badge-amber { background: rgba(245, 158, 11, 0.2); color: #fbbf24; border: 1px solid #f59e0b; }
-        .badge-blue { background: rgba(56, 189, 248, 0.2); color: #38bdf8; border: 1px solid #0284c7; }
-
-        /* 保固規則網格 */
-        .warranty-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 16px;
-        }
-
-        .warranty-box {
-            background-color: rgba(15, 23, 42, 0.6);
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
-            padding: 16px;
-        }
-
-        .warranty-box h4 {
-            color: var(--accent-amber);
-            margin-bottom: 8px;
-            font-size: 1rem;
-        }
-
-        .warranty-highlight {
-            font-size: 1.35rem;
-            font-weight: 700;
-            color: var(--accent-green);
-            margin: 6px 0;
-        }
-
-        /* 表格樣式 */
-        .table-wrapper {
-            overflow-x: auto;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            font-size: 0.92rem;
-            min-width: 600px;
-        }
-
-        th {
-            background-color: #0369a1;
-            color: #ffffff;
-            text-align: left;
-            padding: 10px 12px;
-            font-weight: 600;
-        }
-
-        td {
-            padding: 10px 12px;
-            border-bottom: 1px solid var(--border-color);
-        }
-
-        tr:hover td {
-            background-color: rgba(255, 255, 255, 0.03);
-        }
-
-        .text-right { text-align: right; }
-        .text-center { text-align: center; }
-
-        /* 料號複製按鈕 */
-        .part-code {
-            font-family: "Consolas", "Monaco", monospace;
-            background-color: #0f172a;
-            color: #38bdf8;
-            padding: 4px 8px;
-            border-radius: 4px;
-            border: 1px solid #334155;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
@@ -251,606 +123,1416 @@
             transition: all 0.15s;
         }
 
-        .part-code:hover {
-            border-color: var(--accent-blue);
-            background-color: #1e293b;
+        .nav-btn:hover { background-color: #475569; }
+        .nav-btn-green { background-color: #059669; border-color: #10b981; }
+        .nav-btn-green:hover { background-color: #047857; }
+        .nav-btn-blue { background-color: #0284c7; border-color: #38bdf8; }
+        .nav-btn-blue:hover { background-color: #0369a1; }
+
+        /* 模式切換開關 */
+        .mode-switch {
+            display: inline-flex;
+            background-color: #0f172a;
+            border-radius: 6px;
+            padding: 3px;
+            border: 1px solid #334155;
         }
 
-        /* 套餐底部小計列 */
-        .pkg-summary {
+        .mode-btn {
+            border: none;
+            background: transparent;
+            color: #94a3b8;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .mode-btn.active {
+            background-color: var(--brand-orange);
+            color: #ffffff;
+        }
+
+        /* 主版面雙欄網格 */
+        .main-layout {
+            max-width: 1400px;
+            margin: 20px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 1fr 370px;
+            gap: 20px;
+            align-items: start;
+        }
+
+        .left-column {
             display: flex;
-            justify-content: flex-end;
-            gap: 16px;
-            margin-top: 12px;
-            padding: 10px 14px;
-            background-color: rgba(15, 23, 42, 0.7);
-            border-radius: 6px;
-            font-size: 0.95rem;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        /* 通用白色卡片 */
+        .white-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-light);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+
+        /* 深色高亮專區（比照四品牌隨身包區塊） */
+        .dark-highlight-card {
+            background-color: var(--dark-panel-bg);
+            color: #ffffff;
+            border-radius: 12px;
+            padding: 18px 20px;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);
+        }
+
+        .dark-card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
             flex-wrap: wrap;
+            gap: 8px;
         }
 
-        .pkg-summary span strong {
-            color: var(--accent-amber);
+        .orange-pill-badge {
+            background-color: var(--brand-orange);
+            color: #ffffff;
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 4px;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
         }
 
-        .pkg-total {
-            color: var(--accent-green) !important;
-            font-size: 1.05rem;
+        .dark-subtext {
+            color: #94a3b8;
+            font-size: 0.82rem;
+            margin-left: 8px;
         }
 
-        /* 知識補充區塊 */
-        .tip-box {
-            background-color: rgba(56, 189, 248, 0.08);
-            border-left: 4px solid var(--accent-blue);
-            padding: 14px 16px;
+        .copy-notice-btn {
+            background-color: #1e293b;
+            color: #38bdf8;
+            border: 1px solid #334155;
+            padding: 5px 10px;
             border-radius: 6px;
-            margin-top: 16px;
-            font-size: 0.92rem;
+            font-size: 0.8rem;
+            cursor: pointer;
+            font-weight: 600;
         }
 
-        .tip-box h4 {
-            color: var(--accent-blue);
+        .copy-notice-btn:hover { background-color: #334155; }
+
+        /* 保固核心規則三格卡片 */
+        .warranty-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+
+        .w-item {
+            background-color: var(--dark-card-bg);
+            border-radius: 8px;
+            padding: 14px;
+            border: 1px solid #374151;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .w-item.blue-border { border-left: 4px solid #3b82f6; }
+        .w-item.cyan-border { border-left: 4px solid #06b6d4; }
+        .w-item.amber-border { border-left: 4px solid #f59e0b; }
+
+        .w-label {
+            font-size: 0.8rem;
+            color: #9ca3af;
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .w-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+        .w-value {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: #ffffff;
+            letter-spacing: 0.3px;
+            margin: 2px 0;
+        }
+        .w-note { font-size: 0.75rem; color: #9ca3af; }
+
+        /* 6宮格快速導覽篩選卡片（比照 01~06 卡片列） */
+        .quick-nav-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 10px;
+        }
+
+        .q-card {
+            background-color: #ffffff;
+            border: 1px solid var(--border-light);
+            border-radius: 10px;
+            padding: 12px;
+            cursor: pointer;
+            transition: all 0.15s;
+            position: relative;
+        }
+
+        .q-card:hover {
+            border-color: var(--brand-orange);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+        }
+
+        .q-card.active {
+            border: 2px solid var(--brand-orange);
+            background-color: #fff7ed;
+        }
+
+        .q-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
             margin-bottom: 6px;
         }
 
-        .tip-box ul {
-            padding-left: 20px;
+        .q-num {
+            font-size: 0.78rem;
+            font-weight: 800;
+            color: var(--brand-orange);
         }
 
-        /* Toast 提示 */
-        #toast {
-            visibility: hidden;
-            min-width: 220px;
-            background-color: var(--accent-green);
-            color: #0f172a;
+        .q-tag {
+            font-size: 0.7rem;
             font-weight: 700;
-            text-align: center;
+            padding: 2px 6px;
+            border-radius: 4px;
+            background-color: #ffedd5;
+            color: #c2410c;
+        }
+
+        .q-tag.green { background-color: #d1fae5; color: #047857; }
+        .q-tag.blue { background-color: #dbeafe; color: #1d4ed8; }
+
+        .q-title {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 2px;
+        }
+
+        .q-desc {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        /* 宣導主軸區塊 */
+        .section-header-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+        }
+
+        .dark-badge {
+            background-color: #1e293b;
+            color: #ffffff;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 4px;
+        }
+
+        .brand-list-text {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--brand-orange);
+            letter-spacing: 0.5px;
+        }
+
+        .headline-title {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--text-dark);
+            margin-bottom: 12px;
+        }
+
+        .script-btn {
+            background-color: #1e293b;
+            color: #ffffff;
+            border: none;
+            padding: 7px 14px;
+            border-radius: 6px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 14px;
+        }
+
+        .script-btn:hover { background-color: #334155; }
+
+        .summary-box {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
             border-radius: 8px;
             padding: 12px 16px;
+            font-size: 0.88rem;
+            color: #334155;
+            margin-bottom: 14px;
+        }
+
+        .three-col-notes {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+
+        .note-box {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 12px;
+        }
+
+        .note-box h4 {
+            font-size: 0.88rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .num-circle {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            color: #fff;
+            font-size: 0.72rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+
+        .note-box p {
+            font-size: 0.8rem;
+            color: #475569;
+        }
+
+        /* 套餐明細區塊 */
+        .pkg-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border-light);
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .pkg-title-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .pkg-km-badge {
+            background-color: #0f172a;
+            color: #ffffff;
+            font-weight: 800;
+            font-size: 0.85rem;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+
+        .add-pkg-btn {
+            background-color: var(--brand-orange);
+            color: #ffffff;
+            border: none;
+            padding: 7px 14px;
+            border-radius: 6px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+
+        .add-pkg-btn:hover { background-color: var(--brand-orange-hover); }
+
+        .table-responsive { overflow-x: auto; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.86rem;
+        }
+
+        th {
+            background-color: #f8fafc;
+            color: #475569;
+            font-weight: 700;
+            text-align: left;
+            padding: 9px 10px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        td {
+            padding: 9px 10px;
+            border-bottom: 1px solid #f1f5f9;
+            vertical-align: middle;
+        }
+
+        tr:hover td { background-color: #f8fafc; }
+
+        .part-pill {
+            font-family: "Consolas", monospace;
+            background-color: #eff6ff;
+            color: #1d4ed8;
+            border: 1px solid #bfdbfe;
+            padding: 3px 7px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .part-pill:hover { background-color: #dbeafe; }
+
+        .add-row-btn {
+            background-color: #fff7ed;
+            color: var(--brand-orange);
+            border: 1px solid #fed7aa;
+            padding: 4px 9px;
+            border-radius: 5px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .add-row-btn:hover {
+            background-color: var(--brand-orange);
+            color: #ffffff;
+        }
+
+        /* 廠內管理模式專屬欄位 */
+        body.reception-mode .internal-only {
+            display: none;
+        }
+
+        .stock-badge {
+            background-color: #ecfdf5;
+            color: #047857;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 700;
+            font-size: 0.78rem;
+        }
+
+        /* 規格與充電對照區塊 */
+        .spec-tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        .spec-tab-btn {
+            padding: 7px 14px;
+            border-radius: 6px;
+            border: 1px solid #cbd5e1;
+            background-color: #f8fafc;
+            color: #475569;
+            font-weight: 700;
+            font-size: 0.84rem;
+            cursor: pointer;
+        }
+
+        .spec-tab-btn.active {
+            background-color: #1e293b;
+            color: #ffffff;
+            border-color: #1e293b;
+        }
+
+        .spec-panel { display: none; }
+        .spec-panel.active { display: block; }
+
+        /* 右側固定試算與報價面板 */
+        .right-sidebar {
+            position: sticky;
+            top: 84px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .calc-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .calc-title {
+            font-size: 1rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .clear-btn {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            cursor: pointer;
+            text-decoration: underline;
+        }
+
+        .clear-btn:hover { color: #ef4444; }
+
+        /* 試算深色總額看板 */
+        .calc-dark-box {
+            background-color: var(--dark-panel-bg);
+            color: #ffffff;
+            border-radius: 10px;
+            padding: 16px;
+            margin-bottom: 14px;
+        }
+
+        .calc-total-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 10px;
+        }
+
+        .calc-total-label { font-size: 0.85rem; color: #94a3b8; }
+        .calc-total-amount { font-size: 1.65rem; font-weight: 800; color: #ffffff; }
+
+        .calc-sub-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            color: #cbd5e1;
+            padding-top: 8px;
+            border-top: 1px solid #334155;
+        }
+
+        /* 已選明細列表 */
+        .selected-list {
+            max-height: 250px;
+            overflow-y: auto;
+            border: 1px dashed #cbd5e1;
+            border-radius: 8px;
+            padding: 10px;
+            background-color: #f8fafc;
+            margin-bottom: 14px;
+            min-height: 90px;
+        }
+
+        .empty-hint {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            padding: 18px 8px;
+        }
+
+        .sel-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 7px 10px;
+            margin-bottom: 6px;
+            font-size: 0.82rem;
+        }
+
+        .sel-item-info { flex: 1; padding-right: 8px; }
+        .sel-item-name { font-weight: 700; color: var(--text-dark); }
+        .sel-item-code { font-size: 0.74rem; color: var(--text-muted); font-family: monospace; }
+        .sel-item-price { font-weight: 700; color: var(--brand-orange); margin-right: 8px; }
+        .del-item-btn {
+            background: #fee2e2;
+            color: #dc2626;
+            border: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 700;
+        }
+
+        /* 右側深色料號速複製區 */
+        .quick-part-dark {
+            background-color: var(--dark-panel-bg);
+            color: #ffffff;
+            border-radius: 10px;
+            padding: 14px;
+            margin-bottom: 14px;
+        }
+
+        .qp-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            font-size: 0.8rem;
+        }
+
+        .qp-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .qp-box {
+            background-color: var(--dark-card-bg);
+            border: 1px solid #374151;
+            border-radius: 6px;
+            padding: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .qp-name { font-size: 0.72rem; color: #9ca3af; }
+        .qp-code { font-size: 0.78rem; font-weight: 700; font-family: monospace; color: #ffffff; }
+
+        .qp-copy-btn {
+            background-color: #2563eb;
+            color: #ffffff;
+            border: none;
+            padding: 4px 7px;
+            border-radius: 4px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .qp-copy-btn.cyan { background-color: #0891b2; }
+        .qp-copy-btn.amber { background-color: #d97706; }
+        .qp-copy-btn.green { background-color: #059669; }
+
+        /* 橘色大按鈕 */
+        .big-orange-btn {
+            width: 100%;
+            background-color: var(--brand-orange);
+            color: #ffffff;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 0.92rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 3px 8px rgba(249, 115, 22, 0.35);
+            transition: background 0.15s;
+        }
+
+        .big-orange-btn:hover { background-color: var(--brand-orange-hover); }
+
+        .sub-outline-btn {
+            width: 100%;
+            background-color: #ffffff;
+            color: #334155;
+            border: 1px solid #cbd5e1;
+            padding: 9px;
+            border-radius: 8px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+
+        .sub-outline-btn:hover { background-color: #f8fafc; }
+
+        /* Toast */
+        #toast {
+            visibility: hidden;
+            background-color: #0f172a;
+            color: #ffffff;
+            border: 1px solid var(--brand-orange);
+            padding: 10px 18px;
+            border-radius: 8px;
             position: fixed;
-            z-index: 999;
-            left: 50%;
             bottom: 24px;
+            left: 50%;
             transform: translateX(-50%);
-            box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+            z-index: 999;
+            font-size: 0.88rem;
+            font-weight: 700;
+            box-shadow: 0 6px 16px rgba(0,0,0,0.25);
+        }
+        #toast.show { visibility: visible; }
+
+        @media (max-width: 1100px) {
+            .main-layout { grid-template-columns: 1fr; }
+            .right-sidebar { position: static; }
+            .quick-nav-grid { grid-template-columns: repeat(3, 1fr); }
         }
 
-        #toast.show {
-            visibility: visible;
-            animation: fadein 0.3s, fadeout 0.3s 1.7s;
-        }
-
-        @keyframes fadein { from {bottom: 0; opacity: 0;} to {bottom: 24px; opacity: 1;} }
-        @keyframes fadeout { from {bottom: 24px; opacity: 1;} to {bottom: 0; opacity: 0;} }
-
-        @media (max-width: 640px) {
-            .tabs { grid-template-columns: repeat(2, 1fr); }
-            header h1 { font-size: 1.35rem; }
+        @media (max-width: 680px) {
+            .warranty-cards-grid, .three-col-notes { grid-template-columns: 1fr; }
+            .quick-nav-grid { grid-template-columns: repeat(2, 1fr); }
         }
     </style>
 </head>
-<body>
+<body class="reception-mode">
 
-<header>
-    <h1>⚡ 電動車專屬保固與保養規範系統</h1>
-    <p>Peugeot e-2008 / Citroën ë-C4 保固條款・定期保養套餐・充電技術對照</p>
-</header>
-
-<div class="container">
-    <!-- 重點提醒公告 -->
-    <div class="notice-banner">
-        <h2>📢 電動車上市重點提醒規範</h2>
-        <ul>
-            <li>1. <strong>電動車動力電池保固期限：</strong> 8 年或 16 萬公里（視何者先到為準）</li>
-            <li>2. <strong>電動車定期保養週期：</strong> 每 2 萬公里或 12 個月（視何者先到為準）</li>
-            <li>3. <strong>快速操作提示：</strong> 點擊下方保養表中的藍色「料號」即可一鍵複製。</li>
-        </ul>
-    </div>
-
-    <!-- 分頁切換按鈕 -->
-    <div class="tabs">
-        <button class="tab-btn active" onclick="switchTab('tab-warranty', this)">🛡️ 保固規範條款</button>
-        <button class="tab-btn" onclick="switchTab('tab-maint', this)">🔧 定保套餐明細</button>
-        <button class="tab-btn" onclick="switchTab('tab-models', this)">🚗 車型規格對照</button>
-        <button class="tab-btn" onclick="switchTab('tab-charging', this)">🔌 單相 vs 三相充電</button>
-    </div>
-
-    <!-- 分頁 1：保固規範 -->
-    <div id="tab-warranty" class="tab-content active">
-        <div class="card">
-            <div class="card-header">
-                <span class="card-title">電動車及複合動力車保固規範說明</span>
-                <span class="badge badge-blue">保固核對標準</span>
+<!-- 頂部深色導覽列 -->
+<header class="top-navbar">
+    <div class="brand-area">
+        <div class="brand-icon">⚡</div>
+        <div>
+            <div class="brand-meta">
+                <span class="brand-tag">STELLANTIS 寶嘉聯合</span>
+                <span class="date-pill">2026/11/28 更新</span>
             </div>
-            <div class="warranty-grid">
-                <div class="warranty-box">
-                    <h4>🔋 電動車輛 — 動力電池保固</h4>
-                    <div class="warranty-highlight">8 年或 16 萬公里</div>
-                    <p style="color: var(--text-secondary); font-size: 0.9rem;">視何者先到為準，適用純電動車型高壓動力電池組。</p>
-                </div>
-                <div class="warranty-box">
-                    <h4>⚙️ 電動車輛 — 驅動馬達保固</h4>
-                    <div class="warranty-highlight" style="color: var(--accent-blue);">3 年或 10 萬公里</div>
-                    <p style="color: var(--text-secondary); font-size: 0.9rem;">同新車基本保固期限（視何者先到為準）。</p>
-                </div>
-                <div class="warranty-box">
-                    <h4>🔄 複合動力車輛 — 驅動馬達及動力電池</h4>
-                    <div class="warranty-highlight" style="color: var(--accent-amber);">5 年或 10 萬公里</div>
-                    <p style="color: var(--text-secondary); font-size: 0.9rem;">針對複合動力車型提供驅動馬達及動力電池保固（視何者先到為準）。</p>
-                </div>
-            </div>
+            <div class="brand-title">電動車保固規範與定期保養 | 料號與金額即時查詢</div>
         </div>
     </div>
 
-    <!-- 分頁 2：定保套餐明細 -->
-    <div id="tab-maint" class="tab-content">
-        <div class="card">
-            <div class="card-header">
-                <span class="card-title">電動車定期保養套餐明細（參考車型：ë-C4 / VIN: VR7BCZKXCPE017615）</span>
-                <span class="badge badge-green">資料更新：2026/11/28</span>
+    <div class="nav-actions">
+        <button class="nav-btn nav-btn-green" onclick="scrollToSection('sec-maint')">📊 檢視定保套餐</button>
+        <button class="nav-btn nav-btn-blue" onclick="scrollToSection('sec-specs')">📘 充電與車型規格</button>
+        <div class="mode-switch">
+            <button class="mode-btn active" id="btn-reception" onclick="setMode('reception')">對客接待模式</button>
+            <button class="mode-btn" id="btn-internal" onclick="setMode('internal')">廠內管理模式</button>
+        </div>
+    </div>
+</header>
+
+<!-- 主內容雙欄版面 -->
+<div class="main-layout">
+
+    <!-- 左側主區塊 -->
+    <div class="left-column">
+
+        <!-- 深色高亮專區：保固核心規範 -->
+        <div class="dark-highlight-card">
+            <div class="dark-card-top">
+                <div>
+                    <span class="orange-pill-badge">🛡️ 電動車上市核心規範</span>
+                    <span class="dark-subtext">視年限或里程何者先到為準，接待與保固判讀請務必核對</span>
+                </div>
+                <button class="copy-notice-btn" onclick="copyText('【電動車保固與保養規範提醒】\n1. 動力電池保固期限：8年或16萬公里（視何者先到為準）\n2. 驅動馬達保固期限：3年或10萬公里（同新車保固期限）\n3. 定期保養週期：每2萬公里或12個月（視何者先到為準）')">📋 複製主管公告規範</button>
             </div>
 
-            <!-- 1000KM -->
-            <h3 style="color: #34d399; margin: 14px 0 8px; font-size: 1rem;">▸ 1,000 KM 套餐（首次保養）</h3>
-            <div class="table-wrapper">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>屬性</th>
-                            <th>料號（點擊複製）</th>
-                            <th>項目</th>
-                            <th class="text-right">單價</th>
-                            <th class="text-center">數量</th>
-                            <th class="text-center">打折</th>
-                            <th class="text-right">加總</th>
-                            <th>層架</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>工資</td>
-                            <td><span class="part-code" onclick="copyText('98F001-VR7BC')">98F001-VR7BC 📋</span></td>
-                            <td>1千公里 首次保養</td>
-                            <td class="text-right">0</td>
-                            <td class="text-center">0</td>
-                            <td class="text-center">1</td>
-                            <td class="text-right">0</td>
-                            <td>-</td>
-                        </tr>
-                    </tbody>
-                </table>
+            <div class="warranty-cards-grid">
+                <div class="w-item blue-border">
+                    <div class="w-label"><span class="w-dot" style="background:#3b82f6;"></span> 電動車｜動力電池保固</div>
+                    <div class="w-value">8 年或 16 萬公里</div>
+                    <div class="w-note">視何者先到為準（高壓動力電池組）</div>
+                </div>
+                <div class="w-item cyan-border">
+                    <div class="w-label"><span class="w-dot" style="background:#06b6d4;"></span> 電動車｜驅動馬達保固</div>
+                    <div class="w-value">3 年或 10 萬公里</div>
+                    <div class="w-note">同新車基本保固期限（視何者先到為準）</div>
+                </div>
+                <div class="w-item amber-border">
+                    <div class="w-label"><span class="w-dot" style="background:#f59e0b;"></span> 複合動力｜馬達及動力電池</div>
+                    <div class="w-value">5 年或 10 萬公里</div>
+                    <div class="w-note">針對複合動力車型提供（視何者先到為準）</div>
+                </div>
             </div>
-            <div class="pkg-summary">
-                <span>工資：<strong>0</strong></span>
-                <span>零件：<strong>0</strong></span>
-                <span>總數：<strong class="pkg-total">0</strong></span>
+        </div>
+
+        <!-- 6宮格快速導覽列 -->
+        <div class="quick-nav-grid">
+            <div class="q-card active" onclick="filterPkg('ALL', this)">
+                <div class="q-top"><span class="q-num">01 全部套餐</span><span class="q-tag">5 階段</span></div>
+                <div class="q-title">定保總覽</div>
+                <div class="q-desc">1千至8萬公里完整明細</div>
+            </div>
+            <div class="q-card" onclick="filterPkg('1000', this)">
+                <div class="q-top"><span class="q-num">02 首次保養</span><span class="q-tag green">FREE</span></div>
+                <div class="q-title">1,000 KM</div>
+                <div class="q-desc">新車首次安全檢查</div>
+            </div>
+            <div class="q-card" onclick="filterPkg('20000', this)">
+                <div class="q-top"><span class="q-num">03 B級保養</span><span class="q-tag blue">NT$ 3,111</span></div>
+                <div class="q-title">2萬 / 12個月</div>
+                <div class="q-desc">工資 + 活性碳粉塵芯</div>
+            </div>
+            <div class="q-card" onclick="filterPkg('40000', this)">
+                <div class="q-top"><span class="q-num">04 C級保養</span><span class="q-tag">NT$ 8,649</span></div>
+                <div class="q-title">4萬 / 24個月</div>
+                <div class="q-desc">含水箱精(4) + 剎車油(2)</div>
+            </div>
+            <div class="q-card" onclick="filterPkg('60000', this)">
+                <div class="q-top"><span class="q-num">05 B級保養</span><span class="q-tag blue">NT$ 3,111</span></div>
+                <div class="q-title">6萬 / 36個月</div>
+                <div class="q-desc">工資 + 活性碳粉塵芯</div>
+            </div>
+            <div class="q-card" onclick="filterPkg('80000', this)">
+                <div class="q-top"><span class="q-num">06 C級保養</span><span class="q-tag">NT$ 7,037</span></div>
+                <div class="q-title">8萬 / 48個月</div>
+                <div class="q-desc">含油品 + 雙活性碳濾芯</div>
+            </div>
+        </div>
+
+        <!-- 宣導主軸與對客話術區 -->
+        <div class="white-card">
+            <div class="section-header-row">
+                <span class="dark-badge">服務廠接待與保固宣導主軸</span>
+                <span class="brand-list-text">PEUGEOT e-2008 • CITROËN ë-C4 • STELLANTIS eCMP 電動車系</span>
+            </div>
+            <div class="headline-title">「電動車定期保養週期每 2 萬公里或 12 個月 — 動力電池享 8 年或 16 萬公里原廠保固」</div>
+            <button class="script-btn" onclick="copyText('您好！提醒您純電動車的定期保養週期為【每 2 萬公里或 12 個月】（視何者先到為準），按時回廠保養可確保高壓冷卻系統與動力電池維持最佳狀態，並享有原廠動力電池【8 年或 16 萬公里】保固權益。歡迎隨時預約回廠！')">📋 複製 LINE 對客保養提醒文案</button>
+
+            <div class="summary-box">
+                <strong>【作業規範重點】</strong> 為配合電動車上市，各廠接待與技師同仁於車輛進廠時，請協助向車主說明電動車定期保養週期為「每 2 萬公里或 12 個月」，並依里程執行 B 級（2萬/6萬）或 C 級（4萬/8萬）定保套餐，確保水箱冷卻液、剎車油與車室粉塵濾芯按時更換。
+            </div>
+
+            <div class="three-col-notes">
+                <div class="note-box">
+                    <h4><span class="num-circle" style="background:#0284c7;">1</span> 電池與馬達保固區分</h4>
+                    <p>純電車「動力電池」享 8 年或 16 萬公里保固；「驅動馬達」為 3 年或 10 萬公里（同新車保固）；複合動力車型馬達及電池則為 5 年或 10 萬公里。</p>
+                </div>
+                <div class="note-box">
+                    <h4><span class="num-circle" style="background:#f97316;">2</span> 2萬公里長週期定保</h4>
+                    <p>無傳統引擎機油更換需求，定保週期拉長為每 2 萬公里或 12 個月。2萬/6萬公里主要更換活性碳粉塵濾芯；4萬/8萬公里增加水箱精與剎車油更換。</p>
+                </div>
+                <div class="note-box">
+                    <h4><span class="num-circle" style="background:#10b981;">3</span> AC 慢充與 DC 快充說明</h4>
+                    <p>e-2008 與 ë-C4 採用 CCS1 快充（最高支援 100kW，20-80% 約 24-30 分鐘）與 Type 1 單相慢充（標配 7.4kW，充滿約 7.5 小時）。</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 定保套餐明細區 -->
+        <div id="sec-maint" class="left-column">
+
+            <!-- 1000KM -->
+            <div class="white-card pkg-block" data-km="1000">
+                <div class="pkg-card-header">
+                    <div class="pkg-title-group">
+                        <span class="pkg-km-badge">1,000 KM 套餐</span>
+                        <strong>1 千公里 首次保養（參考 VIN: VR7BCZKXCPE017615 / EC4）</strong>
+                    </div>
+                    <button class="add-pkg-btn" onclick="addPackage('1000')">＋ 整套加入右側試算 (NT$ 0)</button>
+                </div>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>屬性</th>
+                                <th>料號（點擊複製）</th>
+                                <th>項目</th>
+                                <th>單價</th>
+                                <th>數量</th>
+                                <th>加總</th>
+                                <th class="internal-only">層架</th>
+                                <th class="internal-only">即時庫存</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>工資</td>
+                                <td><span class="part-pill" onclick="copyText('98F001-VR7BC')">98F001-VR7BC</span></td>
+                                <td>1千公里 首次保養</td>
+                                <td>$0</td>
+                                <td>0</td>
+                                <td><strong>$0</strong></td>
+                                <td class="internal-only">-</td>
+                                <td class="internal-only"><span class="stock-badge">0</span></td>
+                                <td><button class="add-row-btn" onclick="addItem('98F001-VR7BC', '1千公里 首次保養', 0, 'labor')">＋試算</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
             </div>
 
             <!-- 20000KM -->
-            <h3 style="color: #34d399; margin: 22px 0 8px; font-size: 1rem;">▸ 20,000 KM 套餐（2萬公里 / 12個月 B級保養）</h3>
-            <div class="table-wrapper">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>屬性</th>
-                            <th>料號（點擊複製）</th>
-                            <th>項目</th>
-                            <th class="text-right">單價</th>
-                            <th class="text-center">數量</th>
-                            <th class="text-center">打折</th>
-                            <th class="text-right">加總</th>
-                            <th>層架</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>工資</td>
-                            <td><span class="part-code" onclick="copyText('98B020-VR7BC')">98B020-VR7BC 📋</span></td>
-                            <td>2萬公里/12個月 B級保養</td>
-                            <td class="text-right">1,920</td>
-                            <td class="text-center">1</td>
-                            <td class="text-center">1</td>
-                            <td class="text-right">1,920</td>
-                            <td>-</td>
-                        </tr>
-                        <tr>
-                            <td>粉塵芯</td>
-                            <td><span class="part-code" onclick="copyText('9833351080')">9833351080 📋</span></td>
-                            <td>粉塵濾芯—活性碳</td>
-                            <td class="text-right">1,191</td>
-                            <td class="text-center">1</td>
-                            <td class="text-center">1</td>
-                            <td class="text-right">1,191</td>
-                            <td>-</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-            <div class="pkg-summary">
-                <span>工資：<strong>1,920</strong></span>
-                <span>零件：<strong>1,191</strong></span>
-                <span>總數：<strong class="pkg-total">3,111</strong></span>
+            <div class="white-card pkg-block" data-km="20000">
+                <div class="pkg-card-header">
+                    <div class="pkg-title-group">
+                        <span class="pkg-km-badge">20,000 KM 套餐</span>
+                        <strong>2 萬公里 / 12 個月 B級保養（工資 $1,920 + 零件 $1,191）</strong>
+                    </div>
+                    <button class="add-pkg-btn" onclick="addPackage('20000')">＋ 整套加入右側試算 (NT$ 3,111)</button>
+                </div>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>屬性</th>
+                                <th>料號（點擊複製）</th>
+                                <th>項目</th>
+                                <th>單價</th>
+                                <th>數量</th>
+                                <th>加總</th>
+                                <th class="internal-only">層架</th>
+                                <th class="internal-only">即時庫存</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>工資</td>
+                                <td><span class="part-pill" onclick="copyText('98B020-VR7BC')">98B020-VR7BC</span></td>
+                                <td>2萬公里/12個月 B級保養</td>
+                                <td>$1,920</td>
+                                <td>1</td>
+                                <td><strong>$1,920</strong></td>
+                                <td class="internal-only">-</td>
+                                <td class="internal-only"><span class="stock-badge">0</span></td>
+                                <td><button class="add-row-btn" onclick="addItem('98B020-VR7BC', '2萬公里 B級保養工資', 1920, 'labor')">＋試算</button></td>
+                            </tr>
+                            <tr>
+                                <td>粉塵芯</td>
+                                <td><span class="part-pill" onclick="copyText('9833351080')">9833351080</span></td>
+                                <td>粉塵濾芯—活性碳</td>
+                                <td>$1,191</td>
+                                <td>1</td>
+                                <td><strong>$1,191</strong></td>
+                                <td class="internal-only">-</td>
+                                <td class="internal-only"><span class="stock-badge">4</span></td>
+                                <td><button class="add-row-btn" onclick="addItem('9833351080', '粉塵濾芯—活性碳', 1191, 'part')">＋試算</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
             </div>
 
             <!-- 40000KM -->
-            <h3 style="color: #34d399; margin: 22px 0 8px; font-size: 1rem;">▸ 40,000 KM 套餐（4萬公里 / 24個月 C級保養）</h3>
-            <div class="table-wrapper">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>屬性</th>
-                            <th>料號（點擊複製）</th>
-                            <th>項目</th>
-                            <th class="text-right">單價</th>
-                            <th class="text-center">數量</th>
-                            <th class="text-center">打折</th>
-                            <th class="text-right">加總</th>
-                            <th>層架</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>工資</td>
-                            <td><span class="part-code" onclick="copyText('98C040-VR7BC')">98C040-VR7BC 📋</span></td>
-                            <td>4萬公里/24個月 C級保養</td>
-                            <td class="text-right">3,120</td>
-                            <td class="text-center">1</td>
-                            <td class="text-center">1</td>
-                            <td class="text-right">3,120</td>
-                            <td>-</td>
-                        </tr>
-                        <tr>
-                            <td>燃料油品</td>
-                            <td><span class="part-code" onclick="copyText('1637756380')">1637756380 📋</span></td>
-                            <td>水箱精 (2L)</td>
-                            <td class="text-right">784</td>
-                            <td class="text-center">4</td>
-                            <td class="text-center">1</td>
-                            <td class="text-right">3,136</td>
-                            <td>A1-2-2</td>
-                        </tr>
-                        <tr>
-                            <td>燃料油品</td>
-                            <td><span class="part-code" onclick="copyText('1610725580')">1610725580 📋</span></td>
-                            <td>剎車油 (0.5L)</td>
-                            <td class="text-right">601</td>
-                            <td class="text-center">2</td>
-                            <td class="text-center">1</td>
-                            <td class="text-right">1,202</td>
-                            <td>A1-2-3</td>
-                        </tr>
-                        <tr>
-                            <td>粉塵芯</td>
-                            <td><span class="part-code" onclick="copyText('9833351080')">9833351080 📋</span></td>
-                            <td>粉塵濾芯—活性碳</td>
-                            <td class="text-right">1,191</td>
-                            <td class="text-center">1</td>
-                            <td class="text-center">1</td>
-                            <td class="text-right">1,191</td>
-                            <td>-</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-            <div class="pkg-summary">
-                <span>工資：<strong>3,120</strong></span>
-                <span>零件：<strong>5,529</strong></span>
-                <span>總數：<strong class="pkg-total">8,649</strong> <small style="color:var(--text-secondary)">(表中零件加總 5,529)</small></span>
+            <div class="white-card pkg-block" data-km="40000">
+                <div class="pkg-card-header">
+                    <div class="pkg-title-group">
+                        <span class="pkg-km-badge">40,000 KM 套餐</span>
+                        <strong>4 萬公里 / 24 個月 C級保養（工資 $3,120 + 零件 $5,529）</strong>
+                    </div>
+                    <button class="add-pkg-btn" onclick="addPackage('40000')">＋ 整套加入右側試算 (NT$ 8,649)</button>
+                </div>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>屬性</th>
+                                <th>料號（點擊複製）</th>
+                                <th>項目</th>
+                                <th>單價</th>
+                                <th>數量</th>
+                                <th>加總</th>
+                                <th class="internal-only">層架</th>
+                                <th class="internal-only">即時庫存</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>工資</td>
+                                <td><span class="part-pill" onclick="copyText('98C040-VR7BC')">98C040-VR7BC</span></td>
+                                <td>4萬公里/24個月 C級保養</td>
+                                <td>$3,120</td>
+                                <td>1</td>
+                                <td><strong>$3,120</strong></td>
+                                <td class="internal-only">-</td>
+                                <td class="internal-only"><span class="stock-badge">0</span></td>
+                                <td><button class="add-row-btn" onclick="addItem('98C040-VR7BC', '4萬公里 C級保養工資', 3120, 'labor')">＋試算</button></td>
+                            </tr>
+                            <tr>
+                                <td>燃料油品</td>
+                                <td><span class="part-pill" onclick="copyText('1637756380')">1637756380</span></td>
+                                <td>水箱精 (2L)</td>
+                                <td>$784</td>
+                                <td>4</td>
+                                <td><strong>$3,136</strong></td>
+                                <td class="internal-only">A1-2-2</td>
+                                <td class="internal-only"><span class="stock-badge">107</span></td>
+                                <td><button class="add-row-btn" onclick="addItem('1637756380', '水箱精 (2L) x4', 3136, 'part')">＋試算</button></td>
+                            </tr>
+                            <tr>
+                                <td>燃料油品</td>
+                                <td><span class="part-pill" onclick="copyText('1610725580')">1610725580</span></td>
+                                <td>剎車油 (0.5L)</td>
+                                <td>$601</td>
+                                <td>2</td>
+                                <td><strong>$1,202</strong></td>
+                                <td class="internal-only">A1-2-3</td>
+                                <td class="internal-only"><span class="stock-badge">215</span></td>
+                                <td><button class="add-row-btn" onclick="addItem('1610725580', '剎車油 (0.5L) x2', 1202, 'part')">＋試算</button></td>
+                            </tr>
+                            <tr>
+                                <td>粉塵芯</td>
+                                <td><span class="part-pill" onclick="copyText('9833351080')">9833351080</span></td>
+                                <td>粉塵濾芯—活性碳</td>
+                                <td>$1,191</td>
+                                <td>1</td>
+                                <td><strong>$1,191</strong></td>
+                                <td class="internal-only">-</td>
+                                <td class="internal-only"><span class="stock-badge">4</span></td>
+                                <td><button class="add-row-btn" onclick="addItem('9833351080', '粉塵濾芯—活性碳', 1191, 'part')">＋試算</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
             </div>
 
             <!-- 60000KM -->
-            <h3 style="color: #34d399; margin: 22px 0 8px; font-size: 1rem;">▸ 60,000 KM 套餐（6萬公里 / 36個月 B級保養）</h3>
-            <div class="table-wrapper">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>屬性</th>
-                            <th>料號（點擊複製）</th>
-                            <th>項目</th>
-                            <th class="text-right">單價</th>
-                            <th class="text-center">數量</th>
-                            <th class="text-center">打折</th>
-                            <th class="text-right">加總</th>
-                            <th>層架</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>工資</td>
-                            <td><span class="part-code" onclick="copyText('98B060-VR7BC')">98B060-VR7BC 📋</span></td>
-                            <td>6萬公里/36個月 B級保養</td>
-                            <td class="text-right">1,920</td>
-                            <td class="text-center">1</td>
-                            <td class="text-center">1</td>
-                            <td class="text-right">1,920</td>
-                            <td>-</td>
-                        </tr>
-                        <tr>
-                            <td>粉塵芯</td>
-                            <td><span class="part-code" onclick="copyText('9833351080')">9833351080 📋</span></td>
-                            <td>粉塵濾芯—活性碳</td>
-                            <td class="text-right">1,191</td>
-                            <td class="text-center">1</td>
-                            <td class="text-center">1</td>
-                            <td class="text-right">1,191</td>
-                            <td>-</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-            <div class="pkg-summary">
-                <span>工資：<strong>1,920</strong></span>
-                <span>零件：<strong>1,191</strong></span>
-                <span>總數：<strong class="pkg-total">3,111</strong></span>
+            <div class="white-card pkg-block" data-km="60000">
+                <div class="pkg-card-header">
+                    <div class="pkg-title-group">
+                        <span class="pkg-km-badge">60,000 KM 套餐</span>
+                        <strong>6 萬公里 / 36 個月 B級保養（工資 $1,920 + 零件 $1,191）</strong>
+                    </div>
+                    <button class="add-pkg-btn" onclick="addPackage('60000')">＋ 整套加入右側試算 (NT$ 3,111)</button>
+                </div>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>屬性</th>
+                                <th>料號（點擊複製）</th>
+                                <th>項目</th>
+                                <th>單價</th>
+                                <th>數量</th>
+                                <th>加總</th>
+                                <th class="internal-only">層架</th>
+                                <th class="internal-only">即時庫存</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>工資</td>
+                                <td><span class="part-pill" onclick="copyText('98B060-VR7BC')">98B060-VR7BC</span></td>
+                                <td>6萬公里/36個月 B級保養</td>
+                                <td>$1,920</td>
+                                <td>1</td>
+                                <td><strong>$1,920</strong></td>
+                                <td class="internal-only">-</td>
+                                <td class="internal-only"><span class="stock-badge">0</span></td>
+                                <td><button class="add-row-btn" onclick="addItem('98B060-VR7BC', '6萬公里 B級保養工資', 1920, 'labor')">＋試算</button></td>
+                            </tr>
+                            <tr>
+                                <td>粉塵芯</td>
+                                <td><span class="part-pill" onclick="copyText('9833351080')">9833351080</span></td>
+                                <td>粉塵濾芯—活性碳</td>
+                                <td>$1,191</td>
+                                <td>1</td>
+                                <td><strong>$1,191</strong></td>
+                                <td class="internal-only">-</td>
+                                <td class="internal-only"><span class="stock-badge">4</span></td>
+                                <td><button class="add-row-btn" onclick="addItem('9833351080', '粉塵濾芯—活性碳', 1191, 'part')">＋試算</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
             </div>
 
             <!-- 80000KM -->
-            <h3 style="color: #34d399; margin: 22px 0 8px; font-size: 1rem;">▸ 80,000 KM 套餐（8萬公里 / 48個月 C級保養）</h3>
-            <div class="table-wrapper">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>屬性</th>
-                            <th>料號（點擊複製）</th>
-                            <th>項目</th>
-                            <th class="text-right">單價</th>
-                            <th class="text-center">數量</th>
-                            <th class="text-center">打折</th>
-                            <th class="text-right">加總</th>
-                            <th>層架</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>工資</td>
-                            <td><span class="part-code" onclick="copyText('98C080-VR7BC')">98C080-VR7BC 📋</span></td>
-                            <td>8萬公里/48個月 C級保養</td>
-                            <td class="text-right">3,120</td>
-                            <td class="text-center">1</td>
-                            <td class="text-center">1</td>
-                            <td class="text-right">3,120</td>
-                            <td>-</td>
-                        </tr>
-                        <tr>
-                            <td>燃料油品</td>
-                            <td><span class="part-code" onclick="copyText('1637756380')">1637756380 📋</span></td>
-                            <td>水箱精 (2L)</td>
-                            <td class="text-right">784</td>
-                            <td class="text-center">1</td>
-                            <td class="text-center">1</td>
-                            <td class="text-right">784</td>
-                            <td>A1-2-2</td>
-                        </tr>
-                        <tr>
-                            <td>燃料油品</td>
-                            <td><span class="part-code" onclick="copyText('1610725580')">1610725580 📋</span></td>
-                            <td>剎車油 (0.5L)</td>
-                            <td class="text-right">601</td>
-                            <td class="text-center">1</td>
-                            <td class="text-center">1</td>
-                            <td class="text-right">601</td>
-                            <td>A1-2-3</td>
-                        </tr>
-                        <tr>
-                            <td>粉塵芯</td>
-                            <td><span class="part-code" onclick="copyText('9833351080')">9833351080 📋</span></td>
-                            <td>粉塵濾芯—活性碳</td>
-                            <td class="text-right">1,191</td>
-                            <td class="text-center">1</td>
-                            <td class="text-center">1</td>
-                            <td class="text-right">1,191</td>
-                            <td>-</td>
-                        </tr>
-                        <tr>
-                            <td>粉塵芯</td>
-                            <td><span class="part-code" onclick="copyText('9854108580')">9854108580 📋</span></td>
-                            <td>粉塵濾芯—活性碳</td>
-                            <td class="text-right">1,341</td>
-                            <td class="text-center">1</td>
-                            <td class="text-center">1</td>
-                            <td class="text-right">1,341</td>
-                            <td>-</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-            <div class="pkg-summary">
-                <span>工資：<strong>3,120</strong></span>
-                <span>零件：<strong>3,917</strong></span>
-                <span>總數：<strong class="pkg-total">7,037</strong> <small style="color:var(--text-secondary)">(表中零件加總 3,917)</small></span>
-            </div>
-        </div>
-    </div>
-
-    <!-- 分頁 3：車型規格對照 -->
-    <div id="tab-models" class="tab-content">
-        <div class="card">
-            <div class="card-header">
-                <span class="card-title">Peugeot e-2008 與 Citroën ë-C4 技術與充電規格對照表</span>
-                <span class="badge badge-amber">eCMP 平台</span>
-            </div>
-            <div class="table-wrapper">
-                <table>
-                    <thead>
-                        <tr>
-                            <th style="width: 26%;">項目</th>
-                            <th style="width: 37%;">Peugeot e-2008</th>
-                            <th style="width: 37%;">Citroën ë-C4</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td><strong>製造平台</strong></td>
-                            <td>eCMP (Stellantis 電動共用模組化平台)</td>
-                            <td>eCMP (Stellantis 電動共用模組化平台)</td>
-                        </tr>
-                        <tr>
-                            <td><strong>電池種類</strong></td>
-                            <td>鋰離子電池（液冷）</td>
-                            <td>鋰離子電池（液冷）</td>
-                        </tr>
-                        <tr>
-                            <td><strong>電池容量（總容量）</strong></td>
-                            <td>50 kWh（可用約 46.3 kWh）</td>
-                            <td>50 kWh（可用約 46.3 kWh）</td>
-                        </tr>
-                        <tr>
-                            <td><strong>DC 快充接頭</strong></td>
-                            <td>CCS1（Combo 1 / DC 快充與 Type1 整合）</td>
-                            <td>CCS1（Combo 1 / DC 快充與 Type1 整合）</td>
-                        </tr>
-                        <tr>
-                            <td><strong>AC 充電接頭</strong></td>
-                            <td>Type 1（單相）</td>
-                            <td>Type 1（單相）</td>
-                        </tr>
-                        <tr>
-                            <td><strong>DC 最大充電功率</strong></td>
-                            <td>支援最高 100 kW（實測約 77–80 kW）</td>
-                            <td>支援最高 100 kW（實測約 77–80 kW）</td>
-                        </tr>
-                        <tr>
-                            <td><strong>DC 快充時間（0–80% / 20–80%）</strong></td>
-                            <td>約 24–30 分鐘（使用 100kW 快充）</td>
-                            <td>約 24–30 分鐘（使用 100kW 快充）</td>
-                        </tr>
-                        <tr>
-                            <td><strong>AC 交流慢充功率</strong></td>
-                            <td>7.4 kW（單相標配）/ 11 kW（三相選配）</td>
-                            <td>7.4 kW（單相標配）/ 11 kW（三相選配）</td>
-                        </tr>
-                        <tr>
-                            <td><strong>AC 慢充時間（0–100%）</strong></td>
-                            <td>約 7.5 小時（7.4kW）</td>
-                            <td>約 7.5 小時（7.4kW）</td>
-                        </tr>
-                        <tr>
-                            <td><strong>家用插座充電時間（2.3 kW）</strong></td>
-                            <td>約 24–26 小時</td>
-                            <td>約 24–26 小時</td>
-                        </tr>
-                        <tr>
-                            <td><strong>WLTP 續航里程</strong></td>
-                            <td>約 345 公里</td>
-                            <td>約 350 公里</td>
-                        </tr>
-                        <tr>
-                            <td><strong>馬達輸出 / 驅動方式</strong></td>
-                            <td>約 136 匹馬力 / 260 Nm 扭力（前輪驅動 FWD）</td>
-                            <td>約 136 匹馬力 / 260 Nm 扭力（前輪驅動 FWD）</td>
-                        </tr>
-                        <tr>
-                            <td><strong>行李廂容量</strong></td>
-                            <td>434 公升（後座放倒最大至 1,467 公升）</td>
-                            <td>約 380 公升</td>
-                        </tr>
-                        <tr>
-                            <td><strong>電池保固</strong></td>
-                            <td>8 年 / 160,000 公里</td>
-                            <td>8 年 / 160,000 公里</td>
-                        </tr>
-                        <tr>
-                            <td><strong>製造地</strong></td>
-                            <td>斯洛伐克特爾納瓦工廠</td>
-                            <td>西班牙馬德里工廠</td>
-                        </tr>
-                    </tbody>
-                </table>
+            <div class="white-card pkg-block" data-km="80000">
+                <div class="pkg-card-header">
+                    <div class="pkg-title-group">
+                        <span class="pkg-km-badge">80,000 KM 套餐</span>
+                        <strong>8 萬公里 / 48 個月 C級保養（工資 $3,120 + 零件 $3,917）</strong>
+                    </div>
+                    <button class="add-pkg-btn" onclick="addPackage('80000')">＋ 整套加入右側試算 (NT$ 7,037)</button>
+                </div>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>屬性</th>
+                                <th>料號（點擊複製）</th>
+                                <th>項目</th>
+                                <th>單價</th>
+                                <th>數量</th>
+                                <th>加總</th>
+                                <th class="internal-only">層架</th>
+                                <th class="internal-only">即時庫存</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>工資</td>
+                                <td><span class="part-pill" onclick="copyText('98C080-VR7BC')">98C080-VR7BC</span></td>
+                                <td>8萬公里/48個月 C級保養</td>
+                                <td>$3,120</td>
+                                <td>1</td>
+                                <td><strong>$3,120</strong></td>
+                                <td class="internal-only">-</td>
+                                <td class="internal-only"><span class="stock-badge">0</span></td>
+                                <td><button class="add-row-btn" onclick="addItem('98C080-VR7BC', '8萬公里 C級保養工資', 3120, 'labor')">＋試算</button></td>
+                            </tr>
+                            <tr>
+                                <td>燃料油品</td>
+                                <td><span class="part-pill" onclick="copyText('1637756380')">1637756380</span></td>
+                                <td>水箱精 (2L)</td>
+                                <td>$784</td>
+                                <td>1</td>
+                                <td><strong>$784</strong></td>
+                                <td class="internal-only">A1-2-2</td>
+                                <td class="internal-only"><span class="stock-badge">107</span></td>
+                                <td><button class="add-row-btn" onclick="addItem('1637756380', '水箱精 (2L)', 784, 'part')">＋試算</button></td>
+                            </tr>
+                            <tr>
+                                <td>燃料油品</td>
+                                <td><span class="part-pill" onclick="copyText('1610725580')">1610725580</span></td>
+                                <td>剎車油 (0.5L)</td>
+                                <td>$601</td>
+                                <td>1</td>
+                                <td><strong>$601</strong></td>
+                                <td class="internal-only">A1-2-3</td>
+                                <td class="internal-only"><span class="stock-badge">215</span></td>
+                                <td><button class="add-row-btn" onclick="addItem('1610725580', '剎車油 (0.5L)', 601, 'part')">＋試算</button></td>
+                            </tr>
+                            <tr>
+                                <td>粉塵芯</td>
+                                <td><span class="part-pill" onclick="copyText('9833351080')">9833351080</span></td>
+                                <td>粉塵濾芯—活性碳</td>
+                                <td>$1,191</td>
+                                <td>1</td>
+                                <td><strong>$1,191</strong></td>
+                                <td class="internal-only">-</td>
+                                <td class="internal-only"><span class="stock-badge">4</span></td>
+                                <td><button class="add-row-btn" onclick="addItem('9833351080', '粉塵濾芯—活性碳', 1191, 'part')">＋試算</button></td>
+                            </tr>
+                            <tr>
+                                <td>粉塵芯</td>
+                                <td><span class="part-pill" onclick="copyText('9854108580')">9854108580</span></td>
+                                <td>粉塵濾芯—活性碳</td>
+                                <td>$1,341</td>
+                                <td>1</td>
+                                <td><strong>$1,341</strong></td>
+                                <td class="internal-only">-</td>
+                                <td class="internal-only"><span class="stock-badge">5</span></td>
+                                <td><button class="add-row-btn" onclick="addItem('9854108580', '粉塵濾芯—活性碳 (副)', 1341, 'part')">＋試算</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
             </div>
         </div>
-    </div>
 
-    <!-- 分頁 4：單相 vs 三相 -->
-    <div id="tab-charging" class="tab-content">
-        <div class="card">
-            <div class="card-header">
-                <span class="card-title">⚡ 單相（Single-phase）vs 三相（Three-phase）充電差異對照</span>
-                <span class="badge badge-blue">接待客戶解說指南</span>
-            </div>
-            <div class="table-wrapper">
-                <table>
-                    <thead>
-                        <tr>
-                            <th style="width: 22%;">項目</th>
-                            <th style="width: 39%;">單相（Single-phase）</th>
-                            <th style="width: 39%;">三相（Three-phase）⚡⚡⚡</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td><strong>輸出功率</strong></td>
-                            <td>最多約 7.4 kW</td>
-                            <td>最多可達 11～22 kW</td>
-                        </tr>
-                        <tr>
-                            <td><strong>使用電壓</strong></td>
-                            <td>220V（台灣一般家用）</td>
-                            <td>380V（工業用電）</td>
-                        </tr>
-                        <tr>
-                            <td><strong>電流結構</strong></td>
-                            <td>1 條火線 + 1 條中性線</td>
-                            <td>3 條火線 + 中性線 + 接地</td>
-                        </tr>
-                        <tr>
-                            <td><strong>常見用途</strong></td>
-                            <td>家用電器、冷氣、慢充樁</td>
-                            <td>工廠、大樓、快充設備</td>
-                        </tr>
-                        <tr>
-                            <td><strong>充電時間</strong></td>
-                            <td>約 7–8 小時（7.4 kW）</td>
-                            <td>約 5 小時內（11 kW）</td>
-                        </tr>
-                        <tr>
-                            <td><strong>安裝條件</strong></td>
-                            <td>家用即可</td>
-                            <td>需有工業用電 / 特別配電</td>
-                        </tr>
-                        <tr>
-                            <td><strong>安裝成本</strong></td>
-                            <td>較低</td>
-                            <td>較高（線徑、電箱須升級）</td>
-                        </tr>
-                        <tr>
-                            <td><strong>相容性</strong></td>
-                            <td>適用所有車型</td>
-                            <td>需車輛與設備皆支援三相</td>
-                        </tr>
-                    </tbody>
-                </table>
+        <!-- 技術規格與單相/三相充電對照卡片 -->
+        <div id="sec-specs" class="white-card">
+            <div class="spec-tabs">
+                <button class="spec-tab-btn active" onclick="switchSpecTab('sp-models', this)">🚗 Peugeot e-2008 與 Citroën ë-C4 規格對照表</button>
+                <button class="spec-tab-btn" onclick="switchSpecTab('sp-phase', this)">🔌 單相 vs 三相充電差異解說</button>
             </div>
 
-            <div class="tip-box">
-                <h4>📌 實際應用舉例與小知識補充</h4>
-                <ul>
-                    <li><strong>牆壁插座（110V / 220V）：</strong> 即為單相電；一般 AC 慢充樁（7kW）使用單相電即足夠。</li>
-                    <li><strong>公司或工廠多台車快速補電：</strong> 建議採用三相電安裝 11kW 或 22kW 充電樁。</li>
-                    <li><strong>家用配電上限：</strong> 車主若家中配電僅支援單相，最高只能安裝 7.4kW 的 AC 慢充。</li>
-                    <li><strong>三相支援車款：</strong> 若車輛支援三相（例如未來的 E-3008 搭 CCS2），即可使用 11kW 三相充電樁大幅縮短時間；部分國外車款（如 Tesla 歐規版）可用到 22kW 三相充電樁。</li>
-                </ul>
+            <!-- 子頁 1：車型規格 -->
+            <div id="sp-models" class="spec-panel active">
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th style="width:26%;">項目</th>
+                                <th style="width:37%;">Peugeot e-2008</th>
+                                <th style="width:37%;">Citroën ë-C4</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><strong>製造平台</strong></td><td>eCMP（Stellantis 電動共用模組化平台）</td><td>eCMP（Stellantis 電動共用模組化平台）</td></tr>
+                            <tr><td><strong>電池種類 / 容量</strong></td><td>鋰離子電池（液冷）｜總容量 50 kWh（可用約 46.3 kWh）</td><td>鋰離子電池（液冷）｜總容量 50 kWh（可用約 46.3 kWh）</td></tr>
+                            <tr><td><strong>DC 快充接頭 / 功率</strong></td><td>CCS1（Combo 1）｜最高支援 100 kW（實測約 77–80 kW）</td><td>CCS1（Combo 1）｜最高支援 100 kW（實測約 77–80 kW）</td></tr>
+                            <tr><td><strong>DC 快充時間（20–80%）</strong></td><td>約 24–30 分鐘（使用 100kW 快充）</td><td>約 24–30 分鐘（使用 100kW 快充）</td></tr>
+                            <tr><td><strong>AC 慢充接頭 / 功率</strong></td><td>Type 1（單相）｜7.4 kW 標配 / 11 kW 三相選配</td><td>Type 1（單相）｜7.4 kW 標配 / 11 kW 三相選配</td></tr>
+                            <tr><td><strong>AC 慢充時間（0–100%）</strong></td><td>約 7.5 小時（7.4kW）｜家用插座 2.3kW 約 24–26 小時</td><td>約 7.5 小時（7.4kW）｜家用插座 2.3kW 約 24–26 小時</td></tr>
+                            <tr><td><strong>WLTP 續航里程</strong></td><td>約 345 公里</td><td>約 350 公里</td></tr>
+                            <tr><td><strong>馬達輸出 / 驅動</strong></td><td>約 136 匹馬力 / 260 Nm 扭力（前輪驅動 FWD）</td><td>約 136 匹馬力 / 260 Nm 扭力（前輪驅動 FWD）</td></tr>
+                            <tr><td><strong>行李廂容量</strong></td><td>434 公升（後座放倒最大至 1,467 公升）</td><td>約 380 公升</td></tr>
+                            <tr><td><strong>電池保固 / 製造地</strong></td><td>8 年 / 160,000 公里｜斯洛伐克特爾納瓦工廠</td><td>8 年 / 160,000 公里｜西班牙馬德里工廠</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 子頁 2：單相 vs 三相 -->
+            <div id="sp-phase" class="spec-panel">
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th style="width:22%;">比較項目</th>
+                                <th style="width:39%;">單相（Single-phase）</th>
+                                <th style="width:39%;">三相（Three-phase）⚡⚡⚡</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><strong>輸出功率</strong></td><td>最多約 7.4 kW</td><td>最多可達 11～22 kW</td></tr>
+                            <tr><td><strong>使用電壓</strong></td><td>220V（台灣一般家用）</td><td>380V（工業用電）</td></tr>
+                            <tr><td><strong>電流結構</strong></td><td>1 條火線 + 1 條中性線</td><td>3 條火線 + 中性線 + 接地</td></tr>
+                            <tr><td><strong>常見用途</strong></td><td>家用電器、冷氣、慢充樁</td><td>工廠、大樓、快充設備</td></tr>
+                            <tr><td><strong>充電時間</strong></td><td>約 7–8 小時（7.4 kW）</td><td>約 5 小時內（11 kW）</td></tr>
+                            <tr><td><strong>安裝條件與成本</strong></td><td>家用即可，安裝成本較低</td><td>需工業用電／特別配電，線徑與電箱須升級</td></tr>
+                            <tr><td><strong>相容性</strong></td><td>適用所有車型</td><td>需車輛與設備皆支援三相（如未來 E-3008 搭 CCS2 可用 11kW）</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="summary-box" style="margin-top:12px; margin-bottom:0;">
+                    <strong>📌 對客解說小知識：</strong> 牆壁插座（110V/220V）與一般 7kW AC 慢充樁皆屬單相電；若車主家中配電僅支援單相，最高只能安裝 7.4kW AC 慢充。公司或工廠需為多台車快速補電時，則建議配置三相電安裝 11kW 或 22kW 充電樁。
+                </div>
             </div>
         </div>
+
     </div>
+
+    <!-- 右側固定式試算與報價側邊欄 -->
+    <aside class="right-sidebar">
+        <div class="white-card">
+            <div class="calc-header">
+                <div class="calc-title">🧮 電動車定保金額試算</div>
+                <button class="clear-btn" onclick="clearCalc()">清空清單</button>
+            </div>
+
+            <!-- 深色總額儀表 -->
+            <div class="calc-dark-box">
+                <div class="calc-total-row">
+                    <span class="calc-total-label">試算定保含工總額</span>
+                    <span class="calc-total-amount" id="total-display">NT$ 0</span>
+                </div>
+                <div class="calc-sub-row">
+                    <span>工資小計：<strong id="labor-display">$0</strong></span>
+                    <span>零件小計：<strong id="part-display">$0</strong></span>
+                </div>
+            </div>
+
+            <!-- 已加入項目明細 -->
+            <div class="selected-list" id="selected-list">
+                <div class="empty-hint">
+                    尚未加入定保項目<br>
+                    點擊左側「＋ 整套加入」或單項「＋試算」即可計算報價
+                </div>
+            </div>
+
+            <!-- 深色常用耗材速複製區（比照右側四品牌隨身包區塊） -->
+            <div class="quick-part-dark">
+                <div class="qp-header">
+                    <span class="orange-pill-badge">⚡ 常用耗材與工資速複製</span>
+                    <span style="color:#94a3b8; font-size:0.72rem;">點擊複製</span>
+                </div>
+                <div class="qp-grid">
+                    <div class="qp-box">
+                        <div>
+                            <div class="qp-name">活性碳粉塵濾芯</div>
+                            <div class="qp-code">9833351080</div>
+                        </div>
+                        <button class="qp-copy-btn" onclick="copyText('9833351080')">複製</button>
+                    </div>
+                    <div class="qp-box">
+                        <div>
+                            <div class="qp-name">活性碳濾芯(8萬)</div>
+                            <div class="qp-code">9854108580</div>
+                        </div>
+                        <button class="qp-copy-btn cyan" onclick="copyText('9854108580')">複製</button>
+                    </div>
+                    <div class="qp-box">
+                        <div>
+                            <div class="qp-name">水箱精 (2L)</div>
+                            <div class="qp-code">1637756380</div>
+                        </div>
+                        <button class="qp-copy-btn amber" onclick="copyText('1637756380')">複製</button>
+                    </div>
+                    <div class="qp-box">
+                        <div>
+                            <div class="qp-name">剎車油 (0.5L)</div>
+                            <div class="qp-code">1610725580</div>
+                        </div>
+                        <button class="qp-copy-btn green" onclick="copyText('1610725580')">複製</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 一鍵複製對客報價明細 -->
+            <button class="big-orange-btn" onclick="copyQuote()">📋 一鍵複製對客定保報價明細</button>
+            <button class="sub-outline-btn" onclick="scrollToSection('sec-specs')">⚡ 檢視 e-2008 / ë-C4 充電規格對照</button>
+        </div>
+    </aside>
+
 </div>
 
-<div id="toast">已複製料號！</div>
+<div id="toast">已複製！</div>
 
 <script>
-    function switchTab(tabId, btn) {
-        document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
-        document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
-        document.getElementById(tabId).classList.add('active');
+    let cart = [];
+
+    const packages = {
+        '1000': [
+            { code: '98F001-VR7BC', name: '1千公里 首次保養', price: 0, type: 'labor' }
+        ],
+        '20000': [
+            { code: '98B020-VR7BC', name: '2萬公里/12個月 B級保養工資', price: 1920, type: 'labor' },
+            { code: '9833351080', name: '粉塵濾芯—活性碳', price: 1191, type: 'part' }
+        ],
+        '40000': [
+            { code: '98C040-VR7BC', name: '4萬公里/24個月 C級保養工資', price: 3120, type: 'labor' },
+            { code: '1637756380', name: '水箱精 (2L) x4', price: 3136, type: 'part' },
+            { code: '1610725580', name: '剎車油 (0.5L) x2', price: 1202, type: 'part' },
+            { code: '9833351080', name: '粉塵濾芯—活性碳', price: 1191, type: 'part' }
+        ],
+        '60000': [
+            { code: '98B060-VR7BC', name: '6萬公里/36個月 B級保養工資', price: 1920, type: 'labor' },
+            { code: '9833351080', name: '粉塵濾芯—活性碳', price: 1191, type: 'part' }
+        ],
+        '80000': [
+            { code: '98C080-VR7BC', name: '8萬公里/48個月 C級保養工資', price: 3120, type: 'labor' },
+            { code: '1637756380', name: '水箱精 (2L)', price: 784, type: 'part' },
+            { code: '1610725580', name: '剎車油 (0.5L)', price: 601, type: 'part' },
+            { code: '9833351080', name: '粉塵濾芯—活性碳', price: 1191, type: 'part' },
+            { code: '9854108580', name: '粉塵濾芯—活性碳 (副)', price: 1341, type: 'part' }
+        ]
+    };
+
+    function addItem(code, name, price, type) {
+        cart.push({ code, name, price, type });
+        renderCart();
+        showToast('已加入試算：' + name);
+    }
+
+    function addPackage(km) {
+        cart = [...packages[km]];
+        renderCart();
+        showToast('已載入 ' + km + ' KM 整套定保項目');
+    }
+
+    function removeItem(idx) {
+        cart.splice(idx, 1);
+        renderCart();
+    }
+
+    function clearCalc() {
+        cart = [];
+        renderCart();
+        showToast('已清空試算清單');
+    }
+
+    function renderCart() {
+        const listEl = document.getElementById('selected-list');
+        let laborSum = 0;
+        let partSum = 0;
+
+        if (cart.length === 0) {
+            listEl.innerHTML = '<div class="empty-hint">尚未加入定保項目<br>點擊左側「＋ 整套加入」或單項「＋試算」即可計算報價</div>';
+            document.getElementById('total-display').textContent = 'NT$ 0';
+            document.getElementById('labor-display').textContent = '$0';
+            document.getElementById('part-display').textContent = '$0';
+            return;
+        }
+
+        listEl.innerHTML = cart.map((item, idx) => {
+            if (item.type === 'labor') laborSum += item.price;
+            else partSum += item.price;
+            return `
+                <div class="sel-item">
+                    <div class="sel-item-info">
+                        <div class="sel-item-name">${item.name}</div>
+                        <div class="sel-item-code">${item.code}</div>
+                    </div>
+                    <span class="sel-item-price">$${item.price.toLocaleString()}</span>
+                    <button class="del-item-btn" onclick="removeItem(${idx})">×</button>
+                </div>
+            `;
+        }).join('');
+
+        const total = laborSum + partSum;
+        document.getElementById('total-display').textContent = 'NT$ ' + total.toLocaleString();
+        document.getElementById('labor-display').textContent = '$' + laborSum.toLocaleString();
+        document.getElementById('part-display').textContent = '$' + partSum.toLocaleString();
+    }
+
+    function copyQuote() {
+        if (cart.length === 0) {
+            showToast('請先從左側加入定保套餐或項目');
+            return;
+        }
+        let laborSum = 0;
+        let partSum = 0;
+        const lines = cart.map((item, i) => {
+            if (item.type === 'labor') laborSum += item.price;
+            else partSum += item.price;
+            return `${i + 1}. ${item.name} (${item.code})：NT$ ${item.price.toLocaleString()}`;
+        });
+
+        const text = `【STELLANTIS 電動車定期保養報價明細】\n` +
+                     lines.join('\n') +
+                     `\n------------------------\n` +
+                     `工資小計：NT$ ${laborSum.toLocaleString()}\n` +
+                     `零件小計：NT$ ${partSum.toLocaleString()}\n` +
+                     `預估含工總金額：NT$ ${(laborSum + partSum).toLocaleString()}\n` +
+                     `※ 電動車定保週期：每 2 萬公里或 12 個月（動力電池享 8 年或 16 萬公里原廠保固）`;
+
+        copyText(text);
+    }
+
+    function filterPkg(km, cardEl) {
+        document.querySelectorAll('.q-card').forEach(c => c.classList.remove('active'));
+        cardEl.classList.add('active');
+
+        document.querySelectorAll('.pkg-block').forEach(block => {
+            if (km === 'ALL' || block.dataset.km === km) {
+                block.style.display = 'block';
+            } else {
+                block.style.display = 'none';
+            }
+        });
+    }
+
+    function setMode(mode) {
+        const body = document.body;
+        const btnRec = document.getElementById('btn-reception');
+        const btnInt = document.getElementById('btn-internal');
+        if (mode === 'reception') {
+            body.classList.add('reception-mode');
+            btnRec.classList.add('active');
+            btnInt.classList.remove('active');
+            showToast('已切換至：對客接待模式（隱藏儲位與庫存）');
+        } else {
+            body.classList.remove('reception-mode');
+            btnInt.classList.add('active');
+            btnRec.classList.remove('active');
+            showToast('已切換至：廠內管理模式（顯示儲位與即時庫存）');
+        }
+    }
+
+    function switchSpecTab(panelId, btn) {
+        document.querySelectorAll('.spec-panel').forEach(p => p.classList.remove('active'));
+        document.querySelectorAll('.spec-tab-btn').forEach(b => b.classList.remove('active'));
+        document.getElementById(panelId).classList.add('active');
         btn.classList.add('active');
+    }
+
+    function scrollToSection(id) {
+        document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
     }
 
     function copyText(text) {
         navigator.clipboard.writeText(text).then(() => {
-            const toast = document.getElementById("toast");
-            toast.textContent = "已複製料號：" + text;
-            toast.className = "show";
-            setTimeout(() => { toast.className = toast.className.replace("show", ""); }, 2000);
+            showToast('已複製到剪貼簿！');
         });
+    }
+
+    function showToast(msg) {
+        const toast = document.getElementById('toast');
+        toast.textContent = msg;
+        toast.className = 'show';
+        setTimeout(() => { toast.className = ''; }, 2000);
     }
 </script>
 
