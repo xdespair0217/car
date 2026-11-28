@@ -181,7 +181,7 @@
             box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
         }
 
-        /* 深色高亮專區（比照四品牌隨身包區塊） */
+        /* 深色高亮專區 */
         .dark-highlight-card {
             background-color: var(--dark-panel-bg);
             color: #ffffff;
@@ -270,7 +270,7 @@
         }
         .w-note { font-size: 0.75rem; color: #9ca3af; }
 
-        /* 6宮格快速導覽篩選卡片（比照 01~06 卡片列） */
+        /* 6宮格快速導覽篩選卡片 */
         .quick-nav-grid {
             display: grid;
             grid-template-columns: repeat(6, 1fr);
@@ -573,7 +573,7 @@
         .spec-panel { display: none; }
         .spec-panel.active { display: block; }
 
-        /* 右側固定試算與報價面板 */
+        /* 右側固定試算與報價側邊欄 */
         .right-sidebar {
             position: sticky;
             top: 84px;
@@ -887,9 +887,9 @@
                 <div class="q-desc">工資 + 活性碳粉塵芯</div>
             </div>
             <div class="q-card" onclick="filterPkg('80000', this)">
-                <div class="q-top"><span class="q-num">06 C級保養</span><span class="q-tag">NT$ 7,037</span></div>
+                <div class="q-top"><span class="q-num">06 C級保養</span><span class="q-tag">NT$ 8,649</span></div>
                 <div class="q-title">8萬 / 48個月</div>
-                <div class="q-desc">含油品 + 雙活性碳濾芯</div>
+                <div class="q-desc">含水箱精(4) + 剎車油(2)</div>
             </div>
         </div>
 
@@ -913,7 +913,7 @@
                 </div>
                 <div class="note-box">
                     <h4><span class="num-circle" style="background:#f97316;">2</span> 2萬公里長週期定保</h4>
-                    <p>無傳統引擎機油更換需求，定保週期拉長為每 2 萬公里或 12 個月。2萬/6萬公里主要更換活性碳粉塵濾芯；4萬/8萬公里增加水箱精與剎車油更換。</p>
+                    <p>定保週期為每 2 萬公里或 12 個月。2萬/6萬公里主要更換活性碳粉塵濾芯；4萬/8萬公里含水箱精 (4)、剎車油 (2) 與活性碳粉塵濾芯。</p>
                 </div>
                 <div class="note-box">
                     <h4><span class="num-circle" style="background:#10b981;">3</span> AC 慢充與 DC 快充說明</h4>
@@ -1144,14 +1144,14 @@
                 </div>
             </div>
 
-            <!-- 80000KM -->
+            <!-- 80000KM（已依最新更正截圖更新） -->
             <div class="white-card pkg-block" data-km="80000">
                 <div class="pkg-card-header">
                     <div class="pkg-title-group">
                         <span class="pkg-km-badge">80,000 KM 套餐</span>
-                        <strong>8 萬公里 / 48 個月 C級保養（工資 $3,120 + 零件 $3,917）</strong>
+                        <strong>8 萬公里 / 48 個月 C級保養（工資 $3,120 + 零件 $5,529）</strong>
                     </div>
-                    <button class="add-pkg-btn" onclick="addPackage('80000')">＋ 整套加入右側試算 (NT$ 7,037)</button>
+                    <button class="add-pkg-btn" onclick="addPackage('80000')">＋ 整套加入右側試算 (NT$ 8,649)</button>
                 </div>
                 <div class="table-responsive">
                     <table>
@@ -1185,22 +1185,22 @@
                                 <td><span class="part-pill" onclick="copyText('1637756380')">1637756380</span></td>
                                 <td>水箱精 (2L)</td>
                                 <td>$784</td>
-                                <td>1</td>
-                                <td><strong>$784</strong></td>
+                                <td>4</td>
+                                <td><strong>$3,136</strong></td>
                                 <td class="internal-only">A1-2-2</td>
                                 <td class="internal-only"><span class="stock-badge">107</span></td>
-                                <td><button class="add-row-btn" onclick="addItem('1637756380', '水箱精 (2L)', 784, 'part')">＋試算</button></td>
+                                <td><button class="add-row-btn" onclick="addItem('1637756380', '水箱精 (2L) x4', 3136, 'part')">＋試算</button></td>
                             </tr>
                             <tr>
                                 <td>燃料油品</td>
                                 <td><span class="part-pill" onclick="copyText('1610725580')">1610725580</span></td>
                                 <td>剎車油 (0.5L)</td>
                                 <td>$601</td>
-                                <td>1</td>
-                                <td><strong>$601</strong></td>
+                                <td>2</td>
+                                <td><strong>$1,202</strong></td>
                                 <td class="internal-only">A1-2-3</td>
                                 <td class="internal-only"><span class="stock-badge">215</span></td>
-                                <td><button class="add-row-btn" onclick="addItem('1610725580', '剎車油 (0.5L)', 601, 'part')">＋試算</button></td>
+                                <td><button class="add-row-btn" onclick="addItem('1610725580', '剎車油 (0.5L) x2', 1202, 'part')">＋試算</button></td>
                             </tr>
                             <tr>
                                 <td>粉塵芯</td>
@@ -1212,17 +1212,6 @@
                                 <td class="internal-only">-</td>
                                 <td class="internal-only"><span class="stock-badge">4</span></td>
                                 <td><button class="add-row-btn" onclick="addItem('9833351080', '粉塵濾芯—活性碳', 1191, 'part')">＋試算</button></td>
-                            </tr>
-                            <tr>
-                                <td>粉塵芯</td>
-                                <td><span class="part-pill" onclick="copyText('9854108580')">9854108580</span></td>
-                                <td>粉塵濾芯—活性碳</td>
-                                <td>$1,341</td>
-                                <td>1</td>
-                                <td><strong>$1,341</strong></td>
-                                <td class="internal-only">-</td>
-                                <td class="internal-only"><span class="stock-badge">5</span></td>
-                                <td><button class="add-row-btn" onclick="addItem('9854108580', '粉塵濾芯—活性碳 (副)', 1341, 'part')">＋試算</button></td>
                             </tr>
                         </tbody>
                     </table>
@@ -1322,7 +1311,7 @@
                 </div>
             </div>
 
-            <!-- 深色常用耗材速複製區（比照右側四品牌隨身包區塊） -->
+            <!-- 深色常用耗材速複製區 -->
             <div class="quick-part-dark">
                 <div class="qp-header">
                     <span class="orange-pill-badge">⚡ 常用耗材與工資速複製</span>
@@ -1338,10 +1327,10 @@
                     </div>
                     <div class="qp-box">
                         <div>
-                            <div class="qp-name">活性碳濾芯(8萬)</div>
-                            <div class="qp-code">9854108580</div>
+                            <div class="qp-name">4萬/8萬定保工資</div>
+                            <div class="qp-code">98C080-VR7BC</div>
                         </div>
-                        <button class="qp-copy-btn cyan" onclick="copyText('9854108580')">複製</button>
+                        <button class="qp-copy-btn cyan" onclick="copyText('98C080-VR7BC')">複製</button>
                     </div>
                     <div class="qp-box">
                         <div>
@@ -1393,10 +1382,9 @@
         ],
         '80000': [
             { code: '98C080-VR7BC', name: '8萬公里/48個月 C級保養工資', price: 3120, type: 'labor' },
-            { code: '1637756380', name: '水箱精 (2L)', price: 784, type: 'part' },
-            { code: '1610725580', name: '剎車油 (0.5L)', price: 601, type: 'part' },
-            { code: '9833351080', name: '粉塵濾芯—活性碳', price: 1191, type: 'part' },
-            { code: '9854108580', name: '粉塵濾芯—活性碳 (副)', price: 1341, type: 'part' }
+            { code: '1637756380', name: '水箱精 (2L) x4', price: 3136, type: 'part' },
+            { code: '1610725580', name: '剎車油 (0.5L) x2', price: 1202, type: 'part' },
+            { code: '9833351080', name: '粉塵濾芯—活性碳', price: 1191, type: 'part' }
         ]
     };
 
