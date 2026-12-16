@@ -1,0 +1,1542 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alfa Romeo 制動系統偏擺與厚薄差標準量測教案 // Stellantis 3300AA</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0b0f17',
+            panel: '#131924',
+            card: '#192231',
+            borderline: '#1f2937',
+            rosso: '#E11D48',
+            rossoDark: '#BE123C',
+          },
+          fontFamily: {
+            sans: ['"Noto Sans TC"', '"Inter"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'Consolas', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #0b0f17;
+      color: #F1F5F9;
+      font-family: "Noto Sans TC", "Inter", sans-serif;
+    }
+    .telemetry-grid {
+      background-image:
+        linear-gradient(to right, rgba(31, 41, 55, 0.45) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(31, 41, 55, 0.45) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: #1f2937;
+      height: 8px;
+      border-radius: 999px;
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #E11D48;
+      border: 2px solid #FFFFFF;
+      cursor: pointer;
+      box-shadow: 0 0 10px rgba(225, 29, 72, 0.8);
+    }
+    .tab-active {
+      background: linear-gradient(135deg, rgba(225, 29, 72, 0.25), rgba(190, 18, 60, 0.1));
+      border-color: #E11D48;
+      color: #FFFFFF;
+      box-shadow: 0 4px 20px -4px rgba(225, 29, 72, 0.4);
+    }
+  </style>
+</head>
+<body class="min-h-screen telemetry-grid selection:bg-rosso selection:text-white">
+
+  <!-- Top Telemetry Header -->
+  <header class="border-b border-borderline bg-panel/95 backdrop-blur sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3">
+      <div class="flex items-start sm:items-center gap-3.5">
+        <div class="w-11 h-11 rounded-xl bg-rosso/20 border border-rosso flex items-center justify-center shrink-0 shadow-lg shadow-rosso/20">
+          <svg class="w-6 h-6 text-rose-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9"></circle>
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"></path>
+          </svg>
+        </div>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-2 py-0.5 text-[11px] font-mono font-bold tracking-wider uppercase rounded bg-rosso text-white">ALFA ROMEO TECHNICAL SOP</span>
+            <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-slate-800 text-cyan-300 border border-slate-700">STELLANTIS 3300AA</span>
+            <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-slate-800 text-amber-300 border border-slate-700">VIN: ZAREAFGN9S7697417</span>
+          </div>
+          <h1 class="text-lg sm:text-xl font-black tracking-tight text-white mt-1">
+            Alfa Romeo 制動系統偏擺與厚薄差標準量測教案 // Stellantis 3300AA
+          </h1>
+        </div>
+      </div>
+
+      <!-- Direct Clickable Links to Both Google Drive Source PDFs -->
+      <div class="flex flex-wrap items-center gap-2">
+        <a href="https://drive.google.com/file/d/1JQZzR0UmDzAxtpVkJvN4q8UcLdRUN6Ng/view?usp=sharing"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-cyan-950/75 hover:bg-cyan-900/85 border border-cyan-500/50 text-cyan-200 text-xs font-semibold transition">
+          <svg class="w-4 h-4 text-cyan-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+          </svg>
+          <span>原廠規範《3300AA - 制动系统控制.pdf》</span>
+        </a>
+
+        <a href="https://drive.google.com/file/d/1rrDx6hiyUPZJvqx64g-hE3320eRdtQTm/view?usp=sharing"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-amber-950/75 hover:bg-amber-900/85 border border-amber-500/50 text-amber-200 text-xs font-semibold transition">
+          <svg class="w-4 h-4 text-amber-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+          </svg>
+          <span>同仁實測影像《實測制動盤照片.pdf》</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+    <!-- 5-Tab Navigation Bar -->
+    <nav class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-2.5" role="tablist">
+      <button onclick="switchTab('logic')" id="tab-logic" class="tab-btn tab-active text-left p-3.5 rounded-xl border border-borderline bg-panel hover:border-slate-500 transition cursor-pointer">
+        <div class="text-[11px] font-mono text-cyan-400 mb-0.5">TAB 01 · CORE LOGIC</div>
+        <div class="font-bold text-sm">核心心法與規範</div>
+        <div class="text-[11px] text-slate-400 mt-0.5">先盤後轂決策樹與三道標準</div>
+      </button>
+
+      <button onclick="switchTab('rotor-anim')" id="tab-rotor-anim" class="tab-btn text-left p-3.5 rounded-xl border border-borderline bg-panel hover:border-slate-500 transition cursor-pointer">
+        <div class="text-[11px] font-mono text-rose-400 mb-0.5">TAB 02 · ROTOR LAB</div>
+        <div class="font-bold text-sm">碟盤偏擺動畫台</div>
+        <div class="text-[11px] text-slate-400 mt-0.5">單獨模擬碟盤跳動 (&lt; 0.050 mm)</div>
+      </button>
+
+      <button onclick="switchTab('hub-anim')" id="tab-hub-anim" class="tab-btn text-left p-3.5 rounded-xl border border-borderline bg-panel hover:border-slate-500 transition cursor-pointer">
+        <div class="text-[11px] font-mono text-cyan-300 mb-0.5">TAB 03 · HUB LAB</div>
+        <div class="font-bold text-sm">輪轂法蘭動畫台</div>
+        <div class="text-[11px] text-slate-400 mt-0.5">單獨模擬哈姆偏擺 (&lt; 0.013 mm)</div>
+      </button>
+
+      <button onclick="switchTab('dtv-anim')" id="tab-dtv-anim" class="tab-btn text-left p-3.5 rounded-xl border border-borderline bg-panel hover:border-slate-500 transition cursor-pointer">
+        <div class="text-[11px] font-mono text-amber-400 mb-0.5">TAB 04 · DTV 8-POINT</div>
+        <div class="font-bold text-sm">圓周8點厚薄差施工動畫</div>
+        <div class="text-[11px] text-slate-400 mt-0.5">外徑分厘卡 8 點施工 (≤ 0.010 mm)</div>
+      </button>
+
+      <button onclick="switchTab('audit-report')" id="tab-audit-report" class="tab-btn text-left p-3.5 rounded-xl border border-borderline bg-panel hover:border-slate-500 transition cursor-pointer col-span-2 md:col-span-1">
+        <div class="text-[11px] font-mono text-emerald-400 mb-0.5">TAB 05 · AUDIT & CLAIM</div>
+        <div class="font-bold text-sm">實測影像覆盤與保固報告</div>
+        <div class="text-[11px] text-slate-400 mt-0.5">同仁 PDF 檢視與一鍵報告生成</div>
+      </button>
+    </nav>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 1: CORE LOGIC & OEM SPECS ("先盤後轂" CAUSAL ELIMINATION)           -->
+    <!-- ===================================================================== -->
+    <section id="panel-logic" class="tab-panel space-y-6">
+      <!-- First-Person Workshop Manager Briefing -->
+      <div class="bg-card border border-borderline rounded-2xl p-5 sm:p-6 shadow-xl relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-1.5 h-full bg-rosso"></div>
+        <div class="flex flex-col lg:flex-row gap-5 items-start">
+          <div class="shrink-0 flex items-center gap-3 lg:flex-col lg:items-start lg:w-52">
+            <div class="px-3 py-1.5 rounded-lg bg-rosso/20 border border-rosso/50 text-rose-300 font-bold text-xs tracking-wide">
+              依循技術簡報
+            </div>
+            <div class="text-xs text-slate-300 leading-relaxed">
+              <div class="font-bold text-white">尚鵬汽車內湖服務廠</div>
+              <div>廠長 謝或翰 </div>
+            </div>
+          </div>
+          <div class="space-y-2.5 text-sm sm:text-[15px] text-slate-200 leading-relaxed">
+            <p>
+              各位同仁，今天我以廠長的角度把 Alfa Romeo 煞車制動系統量測與保固送審的標準邏輯一次講清楚。我們廠內做任何保固判定，<strong>百分之百依照 Stellantis Service Library 原廠維修手冊《3300AA - 制动系统控制》（VIN: ZAREAFGN9S7697417）</strong>，不帶任何個人經驗猜測。
+            </p>
+            <p>
+              很多同仁看到手冊裡同時有「制動盤跳動」和「輪轂跳動」，常搞不清楚到底要先量哪一個、或者只量其中一個就急著送保固。大家把這句核心口訣記牢：<strong class="text-amber-300">「先鎖緊量碟盤（門檻 &lt; 0.050 mm）；碟盤若超標，才拆盤除鏽量輪轂（門檻 &lt; 0.013 mm）。輪轂沒歪，才算碟盤真失圓！」</strong>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive "先盤後轂" Two-Stage Causal Elimination Decision Tree -->
+      <div class="bg-panel border border-borderline rounded-2xl p-5 sm:p-6 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-mono text-cyan-400">CAUSAL ELIMINATION WORKFLOW · 3300AA</span>
+            <h2 class="text-lg sm:text-xl font-black text-white">「先盤後轂」兩階段因果排除決策樹</h2>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button onclick="simulateDecision('pass_stage1')" id="dec-btn-pass_stage1" class="dec-btn px-3 py-1.5 rounded-lg text-xs font-mono font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500 cursor-pointer">
+              模擬 1：Stage 1 合格
+            </button>
+            <button onclick="simulateDecision('rotor_fault')" id="dec-btn-rotor_fault" class="dec-btn px-3 py-1.5 rounded-lg text-xs font-mono font-bold bg-obsidian text-slate-300 border border-borderline hover:border-slate-500 cursor-pointer">
+              模擬 2：碟盤真失圓 (保固成立)
+            </button>
+            <button onclick="simulateDecision('hub_fault')" id="dec-btn-hub_fault" class="dec-btn px-3 py-1.5 rounded-lg text-xs font-mono font-bold bg-obsidian text-slate-300 border border-borderline hover:border-slate-500 cursor-pointer">
+              模擬 3：輪轂超標連帶 (抓出真兇)
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-11 gap-4 items-stretch">
+          <!-- Stage 1 Box -->
+          <div id="stage1-card" class="lg:col-span-5 bg-obsidian border-2 border-emerald-500 rounded-2xl p-5 flex flex-col justify-between transition">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="px-2.5 py-1 rounded bg-rosso/20 text-rose-300 font-mono text-xs font-bold border border-rosso/40">STAGE 1 · 先量煞車碟盤</span>
+                <span class="font-mono text-xs text-slate-400">門檻：&lt; 0.050 mm</span>
+              </div>
+              <h3 class="text-base font-bold text-white">裝上專用墊片 [0805-D] ＋車輪螺栓鎖緊後量測</h3>
+              <p class="text-xs sm:text-sm text-slate-300 mt-2 leading-relaxed">
+                拆輪後先用專用墊片 <span class="font-mono text-amber-300">[0805-D]</span> 搭配車輪螺栓擰緊，把碟盤完全壓貼在輪轂上。千分錶頂在<strong>距碟盤外緣 10 mm</strong> 處轉一圈：
+              </p>
+              <div class="mt-3 space-y-1.5 text-xs font-mono">
+                <div class="p-2 rounded-lg bg-emerald-950/40 border border-emerald-600/40 text-emerald-300">
+                  ✔ 若偏擺 &lt; 0.050 mm：整組正常，免拆碟盤，直接結案！
+                </div>
+                <div class="p-2 rounded-lg bg-rose-950/40 border border-rosso/40 text-rose-300">
+                  ➜ 若偏擺 ≥ 0.050 mm：觸發 STAGE 2，拆盤抓兇手！
+                </div>
+              </div>
+            </div>
+            <button onclick="switchTab('rotor-anim')" class="mt-4 w-full py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-mono font-bold text-cyan-300 border border-slate-600 transition cursor-pointer">
+              前往 TAB 02 觀看碟盤偏擺動畫台 →
+            </button>
+          </div>
+
+          <!-- Middle Connector Arrow -->
+          <div class="lg:col-span-1 flex items-center justify-center">
+            <div class="w-10 h-10 rounded-full bg-card border border-borderline flex items-center justify-center text-amber-400 font-mono font-bold text-lg rotate-90 lg:rotate-0">
+              ➔
+            </div>
+          </div>
+
+          <!-- Stage 2 Box -->
+          <div id="stage2-card" class="lg:col-span-5 bg-obsidian border border-borderline rounded-2xl p-5 flex flex-col justify-between transition">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="px-2.5 py-1 rounded bg-cyan-500/20 text-cyan-300 font-mono text-xs font-bold border border-cyan-500/40">STAGE 2 · 再量輪轂法蘭</span>
+                <span class="font-mono text-xs text-slate-400">門檻：&lt; 0.013 mm</span>
+              </div>
+              <h3 class="text-base font-bold text-white">拆下碟盤 → 砂紙除鏽清潔 → 單獨量輪轂</h3>
+              <p class="text-xs sm:text-sm text-slate-300 mt-2 leading-relaxed">
+                只有當 Stage 1 碟盤超標時才執行此步。用砂紙徹底清潔輪轂貼合面，千分錶頂在<strong>盡可能靠近輪轂外緣</strong>處轉一圈：
+              </p>
+              <div class="mt-3 space-y-1.5 text-xs font-mono">
+                <div class="p-2 rounded-lg bg-emerald-950/40 border border-emerald-600/40 text-emerald-300">
+                  ✔ 若輪轂 &lt; 0.013 mm（正常）：兇手確定是碟盤失圓 → 符合保固！
+                </div>
+                <div class="p-2 rounded-lg bg-amber-950/40 border border-amber-500/40 text-amber-300">
+                  ⚠ 若輪轂 ≥ 0.013 mm（超標）：兇手是輪轂變形／鏽垢，不可只換碟盤！
+                </div>
+              </div>
+            </div>
+            <button onclick="switchTab('hub-anim')" class="mt-4 w-full py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-mono font-bold text-cyan-300 border border-slate-600 transition cursor-pointer">
+              前往 TAB 03 觀看輪轂法蘭動畫台 →
+            </button>
+          </div>
+        </div>
+
+        <!-- Dynamic Decision Outcome Banner -->
+        <div id="decision-banner" class="p-4 rounded-xl bg-emerald-950/45 border border-emerald-500/50 text-sm text-emerald-200 leading-relaxed">
+          <strong>【模擬 1 結論】</strong> 鎖緊墊片 [0805-D] 後量測碟盤端面偏擺小於 0.050 mm，代表「輪轂＋碟盤」組合精度完全符合原廠規範，不需要額外拆下碟盤量測輪轂，節省無效拆裝工時。
+        </div>
+      </div>
+
+      <!-- Three OEM Specifications Card Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <div class="bg-panel border border-rosso/60 rounded-2xl p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="px-2 py-0.5 rounded text-xs font-mono font-bold bg-rosso/20 text-rose-300 border border-rosso/40">OEM SPEC 01</span>
+              <span class="text-xs font-mono text-slate-400">3300AA P.2–3</span>
+            </div>
+            <h3 class="text-base font-bold text-white">煞車碟盤端面偏擺 (Rotor Runout)</h3>
+            <div class="my-3 p-3 rounded-xl bg-obsidian border border-rosso/40 flex items-baseline justify-between">
+              <span class="text-xs text-slate-400">允許最大跳動</span>
+              <span class="text-2xl font-mono font-bold text-rose-400">&lt; 0.050 mm <span class="text-xs text-slate-400">(50 μm)</span></span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              拆下車輪量測時，必須裝上專用墊片 <strong>[0805-D]</strong> 並擰緊車輪螺栓，千分錶探針固定在<strong>距碟盤外緣 10 mm</strong> 處旋轉一整圈量測。
+            </p>
+          </div>
+          <div class="mt-3 pt-2.5 border-t border-borderline text-[11px] font-mono text-slate-400 flex justify-between">
+            <span>位置：距外緣 10 mm</span>
+            <span class="text-rose-400">須鎖緊 [0805-D]</span>
+          </div>
+        </div>
+
+        <div class="bg-panel border border-cyan-500/40 rounded-2xl p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="px-2 py-0.5 rounded text-xs font-mono font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40">OEM SPEC 02</span>
+              <span class="text-xs font-mono text-slate-400">3300AA P.4</span>
+            </div>
+            <h3 class="text-base font-bold text-white">輪轂法蘭偏擺 (Hub Flange Runout)</h3>
+            <div class="my-3 p-3 rounded-xl bg-obsidian border border-cyan-500/40 flex items-baseline justify-between">
+              <span class="text-xs text-slate-400">允許最大變形</span>
+              <span class="text-2xl font-mono font-bold text-cyan-400">&lt; 0.013 mm <span class="text-xs text-slate-400">(13 μm)</span></span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              確認傳動軸螺母扭力後，必須先用<strong>砂紙清潔輪轂與碟盤接觸面</strong>，再將千分錶頂在<strong>盡可能靠近輪轂外緣</strong>處旋轉一整圈量測。
+            </p>
+          </div>
+          <div class="mt-3 pt-2.5 border-t border-borderline text-[11px] font-mono text-slate-400 flex justify-between">
+            <span>位置：靠近輪轂外緣</span>
+            <span class="text-cyan-400">須先砂紙除鏽</span>
+          </div>
+        </div>
+
+        <div class="bg-panel border border-amber-500/40 rounded-2xl p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="px-2 py-0.5 rounded text-xs font-mono font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40">OEM SPEC 03</span>
+              <span class="text-xs font-mono text-slate-400">3300AA P.3–4</span>
+            </div>
+            <h3 class="text-base font-bold text-white">圓周 8 點厚薄差 (DTV)</h3>
+            <div class="my-3 p-3 rounded-xl bg-obsidian border border-amber-500/40 flex items-baseline justify-between">
+              <span class="text-xs text-slate-400">同一圓周厚度偏差</span>
+              <span class="text-2xl font-mono font-bold text-amber-400">≤ 0.010 mm <span class="text-xs text-slate-400">(10 μm)</span></span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              使用 <strong>0–50 mm 外徑分厘卡（千分尺）</strong>，在<strong>距碟盤外緣 5 mm 的圓周上等距量測 8 個點</strong>（或用叉具 [0805-K] 旋轉一圈），最大值減最小值不得超過 0.010 mm。
+            </p>
+          </div>
+          <div class="mt-3 pt-2.5 border-t border-borderline text-[11px] font-mono text-slate-400 flex justify-between">
+            <span>位置：距外緣 5 mm（8 點）</span>
+            <button onclick="switchTab('dtv-anim')" class="text-amber-300 underline cursor-pointer">看 8 點施工動畫 →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 2: DEDICATED BRAKE ROTOR RUNOUT ANIMATION LAB (< 0.050 mm)        -->
+    <!-- ===================================================================== -->
+    <section id="panel-rotor-anim" class="tab-panel hidden space-y-6">
+      <div class="bg-panel border border-borderline rounded-2xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div>
+            <span class="text-xs font-mono text-rose-400 font-bold">STAGE 1 DEDICATED SIMULATION · BRAKE ROTOR RUNOUT (&lt; 0.050 mm)</span>
+            <h2 class="text-lg sm:text-xl font-black text-white">煞車碟盤端面偏擺專用動畫台（距外緣 10 mm 量測）</h2>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="rotor-play-btn" onclick="toggleRotorPlay()" class="px-3.5 py-1.5 rounded-lg text-xs font-mono font-bold bg-rosso hover:bg-rossoDark text-white transition cursor-pointer">
+              ❚❚ 暫停旋轉
+            </button>
+            <button onclick="resetRotorAngle()" class="px-3 py-1.5 rounded-lg text-xs font-mono font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 transition cursor-pointer">
+              ↺ 歸零 (0°)
+            </button>
+          </div>
+        </div>
+
+        <!-- 3 Presets for Rotor Lab -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <button onclick="setRotorPreset('A')" id="rpreset-A" class="rpreset-btn text-left p-3.5 rounded-xl border border-borderline bg-obsidian hover:border-slate-500 transition cursor-pointer">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-mono font-bold text-emerald-400">情境 A · 標準新品合格</span>
+              <span class="px-2 py-0.5 text-[10px] font-mono rounded bg-emerald-500/20 text-emerald-300">&lt; 0.050 mm PASS</span>
+            </div>
+            <div class="text-xs text-slate-300 mt-1">已鎖 [0805-D] 墊片螺栓 · 實測 0.025 mm (25 μm)</div>
+          </button>
+
+          <button onclick="setRotorPreset('B')" id="rpreset-B" class="rpreset-btn text-left p-3.5 rounded-xl border border-rosso bg-rosso/15 transition cursor-pointer">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-mono font-bold text-amber-300">情境 B · CEU-1628 未鎖墊片假性偏擺</span>
+              <span class="px-2 py-0.5 text-[10px] font-mono rounded bg-amber-500/20 text-amber-300">程序不符警示</span>
+            </div>
+            <div class="text-xs text-slate-300 mt-1">未鎖車輪螺栓 · 錶針跳動 20→90 μm (0.070 mm)</div>
+          </button>
+
+          <button onclick="setRotorPreset('C')" id="rpreset-C" class="rpreset-btn text-left p-3.5 rounded-xl border border-borderline bg-obsidian hover:border-slate-500 transition cursor-pointer">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-mono font-bold text-rose-400">情境 C · 鎖緊後真性失圓超標</span>
+              <span class="px-2 py-0.5 text-[10px] font-mono rounded bg-rosso/30 text-rose-200">≥ 0.050 mm 保固門檻</span>
+            </div>
+            <div class="text-xs text-slate-300 mt-1">已鎖 [0805-D] 墊片螺栓 · 實測 0.065 mm (65 μm)</div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Rotor Mechanical Cross-Section & Mitutoyo 1μm Gauge Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- Left 7 Cols: Mechanical Side-View & Front-View Synchronized Animation -->
+        <div class="lg:col-span-7 bg-panel border border-borderline rounded-2xl p-5 flex flex-col justify-between space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-mono text-cyan-400">MECHANICAL WOBBLE & PROBE PLUNGER PHYSICS</span>
+            <span id="rotor-clamp-badge" class="px-2.5 py-1 rounded-lg bg-amber-500/20 border border-amber-500/50 text-amber-300 font-mono text-xs font-bold">
+              ⚠ 未鎖 [0805-D] 墊片螺栓（間隙晃動中）
+            </span>
+          </div>
+
+          <!-- Dual-View SVG: Front Rotor Rotation + Side Cross-Section Plunger Push -->
+          <div class="bg-obsidian border border-borderline rounded-xl p-3">
+            <svg viewBox="0 0 640 270" class="w-full h-64">
+              <!-- LEFT HALF: Front View of Brake Rotor -->
+              <text x="155" y="20" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">正面旋轉視角 (360°)</text>
+              <g id="rotor-front-spin" transform="rotate(0 155 142)">
+                <circle cx="155" cy="142" r="98" fill="#334155" stroke="#64748B" stroke-width="3" />
+                <circle cx="155" cy="142" r="88" fill="none" stroke="#94A3B8" stroke-width="1" stroke-dasharray="4 3" />
+                <circle cx="155" cy="142" r="58" fill="#1E293B" stroke="#475569" stroke-width="2" />
+                <circle cx="155" cy="142" r="42" fill="#0F172A" stroke="#64748B" stroke-width="2" />
+                <circle cx="155" cy="142" r="18" fill="#1E293B" stroke="#94A3B8" stroke-width="2" />
+                <g id="rotor-front-bolts"></g>
+                <!-- Red Paint Reference Line -->
+                <line x1="155" y1="44" x2="155" y2="98" stroke="#E11D48" stroke-width="4" stroke-linecap="round" />
+              </g>
+              <!-- Probe Contact Point at 10mm from outer edge -->
+              <circle cx="243" cy="142" r="5" fill="#E11D48" stroke="#FFFFFF" stroke-width="1.5" />
+              <line x1="248" y1="142" x2="288" y2="142" stroke="#E11D48" stroke-width="2.5" />
+              <text x="268" y="132" text-anchor="middle" fill="#FDA4AF" font-family="JetBrains Mono, monospace" font-size="10">距外緣 10mm</text>
+
+              <!-- Divider -->
+              <line x1="315" y1="15" x2="315" y2="255" stroke="#1f2937" stroke-width="2" stroke-dasharray="4 4" />
+
+              <!-- RIGHT HALF: Side Cross-Section showing Axial Wobble & Plunger Travel -->
+              <text x="478" y="20" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">側面剖視放大（端面跳動與探針伸縮）</text>
+              <!-- Fixed Hub Base -->
+              <rect x="355" y="95" width="38" height="94" rx="4" fill="#1E293B" stroke="#64748B" stroke-width="2" />
+              <text x="374" y="146" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="10" transform="rotate(-90 374 146)">HUB 輪轂</text>
+
+              <!-- Tilting Rotor Cross-Section (Animated via JS) -->
+              <g id="rotor-side-tilting" transform="rotate(0 395 142)">
+                <!-- Rotor Hat & Friction Disc -->
+                <rect x="395" y="102" width="16" height="80" fill="#334155" stroke="#94A3B8" stroke-width="1.5" />
+                <rect x="411" y="42" width="22" height="200" rx="3" fill="#475569" stroke="#CBD5E1" stroke-width="2" />
+                <!-- Ventilated Cooling Vanes -->
+                <line x1="422" y1="50" x2="422" y2="234" stroke="#0F172A" stroke-width="3" stroke-dasharray="8 6" />
+                <!-- Spacer [0805-D] + Bolt visual on side view -->
+                <g id="rotor-side-spacer">
+                  <rect x="411" y="110" width="14" height="12" fill="#10B981" />
+                  <rect x="425" y="112" width="14" height="8" fill="#CBD5E1" />
+                </g>
+              </g>
+
+              <!-- Dial Indicator Stem & Spring Plunger (Animated horizontally with rotor surface) -->
+              <rect x="520" y="52" width="84" height="24" rx="5" fill="#1E293B" stroke="#06B6D4" stroke-width="1.5" />
+              <text x="562" y="68" text-anchor="middle" fill="#67E8F9" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">1μm 千分錶</text>
+              <line x1="562" y1="76" x2="562" y2="95" stroke="#94A3B8" stroke-width="4" />
+              <!-- Plunger Rod -->
+              <line id="rotor-side-plunger" x1="433" y1="62" x2="520" y2="62" stroke="#E11D48" stroke-width="4" stroke-linecap="round" />
+              <circle id="rotor-side-tip" cx="433" cy="62" r="4.5" fill="#FACC15" stroke="#0F172A" stroke-width="1.5" />
+              <text x="485" y="46" text-anchor="middle" fill="#FDE047" font-family="JetBrains Mono, monospace" font-size="10">彈簧探針 (外緣10mm)</text>
+
+              <!-- Live Waveform Strip at Bottom Right -->
+              <rect x="340" y="205" width="280" height="52" rx="8" fill="#131924" stroke="#1f2937" />
+              <line x1="340" y1="231" x2="620" y2="231" stroke="#E11D48" stroke-width="1" stroke-dasharray="3 3" />
+              <text x="346" y="227" fill="#FDA4AF" font-family="JetBrains Mono, monospace" font-size="8.5">上限 50 μm (0.050 mm)</text>
+              <path id="rotor-wave-path" fill="none" stroke="#E11D48" stroke-width="2.2" />
+              <line id="rotor-wave-cursor" x1="340" y1="205" x2="340" y2="257" stroke="#FACC15" stroke-width="1.5" />
+            </svg>
+          </div>
+
+          <!-- Angle Scrubber -->
+          <div class="bg-obsidian border border-borderline rounded-xl p-3 space-y-1.5">
+            <div class="flex justify-between text-xs font-mono">
+              <span class="text-slate-400">手動控制碟盤旋轉角度 (0°–360°)</span>
+              <span id="rotor-angle-text" class="text-cyan-300 font-bold">0°</span>
+            </div>
+            <input id="rotor-scrubber" type="range" min="0" max="360" value="0" oninput="onRotorManualAngle(this.value)" class="w-full" />
+          </div>
+        </div>
+
+        <!-- Right 5 Cols: Dedicated Mitutoyo 1μm Dial Face & Commentary -->
+        <div class="lg:col-span-5 bg-panel border border-borderline rounded-2xl p-5 flex flex-col items-center justify-between space-y-4">
+          <div class="w-full flex items-center justify-between">
+            <div>
+              <span class="text-xs font-mono text-rose-400 font-bold">MITUTOYO 1 μm PRECISION DIAL</span>
+              <h3 class="text-base font-bold text-white">碟盤偏擺即時讀值 (上限 &lt; 0.050 mm)</h3>
+            </div>
+            <span id="rotor-status-pill" class="px-2.5 py-1 rounded text-xs font-mono font-bold bg-amber-500/20 text-amber-300 border border-amber-500">
+              未鎖緊無效 (0.070 mm)
+            </span>
+          </div>
+
+          <svg viewBox="0 0 300 300" class="w-60 h-60 drop-shadow-2xl">
+            <circle cx="150" cy="150" r="140" fill="#1E293B" stroke="#475569" stroke-width="4" />
+            <circle cx="150" cy="150" r="128" fill="#F8FAFC" stroke="#0F172A" stroke-width="2.5" />
+            <path d="M 150 32 A 118 118 0 0 1 150 268" fill="none" stroke="rgba(16, 185, 129, 0.22)" stroke-width="14" />
+            <path d="M 150 268 A 118 118 0 0 1 150 32" fill="none" stroke="rgba(225, 29, 72, 0.24)" stroke-width="14" />
+            <g id="rotor-dial-ticks"></g>
+            <polygon points="150,276 144,288 156,288" fill="#E11D48" />
+            <text x="150" y="98" text-anchor="middle" fill="#0F172A" font-family="Inter, sans-serif" font-weight="800" font-size="13">Mitutoyo</text>
+            <text x="150" y="113" text-anchor="middle" fill="#475569" font-family="JetBrains Mono, monospace" font-weight="700" font-size="10">1 μm · LIMIT &lt; 50 μm</text>
+            <circle cx="115" cy="150" r="21" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.5" />
+            <line x1="115" y1="150" x2="115" y2="134" stroke="#0F172A" stroke-width="2" stroke-linecap="round" />
+            <g id="rotor-dial-needle" transform="rotate(0 150 150)">
+              <line x1="150" y1="178" x2="150" y2="38" stroke="#E11D48" stroke-width="3" stroke-linecap="round" />
+              <circle cx="150" cy="150" r="8" fill="#0F172A" stroke="#E11D48" stroke-width="2.5" />
+            </g>
+          </svg>
+
+          <div class="w-full grid grid-cols-3 gap-2 text-center bg-obsidian p-3 rounded-xl border border-borderline font-mono">
+            <div>
+              <div class="text-[10px] text-slate-400">MIN / MAX</div>
+              <div id="rotor-minmax" class="text-xs font-bold text-slate-200">20 / 90 μm</div>
+            </div>
+            <div class="border-x border-borderline">
+              <div class="text-[10px] text-slate-400">即時指針</div>
+              <div id="rotor-live" class="text-xs font-bold text-cyan-300">20 μm</div>
+            </div>
+            <div>
+              <div class="text-[10px] text-slate-400">總偏擺量</div>
+              <div id="rotor-tir" class="text-xs font-bold text-rose-400">0.070 mm</div>
+            </div>
+          </div>
+
+          <div id="rotor-commentary" class="w-full p-3.5 rounded-xl bg-obsidian border-l-4 border-amber-400 text-xs text-slate-200 leading-relaxed">
+            <strong>廠長提示：</strong> 畫面右側剖視圖可以清楚看到，當沒有裝上 [0805-D] 墊片並擰緊車輪螺栓時，碟盤與輪轂貼合面存在間隙，旋轉時會產生額外晃動，導致指針在 20–90 μm（0.070 mm）之間大幅擺動。請切換「情境 C」觀察鎖緊後的真性失圓。
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 3: DEDICATED WHEEL HUB FLANGE RUNOUT ANIMATION LAB (< 0.013 mm)   -->
+    <!-- ===================================================================== -->
+    <section id="panel-hub-anim" class="tab-panel hidden space-y-6">
+      <div class="bg-panel border border-borderline rounded-2xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div>
+            <span class="text-xs font-mono text-cyan-400 font-bold">STAGE 2 DEDICATED SIMULATION · WHEEL HUB RUNOUT (&lt; 0.013 mm)</span>
+            <h2 class="text-lg sm:text-xl font-black text-white">輪轂法蘭偏擺專用動畫台（拆盤除鏽後靠近外緣量測）</h2>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="hub-play-btn" onclick="toggleHubPlay()" class="px-3.5 py-1.5 rounded-lg text-xs font-mono font-bold bg-cyan-600 hover:bg-cyan-500 text-white transition cursor-pointer">
+              ❚❚ 暫停旋轉
+            </button>
+            <button onclick="resetHubAngle()" class="px-3 py-1.5 rounded-lg text-xs font-mono font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 transition cursor-pointer">
+              ↺ 歸零 (0°)
+            </button>
+          </div>
+        </div>
+
+        <!-- 3 Presets for Hub Lab -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <button onclick="setHubPreset('A')" id="hpreset-A" class="hpreset-btn text-left p-3.5 rounded-xl border border-cyan-500 bg-cyan-500/15 transition cursor-pointer">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-mono font-bold text-emerald-400">情境 A · 砂紙除鏽後輪轂正常</span>
+              <span class="px-2 py-0.5 text-[10px] font-mono rounded bg-emerald-500/20 text-emerald-300">&lt; 0.013 mm PASS</span>
+            </div>
+            <div class="text-xs text-slate-300 mt-1">接觸面已砂紙清潔 · 實測 0.008 mm (8 μm) → 排除輪轂問題</div>
+          </button>
+
+          <button onclick="setHubPreset('B')" id="hpreset-B" class="hpreset-btn text-left p-3.5 rounded-xl border border-borderline bg-obsidian hover:border-slate-500 transition cursor-pointer">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-mono font-bold text-amber-300">情境 B · 未除鏽導致探針跳動</span>
+              <span class="px-2 py-0.5 text-[10px] font-mono rounded bg-amber-500/20 text-amber-300">需砂紙清潔複測</span>
+            </div>
+            <div class="text-xs text-slate-300 mt-1">法蘭面氧化鏽垢凸起 · 實測 0.022 mm (22 μm) 假性超標</div>
+          </button>
+
+          <button onclick="setHubPreset('C')" id="hpreset-C" class="hpreset-btn text-left p-3.5 rounded-xl border border-borderline bg-obsidian hover:border-slate-500 transition cursor-pointer">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-mono font-bold text-rose-400">情境 C · 輪轂法蘭本體變形</span>
+              <span class="px-2 py-0.5 text-[10px] font-mono rounded bg-rosso/30 text-rose-200">≥ 0.013 mm 輪轂異常</span>
+            </div>
+            <div class="text-xs text-slate-300 mt-1">已清潔仍實測 0.028 mm (28 μm) → 須檢修輪轂軸承總成</div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Hub Flange Dedicated SVG & Mitutoyo 1μm Gauge -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-7 bg-panel border border-borderline rounded-2xl p-5 flex flex-col justify-between space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-mono text-cyan-400">EXPOSED WHEEL HUB FLANGE METROLOGY (3300AA P.4)</span>
+            <span id="hub-clean-badge" class="px-2.5 py-1 rounded-lg bg-emerald-500/20 border border-emerald-500/50 text-emerald-300 font-mono text-xs font-bold">
+              ✔ 已使用砂紙清潔輪轂接觸面
+            </span>
+          </div>
+
+          <div class="bg-obsidian border border-borderline rounded-xl p-3">
+            <svg viewBox="0 0 640 270" class="w-full h-64">
+              <!-- LEFT: Exposed Hub Flange Front View -->
+              <text x="155" y="20" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">拆盤後裸露輪轂正面 (360°)</text>
+              <g id="hub-front-spin" transform="rotate(0 155 142)">
+                <!-- Hub Flange Outer Ring -->
+                <circle cx="155" cy="142" r="86" fill="#1E293B" stroke="#06B6D4" stroke-width="3" />
+                <!-- Rust Spots Group (Visible in Preset B) -->
+                <g id="hub-rust-spots" class="hidden">
+                  <circle cx="155" cy="72" r="10" fill="rgba(217, 119, 6, 0.55)" />
+                  <circle cx="212" cy="122" r="12" fill="rgba(180, 83, 9, 0.6)" />
+                  <circle cx="110" cy="185" r="9" fill="rgba(217, 119, 6, 0.5)" />
+                </g>
+                <!-- Center Spigot & Axle Nut -->
+                <circle cx="155" cy="142" r="36" fill="#0F172A" stroke="#64748B" stroke-width="2" />
+                <polygon points="155,120 174,131 174,153 155,164 136,153 136,131" fill="#334155" stroke="#94A3B8" stroke-width="2" />
+                <circle cx="155" cy="142" r="10" fill="#0b0f17" />
+                <!-- 5 Threaded Bolt Holes + 1 Locator Hole -->
+                <circle cx="155" cy="84" r="7" fill="#0b0f17" stroke="#64748B" stroke-width="1.5" />
+                <circle cx="210" cy="124" r="7" fill="#0b0f17" stroke="#64748B" stroke-width="1.5" />
+                <circle cx="189" cy="189" r="7" fill="#0b0f17" stroke="#64748B" stroke-width="1.5" />
+                <circle cx="121" cy="189" r="7" fill="#0b0f17" stroke="#64748B" stroke-width="1.5" />
+                <circle cx="100" cy="124" r="7" fill="#0b0f17" stroke="#64748B" stroke-width="1.5" />
+                <!-- Reference Line -->
+                <line x1="155" y1="56" x2="155" y2="105" stroke="#06B6D4" stroke-width="3.5" stroke-linecap="round" />
+              </g>
+
+              <!-- Probe Tip as Close as Possible to Hub Outer Edge -->
+              <circle cx="233" cy="142" r="5" fill="#06B6D4" stroke="#FFFFFF" stroke-width="1.5" />
+              <line x1="238" y1="142" x2="292" y2="142" stroke="#06B6D4" stroke-width="2.5" />
+              <text x="268" y="131" text-anchor="middle" fill="#67E8F9" font-family="JetBrains Mono, monospace" font-size="10">盡量靠近外緣</text>
+
+              <!-- Divider -->
+              <line x1="315" y1="15" x2="315" y2="255" stroke="#1f2937" stroke-width="2" stroke-dasharray="4 4" />
+
+              <!-- RIGHT: Side View of Hub Flange & Magnetic Stand on Suspension Arm -->
+              <text x="478" y="20" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">輪轂法蘭側面與磁性表座架設</text>
+              <!-- Knuckle / Bearing Housing -->
+              <rect x="345" y="92" width="46" height="100" rx="6" fill="#1E293B" stroke="#475569" stroke-width="2" />
+              <text x="368" y="146" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="9.5" transform="rotate(-90 368 146)">羊角／軸承座</text>
+
+              <!-- Tilting Hub Flange -->
+              <g id="hub-side-tilting" transform="rotate(0 395 142)">
+                <rect x="395" y="54" width="20" height="176" rx="3" fill="#334155" stroke="#06B6D4" stroke-width="2" />
+                <rect x="415" y="114" width="18" height="56" rx="2" fill="#475569" stroke="#94A3B8" stroke-width="1.5" />
+              </g>
+
+              <!-- Magnetic Base & Gauge -->
+              <rect x="520" y="58" width="84" height="24" rx="5" fill="#1E293B" stroke="#06B6D4" stroke-width="1.5" />
+              <text x="562" y="74" text-anchor="middle" fill="#67E8F9" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">1μm 千分錶</text>
+              <line id="hub-side-plunger" x1="415" y1="70" x2="520" y2="70" stroke="#06B6D4" stroke-width="4" stroke-linecap="round" />
+              <circle id="hub-side-tip" cx="415" cy="70" r="4.5" fill="#FACC15" stroke="#0F172A" stroke-width="1.5" />
+
+              <!-- Live Waveform Strip at Bottom Right -->
+              <rect x="340" y="205" width="280" height="52" rx="8" fill="#131924" stroke="#1f2937" />
+              <line x1="340" y1="238" x2="620" y2="238" stroke="#E11D48" stroke-width="1" stroke-dasharray="3 3" />
+              <text x="346" y="234" fill="#FDA4AF" font-family="JetBrains Mono, monospace" font-size="8.5">輪轂上限 13 μm (0.013 mm)</text>
+              <path id="hub-wave-path" fill="none" stroke="#06B6D4" stroke-width="2.2" />
+              <line id="hub-wave-cursor" x1="340" y1="205" x2="340" y2="257" stroke="#FACC15" stroke-width="1.5" />
+            </svg>
+          </div>
+
+          <div class="bg-obsidian border border-borderline rounded-xl p-3 space-y-1.5">
+            <div class="flex justify-between text-xs font-mono">
+              <span class="text-slate-400">手動控制輪轂旋轉角度 (0°–360°)</span>
+              <span id="hub-angle-text" class="text-cyan-300 font-bold">0°</span>
+            </div>
+            <input id="hub-scrubber" type="range" min="0" max="360" value="0" oninput="onHubManualAngle(this.value)" class="w-full" />
+          </div>
+        </div>
+
+        <!-- Right 5 Cols: Dedicated Hub Mitutoyo 1μm Dial Face -->
+        <div class="lg:col-span-5 bg-panel border border-borderline rounded-2xl p-5 flex flex-col items-center justify-between space-y-4">
+          <div class="w-full flex items-center justify-between">
+            <div>
+              <span class="text-xs font-mono text-cyan-400 font-bold">MITUTOYO 1 μm PRECISION DIAL</span>
+              <h3 class="text-base font-bold text-white">輪轂偏擺即時讀值 (上限 &lt; 0.013 mm)</h3>
+            </div>
+            <span id="hub-status-pill" class="px-2.5 py-1 rounded text-xs font-mono font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500">
+              &lt; 0.013 mm 合格
+            </span>
+          </div>
+
+          <svg viewBox="0 0 300 300" class="w-60 h-60 drop-shadow-2xl">
+            <circle cx="150" cy="150" r="140" fill="#1E293B" stroke="#475569" stroke-width="4" />
+            <circle cx="150" cy="150" r="128" fill="#F8FAFC" stroke="#0F172A" stroke-width="2.5" />
+            <!-- Safe Zone: 0 to 13 μm -->
+            <path d="M 150 32 A 118 118 0 0 1 236 69" fill="none" stroke="rgba(6, 182, 212, 0.28)" stroke-width="14" />
+            <!-- Over Zone: 13 to 100 μm -->
+            <path d="M 236 69 A 118 118 0 1 1 150 32" fill="none" stroke="rgba(225, 29, 72, 0.18)" stroke-width="14" />
+            <g id="hub-dial-ticks"></g>
+            <circle cx="239" cy="66" r="5" fill="#E11D48" />
+            <text x="150" y="98" text-anchor="middle" fill="#0F172A" font-family="Inter, sans-serif" font-weight="800" font-size="13">Mitutoyo</text>
+            <text x="150" y="113" text-anchor="middle" fill="#475569" font-family="JetBrains Mono, monospace" font-weight="700" font-size="10">1 μm · LIMIT &lt; 13 μm</text>
+            <circle cx="115" cy="150" r="21" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.5" />
+            <line x1="115" y1="150" x2="115" y2="134" stroke="#0F172A" stroke-width="2" stroke-linecap="round" />
+            <g id="hub-dial-needle" transform="rotate(0 150 150)">
+              <line x1="150" y1="178" x2="150" y2="38" stroke="#0284C7" stroke-width="3" stroke-linecap="round" />
+              <circle cx="150" cy="150" r="8" fill="#0F172A" stroke="#0284C7" stroke-width="2.5" />
+            </g>
+          </svg>
+
+          <div class="w-full grid grid-cols-3 gap-2 text-center bg-obsidian p-3 rounded-xl border border-borderline font-mono">
+            <div>
+              <div class="text-[10px] text-slate-400">MIN / MAX</div>
+              <div id="hub-minmax" class="text-xs font-bold text-slate-200">0 / 8 μm</div>
+            </div>
+            <div class="border-x border-borderline">
+              <div class="text-[10px] text-slate-400">即時指針</div>
+              <div id="hub-live" class="text-xs font-bold text-cyan-300">0 μm</div>
+            </div>
+            <div>
+              <div class="text-[10px] text-slate-400">輪轂偏擺量</div>
+              <div id="hub-tir" class="text-xs font-bold text-emerald-400">0.008 mm</div>
+            </div>
+          </div>
+
+          <div id="hub-commentary" class="w-full p-3.5 rounded-xl bg-obsidian border-l-4 border-emerald-400 text-xs text-slate-200 leading-relaxed">
+            <strong>廠長判定：</strong> 經砂紙清潔接觸面後，輪轂偏擺僅 0.008 mm（小於原廠 0.013 mm 上限），證明輪轂與軸承基準完全正常。此時再結合 Stage 1 鎖緊碟盤超標數據，即可 100% 鎖定是「煞車碟盤本體失圓」。
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 4: DTV 8-POINT CIRCUMFERENTIAL CONSTRUCTION ANIMATION             -->
+    <!-- ===================================================================== -->
+    <section id="panel-dtv-anim" class="tab-panel hidden space-y-6">
+      <div class="bg-panel border border-borderline rounded-2xl p-5 space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div>
+            <span class="text-xs font-mono text-amber-400 font-bold">DISC THICKNESS VARIATION (DTV) · 3300AA P.3–4</span>
+            <h2 class="text-lg sm:text-xl font-black text-white">圓周 8 點厚薄差外徑分厘卡施工動畫（距外緣 5 mm · 規範 ≤ 0.010 mm）</h2>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="setDtvMode('pass')" id="dtv-btn-pass" class="px-3 py-1.5 rounded-lg text-xs font-mono font-bold bg-obsidian text-slate-300 border border-borderline hover:border-slate-500 cursor-pointer">
+              範例 A：正常碟盤 (DTV = 0.006 mm)
+            </button>
+            <button onclick="setDtvMode('fail')" id="dtv-btn-fail" class="px-3 py-1.5 rounded-lg text-xs font-mono font-bold bg-rosso/20 text-rose-300 border border-rosso cursor-pointer">
+              範例 B：磨損變形碟盤 (DTV = 0.018 mm)
+            </button>
+            <button id="dtv-play-btn" onclick="toggleDtvAutoStep()" class="px-3.5 py-1.5 rounded-lg text-xs font-mono font-bold bg-amber-500 hover:bg-amber-400 text-slate-950 transition cursor-pointer">
+              ❚❚ 暫停自動施工
+            </button>
+          </div>
+        </div>
+
+        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+          <strong>什麼是圓周 8 點厚薄差？</strong> 偏擺（Runout）是量整片碟盤有沒有「左右歪斜搖晃」；而厚薄差（DTV）是用 <strong>0–50 mm 外徑分厘卡（千分尺）</strong>，在<strong>距離碟盤外緣 5 mm 的同一圈圓周上等距夾取 8 個點</strong>（12:00、1:30、3:00、4:30、6:00、7:30、9:00、10:30），算出 <strong>「最厚點 − 最薄點」</strong>。只要差值超過 <span class="font-mono text-amber-300">0.010 mm</span>，踩煞車時來令片就會像夾在波浪板上產生脈動抖動。
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- Left 6 Cols: Interactive 8-Point Rotor & Moving Micrometer Construction SVG -->
+        <div class="lg:col-span-6 bg-panel border border-borderline rounded-2xl p-5 flex flex-col items-center justify-between space-y-3">
+          <div class="w-full flex items-center justify-between text-xs font-mono">
+            <span class="text-amber-300 font-bold">施工位置：距外緣 5 mm 圓周 8 點（點擊點位可手動量測）</span>
+            <span id="dtv-step-indicator" class="px-2 py-0.5 rounded bg-obsidian border border-borderline text-cyan-300">POINT #1 (12:00)</span>
+          </div>
+
+          <svg viewBox="0 0 360 360" class="w-72 h-72 sm:w-80 sm:h-80">
+            <!-- Brake Rotor Body -->
+            <circle cx="180" cy="180" r="132" fill="#334155" stroke="#64748B" stroke-width="3" />
+            <!-- 5mm Inspection Perimeter Dashed Ring -->
+            <circle cx="180" cy="180" r="120" fill="none" stroke="#F59E0B" stroke-width="1.5" stroke-dasharray="5 4" />
+            <text x="180" y="38" text-anchor="middle" fill="#FCD34D" font-family="JetBrains Mono, monospace" font-size="10">距外緣 5 mm 量測軌跡圈</text>
+            <!-- Inner Hat -->
+            <circle cx="180" cy="180" r="76" fill="#1E293B" stroke="#475569" stroke-width="2" />
+            <circle cx="180" cy="180" r="52" fill="#0F172A" stroke="#64748B" stroke-width="2" />
+            <circle cx="180" cy="180" r="22" fill="#1E293B" stroke="#94A3B8" stroke-width="2" />
+
+            <!-- 8 Clock Measurement Nodes (Generated via JS) -->
+            <g id="dtv-clock-nodes"></g>
+
+            <!-- Animated C-Frame Outside Micrometer (0-50mm) that moves around the 8 points -->
+            <g id="micrometer-tool-group" transform="translate(180, 60) rotate(0)">
+              <!-- C-Frame Anvil & Spindle Clamping the 5mm Perimeter -->
+              <path d="M -12 -8 L -12 -34 Q 0 -46 12 -34 L 12 -8" fill="none" stroke="#38BDF8" stroke-width="5" stroke-linecap="round" />
+              <!-- Thimble Barrel -->
+              <rect x="10" y="-22" width="32" height="10" rx="2" fill="#0284C7" stroke="#E0F2FE" stroke-width="1" />
+              <rect x="42" y="-20" width="12" height="6" rx="1" fill="#FACC15" />
+              <!-- Active Clamping Pulse Ring -->
+              <circle cx="0" cy="0" r="11" fill="none" stroke="#FACC15" stroke-width="2" />
+            </g>
+          </svg>
+
+          <!-- Live Micrometer Digital Readout Bar -->
+          <div class="w-full grid grid-cols-3 gap-2 bg-obsidian border border-borderline rounded-xl p-3 text-center font-mono">
+            <div>
+              <div class="text-[10px] text-slate-400">當前分厘卡讀值</div>
+              <div id="dtv-current-read" class="text-sm font-bold text-cyan-300">28.004 mm</div>
+            </div>
+            <div class="border-x border-borderline">
+              <div class="text-[10px] text-slate-400">MAX − MIN 算式</div>
+              <div id="dtv-formula-read" class="text-xs font-bold text-slate-200 mt-0.5">28.006 − 27.988</div>
+            </div>
+            <div>
+              <div class="text-[10px] text-slate-400">圓周厚薄差 (DTV)</div>
+              <div id="dtv-result-read" class="text-sm font-bold text-rose-400">0.018 mm (&gt;0.010)</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right 6 Cols: 8-Point Data Table & Construction Step Guide -->
+        <div class="lg:col-span-6 bg-panel border border-borderline rounded-2xl p-5 flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-base font-bold text-white">8 點位實測數據紀錄表（上限 ≤ 0.010 mm）</h3>
+              <span id="dtv-verdict-tag" class="px-2.5 py-0.5 rounded text-xs font-mono font-bold bg-rosso/25 text-rose-300 border border-rosso">
+                DTV 超標 (0.018 mm)
+              </span>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" id="dtv-table-grid"></div>
+          </div>
+
+          <div class="bg-obsidian border border-borderline rounded-xl p-4 space-y-2 text-xs text-slate-300 leading-relaxed">
+            <div class="font-bold text-amber-300 font-mono">3300AA 施工要領（第 3–4 頁）：</div>
+            <ul class="list-disc pl-4 space-y-1">
+              <li><strong>工具規格</strong>：使用量程 <span class="font-mono text-white">0–50 mm</span> 外徑千分尺（分厘卡），量測前必須先用標準校正規棒歸零。</li>
+              <li><strong>量測位置</strong>：測砧必須避開碟盤最外緣毛邊與防鏽倒角，精準落在<strong>距外緣 5 mm</strong> 的有效摩擦軌道上。</li>
+              <li><strong>雙重舉證價值</strong>：當碟盤端面偏擺 ≥ 0.050 mm 且連帶磨出 DTV &gt; 0.010 mm 時，兩組數據互相印證，能讓保固審核一次通過。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 5: TECHNICIAN FIELD PHOTOS REVIEW & WARRANTY REPORT GENERATOR     -->
+    <!-- ===================================================================== -->
+    <section id="panel-audit-report" class="tab-panel hidden space-y-6">
+      <!-- Embedded PDF Viewer + 3 Field Photo Breakdown Cards -->
+      <div class="bg-panel border border-borderline rounded-2xl p-5 sm:p-6 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-mono text-amber-400">FIELD PHOTO AUDIT · CEU-1628 / ZAREAFGN9S7697417</span>
+            <h2 class="text-lg sm:text-xl font-black text-white">同仁實測影像《實測制動盤照片.pdf》線上檢視與覆盤</h2>
+          </div>
+          <a href="https://drive.google.com/file/d/1rrDx6hiyUPZJvqx64g-hE3320eRdtQTm/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-mono text-amber-300 border border-slate-600">
+            新分頁開啟完整 PDF ↗
+          </a>
+        </div>
+
+        <!-- Embedded Google Drive PDF Previewer -->
+        <div class="w-full rounded-xl overflow-hidden border border-borderline bg-obsidian">
+          <iframe
+            src="https://drive.google.com/file/d/1rrDx6hiyUPZJvqx64g-hE3320eRdtQTm/preview"
+            class="w-full h-80 sm:h-96"
+            allow="autoplay"
+            title="同仁實測制動盤照片 PDF 預覽">
+          </iframe>
+        </div>
+
+        <!-- 3 Scene Audit Cards + Local Photo Drop Fallback -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          <div class="bg-obsidian border border-borderline rounded-xl p-4 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="px-2 py-0.5 rounded text-xs font-mono font-bold bg-emerald-500/20 text-emerald-300">影像 1 · 1μm 錶面特寫</span>
+              <span class="text-[11px] font-mono text-slate-400">20 → 90 μm</span>
+            </div>
+            <h4 class="text-sm font-bold text-white">高精密千分錶與基準紅線標記</h4>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              <strong class="text-emerald-300">✔ 合規亮點：</strong>正確選用 Mitutoyo 1 μm 精密千分錶，且在碟盤摩擦面畫上紅線基準點，探針頂在距外緣約 10 mm 處，錶針跳動幅度清晰可辨。
+            </p>
+            <p class="text-xs text-amber-200 leading-relaxed">
+              <strong>➜ 精進細節：</strong>建議同步在畫面邊緣帶出量尺標示「10 mm」，並錄製從紅線出發轉滿 360° 回到紅線的一鏡到底畫面。
+            </p>
+          </div>
+
+          <div class="bg-obsidian border border-rosso/60 rounded-xl p-4 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="px-2 py-0.5 rounded text-xs font-mono font-bold bg-rosso/25 text-rose-300">影像 2 · 輪轂與螺栓孔特寫</span>
+              <span class="text-[11px] font-mono text-rose-400 font-bold">防退件關鍵</span>
+            </div>
+            <h4 class="text-sm font-bold text-white">未裝墊片鎖緊螺栓＋法蘭鏽垢未除鏽</h4>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              <strong class="text-rose-300">✘ 退件盲點：</strong>照片中 5 個車輪螺栓孔未鎖螺栓，且輪轂中心凸緣與平面可見紅褐色鏽層。依 3300AA 第 3–4 頁規定，必須先<strong>砂紙除鏽並單獨錄製輪轂 &lt; 0.013 mm</strong>，再裝上<strong>墊片 [0805-D] 鎖緊車輪螺栓</strong>後複測碟盤。
+            </p>
+          </div>
+
+          <div class="bg-obsidian border border-borderline rounded-xl p-4 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="px-2 py-0.5 rounded text-xs font-mono font-bold bg-cyan-500/20 text-cyan-300">影像 3 · 磁性表座架設視角</span>
+              <span class="text-[11px] font-mono text-slate-400">懸吊固定</span>
+            </div>
+            <h4 class="text-sm font-bold text-white">磁性表座剛性固定與探針垂直度</h4>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              <strong class="text-emerald-300">✔ 合規亮點：</strong>手冊前言明載可用千分錶磁性底座替代 [0805] 套件。同仁將磁性表座穩固吸附於懸吊剛性部位、探針垂直於摩擦面，支架架設完全符合規範。
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Grid: 6-Item Warranty Audit Checklist + One-Click Report Generator -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-6 bg-panel border border-borderline rounded-2xl p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="text-xs font-mono text-emerald-400">3300AA WARRANTY AUDIT CHECKLIST</span>
+              <h3 class="text-base sm:text-lg font-bold text-white">保固送審 6 項防退件檢核表</h3>
+            </div>
+            <span id="sop-progress-text" class="text-lg font-mono font-black text-amber-400">0%</span>
+          </div>
+          <div class="w-full bg-obsidian h-2 rounded-full overflow-hidden border border-borderline">
+            <div id="sop-progress-bar" class="bg-emerald-500 h-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+
+          <div class="space-y-2 text-xs sm:text-sm">
+            <label class="flex items-start gap-2.5 p-3 rounded-xl bg-obsidian border border-borderline cursor-pointer">
+              <input type="checkbox" class="sop-chk mt-1 w-4 h-4 accent-rosso" onchange="updateSopProgress()" />
+              <span><strong>1. 安全頂升與釋放 EPB</strong>：雙柱頂高機鎖定卡榫，後輪檢測前透過診斷儀釋放電子手煞車。</span>
+            </label>
+            <label class="flex items-start gap-2.5 p-3 rounded-xl bg-obsidian border border-borderline cursor-pointer">
+              <input type="checkbox" class="sop-chk mt-1 w-4 h-4 accent-rosso" onchange="updateSopProgress()" />
+              <span><strong>2. 輪轂接觸面砂紙除鏽</strong>：確認傳動軸螺母扭力正常，並用砂紙徹底清潔輪轂與碟盤貼合面。</span>
+            </label>
+            <label class="flex items-start gap-2.5 p-3 rounded-xl bg-obsidian border border-borderline cursor-pointer">
+              <input type="checkbox" class="sop-chk mt-1 w-4 h-4 accent-rosso" onchange="updateSopProgress()" />
+              <span><strong>3. 輪轂法蘭偏擺存證 (&lt; 0.013 mm)</strong>：拆盤後千分錶頂在靠近輪轂外緣處轉一圈並錄影。</span>
+            </label>
+            <label class="flex items-start gap-2.5 p-3 rounded-xl bg-obsidian border border-rosso/50 cursor-pointer">
+              <input type="checkbox" class="sop-chk mt-1 w-4 h-4 accent-rosso" onchange="updateSopProgress()" />
+              <span class="text-rose-200"><strong>4. 安裝墊片 [0805-D] 並鎖緊車輪螺栓</strong>：嚴禁未鎖螺栓直接量測，須依扭力壓緊碟盤。</span>
+            </label>
+            <label class="flex items-start gap-2.5 p-3 rounded-xl bg-obsidian border border-borderline cursor-pointer">
+              <input type="checkbox" class="sop-chk mt-1 w-4 h-4 accent-rosso" onchange="updateSopProgress()" />
+              <span><strong>5. 碟盤端面偏擺 (&lt; 0.050 mm) 與 8 點 DTV (≤ 0.010 mm)</strong>：距外緣 10 mm 量偏擺、5 mm 量 8 點厚度差。</span>
+            </label>
+            <label class="flex items-start gap-2.5 p-3 rounded-xl bg-obsidian border border-borderline cursor-pointer">
+              <input type="checkbox" class="sop-chk mt-1 w-4 h-4 accent-rosso" onchange="updateSopProgress()" />
+              <span><strong>6. 盤面與來令片狀態存證</strong>：確認無高溫燒藍、人為急冷變形或超過最小磨耗厚度。</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 bg-panel border border-borderline rounded-2xl p-5 flex flex-col justify-between space-y-3">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-base sm:text-lg font-bold text-white">一鍵保固技術報告生成器</h3>
+              <span id="auto-verdict-badge" class="px-2.5 py-0.5 rounded text-xs font-mono font-bold bg-rosso/25 text-rose-300 border border-rosso">
+                判定：符合保固更換標準
+              </span>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs">
+              <div>
+                <label class="block text-slate-400 mb-1">車身號碼 (VIN)</label>
+                <input id="in-vin" type="text" value="ZAREAFGN9S7697417" oninput="buildWarrantyReport()" class="w-full bg-obsidian border border-borderline rounded-lg px-2.5 py-1.5 text-white font-mono" />
+              </div>
+              <div>
+                <label class="block text-slate-400 mb-1">車牌 / 工單</label>
+                <input id="in-plate" type="text" value="CEU-1628" oninput="buildWarrantyReport()" class="w-full bg-obsidian border border-borderline rounded-lg px-2.5 py-1.5 text-white font-mono" />
+              </div>
+              <div>
+                <label class="block text-slate-400 mb-1">[0805-D] 墊片螺栓</label>
+                <select id="in-clamped" onchange="buildWarrantyReport()" class="w-full bg-obsidian border border-borderline rounded-lg px-2 py-1.5 text-white font-mono">
+                  <option value="YES" selected>已鎖緊扭力</option>
+                  <option value="NO">未鎖螺栓</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-slate-400 mb-1">Stage 1 碟盤偏擺 (mm)</label>
+                <input id="in-rotor" type="number" step="0.001" value="0.065" oninput="buildWarrantyReport()" class="w-full bg-obsidian border border-borderline rounded-lg px-2.5 py-1.5 text-rose-300 font-mono" />
+              </div>
+              <div>
+                <label class="block text-slate-400 mb-1">Stage 2 輪轂偏擺 (mm)</label>
+                <input id="in-hub" type="number" step="0.001" value="0.008" oninput="buildWarrantyReport()" class="w-full bg-obsidian border border-borderline rounded-lg px-2.5 py-1.5 text-cyan-300 font-mono" />
+              </div>
+              <div>
+                <label class="block text-slate-400 mb-1">圓周 8 點 DTV (mm)</label>
+                <input id="in-dtv" type="number" step="0.001" value="0.018" oninput="buildWarrantyReport()" class="w-full bg-obsidian border border-borderline rounded-lg px-2.5 py-1.5 text-amber-300 font-mono" />
+              </div>
+            </div>
+
+            <textarea id="warranty-report-box" rows="9" readonly class="w-full bg-obsidian border border-borderline rounded-xl p-3 text-xs font-mono text-slate-200 leading-relaxed focus:outline-none"></textarea>
+          </div>
+
+          <div class="flex items-center justify-between">
+            <span id="copy-toast" class="text-xs font-mono text-emerald-400 opacity-0 transition-opacity">✔ 已複製技術報告至剪貼簿</span>
+            <button onclick="copyWarrantyReport()" class="px-4 py-2 rounded-xl bg-rosso hover:bg-rossoDark text-white font-bold text-xs sm:text-sm transition cursor-pointer shadow-lg shadow-rosso/25">
+              一鍵複製保固技術報告
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="max-w-7xl mx-auto px-4 sm:px-6 py-5 mt-6 border-t border-borderline/60 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 font-mono">
+    <div>REF: STELLANTIS SERVICE LIBRARY 3300AA - 制動系統控制 (VIN: ZAREAFGN9S7697417)</div>
+    <div>尚鵬汽車內湖服務廠 · 廠長 謝或翰 (Soros) 技術培訓教案</div>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 1. TAB NAVIGATION
+    // =========================================================================
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('tab-active'));
+      document.getElementById('panel-' + tabId).classList.remove('hidden');
+      document.getElementById('tab-' + tabId).classList.add('tab-active');
+    }
+
+    // =========================================================================
+    // 2. TAB 1: "先盤後轂" DECISION SIMULATOR
+    // =========================================================================
+    function simulateDecision(type) {
+      document.querySelectorAll('.dec-btn').forEach(b => {
+        b.className = 'dec-btn px-3 py-1.5 rounded-lg text-xs font-mono font-bold bg-obsidian text-slate-300 border border-borderline hover:border-slate-500 cursor-pointer';
+      });
+      const activeBtn = document.getElementById('dec-btn-' + type);
+      const s1 = document.getElementById('stage1-card');
+      const s2 = document.getElementById('stage2-card');
+      const banner = document.getElementById('decision-banner');
+
+      if (type === 'pass_stage1') {
+        activeBtn.className = 'dec-btn px-3 py-1.5 rounded-lg text-xs font-mono font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500 cursor-pointer';
+        s1.className = 'lg:col-span-5 bg-obsidian border-2 border-emerald-500 rounded-2xl p-5 flex flex-col justify-between transition';
+        s2.className = 'lg:col-span-5 bg-obsidian border border-borderline opacity-60 rounded-2xl p-5 flex flex-col justify-between transition';
+        banner.className = 'p-4 rounded-xl bg-emerald-950/45 border border-emerald-500/50 text-sm text-emerald-200 leading-relaxed';
+        banner.innerHTML = '<strong>【模擬 1 結論】</strong> 鎖緊墊片 [0805-D] 後量測碟盤端面偏擺小於 0.050 mm，代表「輪轂＋碟盤」組合精度完全符合原廠規範，不需要額外拆下碟盤量測輪轂，節省無效拆裝工時。';
+      } else if (type === 'rotor_fault') {
+        activeBtn.className = 'dec-btn px-3 py-1.5 rounded-lg text-xs font-mono font-bold bg-rosso/20 text-rose-300 border border-rosso cursor-pointer';
+        s1.className = 'lg:col-span-5 bg-obsidian border-2 border-rosso rounded-2xl p-5 flex flex-col justify-between transition';
+        s2.className = 'lg:col-span-5 bg-obsidian border-2 border-emerald-500 rounded-2xl p-5 flex flex-col justify-between transition';
+        banner.className = 'p-4 rounded-xl bg-rose-950/45 border border-rosso/60 text-sm text-rose-200 leading-relaxed';
+        banner.innerHTML = '<strong>【模擬 2 結論 · 保固成立】</strong> Stage 1 鎖緊墊片 [0805-D] 後量出碟盤偏擺 ≥ 0.050 mm → 觸發 Stage 2 拆盤砂紙除鏽量測輪轂，結果輪轂 &lt; 0.013 mm（正常）。兩項證據結合，完美排除輪轂問題，鎖定為「煞車碟盤本體失圓」，符合原廠保固更換條件！';
+      } else {
+        activeBtn.className = 'dec-btn px-3 py-1.5 rounded-lg text-xs font-mono font-bold bg-amber-500/20 text-amber-300 border border-amber-500 cursor-pointer';
+        s1.className = 'lg:col-span-5 bg-obsidian border-2 border-rosso rounded-2xl p-5 flex flex-col justify-between transition';
+        s2.className = 'lg:col-span-5 bg-obsidian border-2 border-amber-400 rounded-2xl p-5 flex flex-col justify-between transition';
+        banner.className = 'p-4 rounded-xl bg-amber-950/45 border border-amber-500/60 text-sm text-amber-200 leading-relaxed';
+        banner.innerHTML = '<strong>【模擬 3 結論 · 抓出輪轂真兇】</strong> Stage 1 碟盤偏擺超標 → 觸發 Stage 2 拆盤量測輪轂，結果輪轂本身偏擺高達 ≥ 0.013 mm！這代表底下的輪轂法蘭或軸承已經變形，此時如果盲目申請更換新碟盤，裝上去照樣超標！必須先檢修輪轂軸承總成。';
+      }
+    }
+
+    // =========================================================================
+    // 3. SHARED DIAL TICKS GENERATOR
+    // =========================================================================
+    function renderDialTicks(containerId, warnThresholdUm) {
+      const container = document.getElementById(containerId);
+      let svg = '';
+      for (let i = 0; i < 100; i++) {
+        const angle = i * 3.6;
+        const isMajor = i % 10 === 0;
+        const isMid = i % 5 === 0 && !isMajor;
+        const r1 = 124;
+        const r2 = isMajor ? 109 : (isMid ? 114 : 119);
+        const rad = (angle - 90) * Math.PI / 180;
+        const x1 = 150 + r1 * Math.cos(rad);
+        const y1 = 150 + r1 * Math.sin(rad);
+        const x2 = 150 + r2 * Math.cos(rad);
+        const y2 = 150 + r2 * Math.sin(rad);
+        const color = i >= warnThresholdUm ? '#E11D48' : '#0F172A';
+        svg += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${color}" stroke-width="${isMajor ? 2 : 0.9}" />`;
+        if (isMajor) {
+          const rText = 96;
+          const tx = 150 + rText * Math.cos(rad);
+          const ty = 150 + rText * Math.sin(rad) + 3.5;
+          svg += `<text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="middle" fill="${color}" font-family="JetBrains Mono, monospace" font-weight="700" font-size="10">${i}</text>`;
+        }
+      }
+      container.innerHTML = svg;
+    }
+
+    // =========================================================================
+    // 4. TAB 2: DEDICATED ROTOR RUNOUT ANIMATION ENGINE
+    // =========================================================================
+    const rotorPresets = {
+      A: {
+        min: 10, max: 35, clamped: true,
+        pillText: '< 0.050 mm 合格 (0.025 mm)',
+        pillCls: 'bg-emerald-500/20 text-emerald-300 border-emerald-500',
+        borderCls: 'border-emerald-400',
+        comment: '<strong>廠長判定（情境 A）：</strong> 已安裝專用墊片 [0805-D] 並擰緊車輪螺栓，探針頂在距外緣 10 mm 處旋轉一圈，總偏擺僅 0.025 mm（25 μm），小於原廠 0.050 mm 上限，屬於完全正常的合格狀態。'
+      },
+      B: {
+        min: 20, max: 90, clamped: false,
+        pillText: '未鎖緊無效 (0.070 mm)',
+        pillCls: 'bg-amber-500/20 text-amber-300 border-amber-500',
+        borderCls: 'border-amber-400',
+        comment: '<strong>廠長提示（情境 B）：</strong> 畫面右側剖視圖可以看到，沒有安裝 [0805-D] 墊片與螺栓壓緊時，碟盤與輪轂貼合面存在間隙，旋轉時會產生額外晃動，導致指針在 20–90 μm（0.070 mm）大幅擺動。未鎖緊的數據送保固會被退件！'
+      },
+      C: {
+        min: 15, max: 80, clamped: true,
+        pillText: '≥ 0.050 mm 超標 (0.065 mm)',
+        pillCls: 'bg-rosso/25 text-rose-300 border-rosso',
+        borderCls: 'border-rosso',
+        comment: '<strong>廠長判定（情境 C）：</strong> 已經用 [0805-D] 墊片與螺栓鎖緊壓貼後，碟盤端面偏擺仍高達 0.065 mm（65 μm ≥ 0.050 mm），且 Stage 2 確認輪轂正常（&lt; 0.013 mm），具備完整申請保固更換碟盤的技術依據。'
+      }
+    };
+
+    let currentRotorKey = 'B';
+    let rotorAngle = 0;
+    let rotorPlaying = true;
+
+    function renderRotorFrontBolts(clamped) {
+      const g = document.getElementById('rotor-front-bolts');
+      let h = '';
+      for (let i = 0; i < 5; i++) {
+        const rad = ((i * 72 + 18 - 90) * Math.PI) / 180;
+        const cx = 155 + 30 * Math.cos(rad);
+        const cy = 142 + 30 * Math.sin(rad);
+        h += clamped
+          ? `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="5" fill="#10B981" stroke="#FFFFFF" stroke-width="1.5" />`
+          : `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="4.5" fill="#0b0f17" stroke="#E11D48" stroke-width="1.5" />`;
+      }
+      g.innerHTML = h;
+    }
+
+    function drawRotorWave(preset) {
+      let d = '';
+      for (let deg = 0; deg <= 360; deg += 5) {
+        const norm = (Math.sin((deg * Math.PI) / 180) + 1) / 2;
+        const val = preset.min + norm * (preset.max - preset.min);
+        const x = 340 + (deg / 360) * 280;
+        const y = 254 - (val / 100) * 46;
+        d += deg === 0 ? `M ${x.toFixed(1)} ${y.toFixed(1)}` : ` L ${x.toFixed(1)} ${y.toFixed(1)}`;
+      }
+      document.getElementById('rotor-wave-path').setAttribute('d', d);
+    }
+
+    function setRotorPreset(key) {
+      currentRotorKey = key;
+      const p = rotorPresets[key];
+      document.querySelectorAll('.rpreset-btn').forEach(b => {
+        b.classList.remove('border-rosso', 'bg-rosso/15');
+        b.classList.add('border-borderline', 'bg-obsidian');
+      });
+      const active = document.getElementById('rpreset-' + key);
+      active.classList.remove('border-borderline', 'bg-obsidian');
+      active.classList.add('border-rosso', 'bg-rosso/15');
+
+      const tir = ((p.max - p.min) / 1000).toFixed(3);
+      document.getElementById('rotor-minmax').textContent = `${p.min} / ${p.max} μm`;
+      document.getElementById('rotor-tir').textContent = `${tir} mm`;
+
+      const pill = document.getElementById('rotor-status-pill');
+      pill.textContent = p.pillText;
+      pill.className = `px-2.5 py-1 rounded text-xs font-mono font-bold border ${p.pillCls}`;
+
+      const clampBadge = document.getElementById('rotor-clamp-badge');
+      const sideSpacer = document.getElementById('rotor-side-spacer');
+      if (p.clamped) {
+        clampBadge.textContent = '✔ 已裝 [0805-D] 墊片並擰緊車輪螺栓';
+        clampBadge.className = 'px-2.5 py-1 rounded-lg bg-emerald-500/20 border border-emerald-500/50 text-emerald-300 font-mono text-xs font-bold';
+        sideSpacer.classList.remove('hidden');
+      } else {
+        clampBadge.textContent = '⚠ 未鎖 [0805-D] 墊片螺栓（間隙晃動中）';
+        clampBadge.className = 'px-2.5 py-1 rounded-lg bg-amber-500/20 border border-amber-500/50 text-amber-300 font-mono text-xs font-bold';
+        sideSpacer.classList.add('hidden');
+      }
+
+      const comm = document.getElementById('rotor-commentary');
+      comm.className = `w-full p-3.5 rounded-xl bg-obsidian border-l-4 ${p.borderCls} text-xs text-slate-200 leading-relaxed`;
+      comm.innerHTML = p.comment;
+
+      renderRotorFrontBolts(p.clamped);
+      drawRotorWave(p);
+      updateRotorFrame();
+    }
+
+    function updateRotorFrame() {
+      const p = rotorPresets[currentRotorKey];
+      const norm = (Math.sin((rotorAngle * Math.PI) / 180) + 1) / 2;
+      const val = p.min + norm * (p.max - p.min);
+
+      document.getElementById('rotor-front-spin').setAttribute('transform', `rotate(${rotorAngle.toFixed(1)} 155 142)`);
+      document.getElementById('rotor-dial-needle').setAttribute('transform', `rotate(${(val * 3.6).toFixed(1)} 150 150)`);
+
+      // Side view tilt & spring plunger horizontal travel
+      const tiltDeg = ((val - 50) / 50) * 3.5;
+      const tipX = 433 + ((val - 20) / 70) * 12;
+      document.getElementById('rotor-side-tilting').setAttribute('transform', `rotate(${tiltDeg.toFixed(2)} 395 142)`);
+      document.getElementById('rotor-side-plunger').setAttribute('x1', tipX.toFixed(1));
+      document.getElementById('rotor-side-tip').setAttribute('cx', tipX.toFixed(1));
+
+      document.getElementById('rotor-live').textContent = `${Math.round(val)} μm`;
+      document.getElementById('rotor-angle-text').textContent = `${Math.round(rotorAngle)}°`;
+      document.getElementById('rotor-scrubber').value = Math.round(rotorAngle);
+
+      const cx = 340 + (rotorAngle / 360) * 280;
+      const cursor = document.getElementById('rotor-wave-cursor');
+      cursor.setAttribute('x1', cx.toFixed(1));
+      cursor.setAttribute('x2', cx.toFixed(1));
+    }
+
+    function toggleRotorPlay() {
+      rotorPlaying = !rotorPlaying;
+      document.getElementById('rotor-play-btn').textContent = rotorPlaying ? '❚❚ 暫停旋轉' : '▶ 啟動旋轉';
+    }
+    function resetRotorAngle() { rotorAngle = 0; updateRotorFrame(); }
+    function onRotorManualAngle(v) {
+      rotorPlaying = false;
+      document.getElementById('rotor-play-btn').textContent = '▶ 啟動旋轉';
+      rotorAngle = parseFloat(v);
+      updateRotorFrame();
+    }
+
+    // =========================================================================
+    // 5. TAB 3: DEDICATED WHEEL HUB FLANGE ANIMATION ENGINE
+    // =========================================================================
+    const hubPresets = {
+      A: {
+        min: 0, max: 8, clean: true,
+        pillText: '< 0.013 mm 合格 (0.008 mm)',
+        pillCls: 'bg-emerald-500/20 text-emerald-300 border-emerald-500',
+        borderCls: 'border-emerald-400',
+        comment: '<strong>廠長判定（情境 A）：</strong> 經砂紙清潔接觸面後，輪轂偏擺僅 0.008 mm（小於原廠 0.013 mm 上限），證明輪轂與軸承基準完全正常。此時再結合 Stage 1 鎖緊碟盤超標數據，即可 100% 鎖定是「煞車碟盤本體失圓」。'
+      },
+      B: {
+        min: 0, max: 22, clean: false,
+        pillText: '未除鏽超標 (0.022 mm)',
+        pillCls: 'bg-amber-500/20 text-amber-300 border-amber-500',
+        borderCls: 'border-amber-400',
+        comment: '<strong>廠長提示（情境 B）：</strong> 輪轂平面殘留鏽層凸起時，探針經過鏽斑會跳出 0.022 mm 的假性超標值。請務必遵照 3300AA 第 4 頁要求，先用砂紙徹底清潔輪轂接觸面後再重新量測！'
+      },
+      C: {
+        min: 0, max: 28, clean: true,
+        pillText: '≥ 0.013 mm 輪轂變形 (0.028 mm)',
+        pillCls: 'bg-rosso/25 text-rose-300 border-rosso',
+        borderCls: 'border-rosso',
+        comment: '<strong>廠長防呆警示（情境 C）：</strong> 已經用砂紙徹底清潔表面，輪轂偏擺仍高達 0.028 mm（超過 0.013 mm 上限），代表輪轂法蘭本體或軸承已經變形！不可只更換煞車碟盤，必須檢修輪轂軸承總成。'
+      }
+    };
+
+    let currentHubKey = 'A';
+    let hubAngle = 0;
+    let hubPlaying = true;
+
+    function drawHubWave(preset) {
+      let d = '';
+      for (let deg = 0; deg <= 360; deg += 5) {
+        const norm = (Math.sin((deg * Math.PI) / 180) + 1) / 2;
+        const val = preset.min + norm * (preset.max - preset.min);
+        const x = 340 + (deg / 360) * 280;
+        const y = 254 - (val / 40) * 44;
+        d += deg === 0 ? `M ${x.toFixed(1)} ${y.toFixed(1)}` : ` L ${x.toFixed(1)} ${y.toFixed(1)}`;
+      }
+      document.getElementById('hub-wave-path').setAttribute('d', d);
+    }
+
+    function setHubPreset(key) {
+      currentHubKey = key;
+      const p = hubPresets[key];
+      document.querySelectorAll('.hpreset-btn').forEach(b => {
+        b.classList.remove('border-cyan-500', 'bg-cyan-500/15');
+        b.classList.add('border-borderline', 'bg-obsidian');
+      });
+      const active = document.getElementById('hpreset-' + key);
+      active.classList.remove('border-borderline', 'bg-obsidian');
+      active.classList.add('border-cyan-500', 'bg-cyan-500/15');
+
+      const tir = ((p.max - p.min) / 1000).toFixed(3);
+      document.getElementById('hub-minmax').textContent = `${p.min} / ${p.max} μm`;
+      document.getElementById('hub-tir').textContent = `${tir} mm`;
+
+      const pill = document.getElementById('hub-status-pill');
+      pill.textContent = p.pillText;
+      pill.className = `px-2.5 py-1 rounded text-xs font-mono font-bold border ${p.pillCls}`;
+
+      const cleanBadge = document.getElementById('hub-clean-badge');
+      const rustSpots = document.getElementById('hub-rust-spots');
+      if (p.clean) {
+        cleanBadge.textContent = '✔ 已使用砂紙清潔輪轂接觸面';
+        cleanBadge.className = 'px-2.5 py-1 rounded-lg bg-emerald-500/20 border border-emerald-500/50 text-emerald-300 font-mono text-xs font-bold';
+        rustSpots.classList.add('hidden');
+      } else {
+        cleanBadge.textContent = '⚠ 接觸面有氧化鏽垢（未用砂紙清潔）';
+        cleanBadge.className = 'px-2.5 py-1 rounded-lg bg-amber-500/20 border border-amber-500/50 text-amber-300 font-mono text-xs font-bold';
+        rustSpots.classList.remove('hidden');
+      }
+
+      const comm = document.getElementById('hub-commentary');
+      comm.className = `w-full p-3.5 rounded-xl bg-obsidian border-l-4 ${p.borderCls} text-xs text-slate-200 leading-relaxed`;
+      comm.innerHTML = p.comment;
+
+      drawHubWave(p);
+      updateHubFrame();
+    }
+
+    function updateHubFrame() {
+      const p = hubPresets[currentHubKey];
+      const norm = (Math.sin((hubAngle * Math.PI) / 180) + 1) / 2;
+      const val = p.min + norm * (p.max - p.min);
+
+      document.getElementById('hub-front-spin').setAttribute('transform', `rotate(${hubAngle.toFixed(1)} 155 142)`);
+      document.getElementById('hub-dial-needle').setAttribute('transform', `rotate(${(val * 3.6).toFixed(1)} 150 150)`);
+
+      const tiltDeg = (val / 30) * 3.2;
+      const tipX = 415 + (val / 30) * 10;
+      document.getElementById('hub-side-tilting').setAttribute('transform', `rotate(${tiltDeg.toFixed(2)} 395 142)`);
+      document.getElementById('hub-side-plunger').setAttribute('x1', tipX.toFixed(1));
+      document.getElementById('hub-side-tip').setAttribute('cx', tipX.toFixed(1));
+
+      document.getElementById('hub-live').textContent = `${Math.round(val)} μm`;
+      document.getElementById('hub-angle-text').textContent = `${Math.round(hubAngle)}°`;
+      document.getElementById('hub-scrubber').value = Math.round(hubAngle);
+
+      const cx = 340 + (hubAngle / 360) * 280;
+      const cursor = document.getElementById('hub-wave-cursor');
+      cursor.setAttribute('x1', cx.toFixed(1));
+      cursor.setAttribute('x2', cx.toFixed(1));
+    }
+
+    function toggleHubPlay() {
+      hubPlaying = !hubPlaying;
+      document.getElementById('hub-play-btn').textContent = hubPlaying ? '❚❚ 暫停旋轉' : '▶ 啟動旋轉';
+    }
+    function resetHubAngle() { hubAngle = 0; updateHubFrame(); }
+    function onHubManualAngle(v) {
+      hubPlaying = false;
+      document.getElementById('hub-play-btn').textContent = '▶ 啟動旋轉';
+      hubAngle = parseFloat(v);
+      updateHubFrame();
+    }
+
+    // =========================================================================
+    // 6. TAB 4: DTV 8-POINT CIRCUMFERENTIAL CONSTRUCTION ANIMATION
+    // =========================================================================
+    const dtvDatasets = {
+      pass: {
+        clocks: ['12:00', '01:30', '03:00', '04:30', '06:00', '07:30', '09:00', '10:30'],
+        values: [28.002, 28.004, 28.005, 28.003, 28.000, 27.999, 28.001, 28.003] // Max 28.005 - Min 27.999 = 0.006 mm
+      },
+      fail: {
+        clocks: ['12:00', '01:30', '03:00', '04:30', '06:00', '07:30', '09:00', '10:30'],
+        values: [28.004, 28.006, 28.001, 27.993, 27.988, 27.992, 27.998, 28.003] // Max 28.006 - Min 27.988 = 0.018 mm
+      }
+    };
+
+    let currentDtvMode = 'fail';
+    let currentDtvPointIdx = 0;
+    let dtvAutoPlaying = true;
+    let lastDtvTick = 0;
+
+    function setDtvMode(mode) {
+      currentDtvMode = mode;
+      const btnPass = document.getElementById('dtv-btn-pass');
+      const btnFail = document.getElementById('dtv-btn-fail');
+      if (mode === 'pass') {
+        btnPass.className = 'px-3 py-1.5 rounded-lg text-xs font-mono font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500 cursor-pointer';
+        btnFail.className = 'px-3 py-1.5 rounded-lg text-xs font-mono font-bold bg-obsidian text-slate-300 border border-borderline hover:border-slate-500 cursor-pointer';
+      } else {
+        btnFail.className = 'px-3 py-1.5 rounded-lg text-xs font-mono font-bold bg-rosso/20 text-rose-300 border border-rosso cursor-pointer';
+        btnPass.className = 'px-3 py-1.5 rounded-lg text-xs font-mono font-bold bg-obsidian text-slate-300 border border-borderline hover:border-slate-500 cursor-pointer';
+      }
+      renderDtvVisuals();
+    }
+
+    function selectDtvPoint(idx) {
+      dtvAutoPlaying = false;
+      document.getElementById('dtv-play-btn').textContent = '▶ 啟動自動施工';
+      currentDtvPointIdx = idx;
+      renderDtvVisuals();
+    }
+
+    function toggleDtvAutoStep() {
+      dtvAutoPlaying = !dtvAutoPlaying;
+      document.getElementById('dtv-play-btn').textContent = dtvAutoPlaying ? '❚❚ 暫停自動施工' : '▶ 啟動自動施工';
+    }
+
+    function renderDtvVisuals() {
+      const data = dtvDatasets[currentDtvMode];
+      const maxVal = Math.max(...data.values);
+      const minVal = Math.min(...data.values);
+      const dtv = maxVal - minVal;
+      const isOver = dtv > 0.010;
+
+      // Render 8 Clock Nodes on SVG
+      const nodesGroup = document.getElementById('dtv-clock-nodes');
+      let nodesSvg = '';
+      for (let i = 0; i < 8; i++) {
+        const deg = i * 45;
+        const rad = ((deg - 90) * Math.PI) / 180;
+        const cx = 180 + 120 * Math.cos(rad);
+        const cy = 180 + 120 * Math.sin(rad);
+        const isActive = i === currentDtvPointIdx;
+        const isMax = data.values[i] === maxVal;
+        const isMin = data.values[i] === minVal;
+
+        let fill = '#1E293B';
+        let stroke = '#F59E0B';
+        if (isMax) { fill = '#E11D48'; stroke = '#FFFFFF'; }
+        else if (isMin) { fill = '#0284C7'; stroke = '#FFFFFF'; }
+        if (isActive) { stroke = '#FACC15'; }
+
+        nodesSvg += `
+          <g onclick="selectDtvPoint(${i})" class="cursor-pointer">
+            <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${isActive ? 13 : 10}" fill="${fill}" stroke="${stroke}" stroke-width="${isActive ? 3 : 2}" />
+            <text x="${cx.toFixed(1)}" y="${(cy + 3.5).toFixed(1)}" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">${i + 1}</text>
+          </g>
+        `;
+      }
+      nodesGroup.innerHTML = nodesSvg;
+
+      // Move Outside Micrometer to Active Point
+      const activeDeg = currentDtvPointIdx * 45;
+      const activeRad = ((activeDeg - 90) * Math.PI) / 180;
+      const mx = 180 + 120 * Math.cos(activeRad);
+      const my = 180 + 120 * Math.sin(activeRad);
+      document.getElementById('micrometer-tool-group').setAttribute('transform', `translate(${mx.toFixed(1)}, ${my.toFixed(1)}) rotate(${activeDeg})`);
+
+      // Update Readouts
+      document.getElementById('dtv-step-indicator').textContent = `POINT #${currentDtvPointIdx + 1} (${data.clocks[currentDtvPointIdx]})`;
+      document.getElementById('dtv-current-read').textContent = `${data.values[currentDtvPointIdx].toFixed(3)} mm`;
+      document.getElementById('dtv-formula-read').textContent = `${maxVal.toFixed(3)} − ${minVal.toFixed(3)}`;
+
+      const resEl = document.getElementById('dtv-result-read');
+      const tagEl = document.getElementById('dtv-verdict-tag');
+      if (isOver) {
+        resEl.textContent = `${dtv.toFixed(3)} mm (> 0.010)`;
+        resEl.className = 'text-sm font-bold text-rose-400';
+        tagEl.textContent = `DTV 超標 (${dtv.toFixed(3)} mm > 0.010)`;
+        tagEl.className = 'px-2.5 py-0.5 rounded text-xs font-mono font-bold bg-rosso/25 text-rose-300 border border-rosso';
+      } else {
+        resEl.textContent = `${dtv.toFixed(3)} mm (≤ 0.010)`;
+        resEl.className = 'text-sm font-bold text-emerald-400';
+        tagEl.textContent = `DTV 合格 (${dtv.toFixed(3)} mm ≤ 0.010)`;
+        tagEl.className = 'px-2.5 py-0.5 rounded text-xs font-mono font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500';
+      }
+
+      // Render 8-Point Data Cards
+      const grid = document.getElementById('dtv-table-grid');
+      let cardsHtml = '';
+      for (let i = 0; i < 8; i++) {
+        const v = data.values[i];
+        const isActive = i === currentDtvPointIdx;
+        const isMax = v === maxVal;
+        const isMin = v === minVal;
+        let badge = '';
+        if (isMax) badge = '<span class="text-[9px] px-1 rounded bg-rosso text-white">MAX</span>';
+        else if (isMin) badge = '<span class="text-[9px] px-1 rounded bg-cyan-600 text-white">MIN</span>';
+
+        cardsHtml += `
+          <div onclick="selectDtvPoint(${i})" class="p-2.5 rounded-xl bg-obsidian border ${isActive ? 'border-amber-400 ring-1 ring-amber-400' : 'border-borderline'} cursor-pointer transition">
+            <div class="flex items-center justify-between text-[10px] font-mono text-slate-400">
+              <span>#${i + 1} (${data.clocks[i]})</span>
+              ${badge}
+            </div>
+            <div class="text-xs sm:text-sm font-mono font-bold ${isMax ? 'text-rose-400' : (isMin ? 'text-cyan-300' : 'text-white')} mt-1">
+              ${v.toFixed(3)} mm
+            </div>
+          </div>
+        `;
+      }
+      grid.innerHTML = cardsHtml;
+    }
+
+    // =========================================================================
+    // 7. MASTER ANIMATION LOOP (requestAnimationFrame)
+    // =========================================================================
+    function masterLoop(timestamp) {
+      if (rotorPlaying) {
+        rotorAngle = (rotorAngle + 1.2) % 360;
+        updateRotorFrame();
+      }
+      if (hubPlaying) {
+        hubAngle = (hubAngle + 1.2) % 360;
+        updateHubFrame();
+      }
+      if (dtvAutoPlaying && timestamp - lastDtvTick > 1100) {
+        lastDtvTick = timestamp;
+        currentDtvPointIdx = (currentDtvPointIdx + 1) % 8;
+        renderDtvVisuals();
+      }
+      requestAnimationFrame(masterLoop);
+    }
+
+    // =========================================================================
+    // 8. TAB 5: CHECKLIST & WARRANTY TECHNICAL REPORT GENERATOR
+    // =========================================================================
+    function updateSopProgress() {
+      const items = document.querySelectorAll('.sop-chk');
+      let count = 0;
+      items.forEach(el => { if (el.checked) count++; });
+      const pct = Math.round((count / items.length) * 100);
+      const txt = document.getElementById('sop-progress-text');
+      const bar = document.getElementById('sop-progress-bar');
+      txt.textContent = `${pct}%`;
+      bar.style.width = `${pct}%`;
+      txt.className = pct === 100
+        ? 'text-lg font-mono font-black text-emerald-400'
+        : 'text-lg font-mono font-black text-amber-400';
+    }
+
+    function buildWarrantyReport() {
+      const vin = document.getElementById('in-vin').value.trim();
+      const plate = document.getElementById('in-plate').value.trim();
+      const clamped = document.getElementById('in-clamped').value === 'YES';
+      const rotor = parseFloat(document.getElementById('in-rotor').value) || 0;
+      const hub = parseFloat(document.getElementById('in-hub').value) || 0;
+      const dtv = parseFloat(document.getElementById('in-dtv').value) || 0;
+
+      const rotorOver = rotor >= 0.050;
+      const hubOk = hub < 0.013;
+      const dtvOver = dtv > 0.010;
+
+      const badge = document.getElementById('auto-verdict-badge');
+      let verdictText = '';
+
+      if (!clamped) {
+        badge.textContent = '退件警告：未鎖 [0805-D] 墊片螺栓';
+        badge.className = 'px-2.5 py-0.5 rounded text-xs font-mono font-bold bg-amber-500/20 text-amber-300 border border-amber-500';
+        verdictText = '依 Stellantis 3300AA 規範，拆輪量測必須裝上專用墊片 [0805-D] 並擰緊車輪螺栓，目前量測程序未完成，請鎖緊後重新錄影量測。';
+      } else if (!hubOk) {
+        badge.textContent = '警告：輪轂法蘭偏擺 ≥ 0.013 mm';
+        badge.className = 'px-2.5 py-0.5 rounded text-xs font-mono font-bold bg-purple-500/20 text-purple-300 border border-purple-500';
+        verdictText = 'Stage 2 實測輪轂法蘭偏擺已達或超過 0.013 mm 原廠上限，須優先除鏽或檢修輪轂軸承總成，不可單獨更換煞車碟盤。';
+      } else if (rotorOver || dtvOver) {
+        badge.textContent = '判定：超出原廠規範（符合保固）';
+        badge.className = 'px-2.5 py-0.5 rounded text-xs font-mono font-bold bg-rosso/25 text-rose-300 border border-rosso';
+        verdictText = '依「先盤後轂」因果排除程序：Stage 1 裝配墊片 [0805-D] 鎖緊螺栓後測得碟盤幾何精度超出原廠規範，且 Stage 2 砂紙除鏽後測得輪轂法蘭偏擺合格（< 0.013 mm），盤面與來令片無高溫燒藍或外力損傷，符合保固更換標準。';
+      } else {
+        badge.textContent = '判定：各項數據皆在原廠規範內';
+        badge.className = 'px-2.5 py-0.5 rounded text-xs font-mono font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500';
+        verdictText = '煞車碟盤偏擺、輪轂法蘭偏擺及圓周 8 點厚薄差均符合 Stellantis 3300AA 原廠技術規範，無須更換零件。';
+      }
+
+      const report = `【ALFA ROMEO 制動系統精密量測與保固技術報告】
+車牌號碼 / VIN：${plate} / ${vin}
+規範依據：Stellantis Service Library 3300AA - 制動系統控制
+
+一、Stage 1 · 煞車碟盤端面偏擺（Brake Rotor Axial Runout）：
+   - 螺栓鎖緊狀態：${clamped ? '已加裝專用墊片 [0805-D] 並依扭力擰緊車輪螺栓' : '尚未鎖緊車輪螺栓（程序未完成）'}
+   - 距制動盤外緣 10 mm 旋轉一整圈實測值：${rotor.toFixed(3)} mm（原廠規範：< 0.050 mm -> ${rotorOver ? '超出上限' : '合格'}）
+
+二、Stage 2 · 輪轂法蘭偏擺（Wheel Hub Flange Runout）：
+   - 接觸面已使用砂紙清潔除鏽，靠近外緣實測值：${hub.toFixed(3)} mm（原廠規範：< 0.013 mm -> ${hubOk ? '合格（排除輪轂異常）' : '超出上限'}）
+
+三、圓周 8 點厚薄差（Disc Thickness Variation, DTV）：
+   - 使用 0–50 mm 外徑分厘卡於距外緣 5 mm 量測 8 點最大偏差：${dtv.toFixed(3)} mm（原廠規範：≤ 0.010 mm -> ${dtvOver ? '超出上限' : '合格'}）
+
+四、技術判定與處置建議：
+   - ${verdictText}
+
+報告審核：尚鵬汽車內湖服務廠 廠長 謝或翰 (Soros)`;
+
+      document.getElementById('warranty-report-box').value = report;
+    }
+
+    function copyWarrantyReport() {
+      const box = document.getElementById('warranty-report-box');
+      box.select();
+      box.setSelectionRange(0, 99999);
+      try {
+        document.execCommand('copy');
+        const toast = document.getElementById('copy-toast');
+        toast.classList.remove('opacity-0');
+        setTimeout(() => toast.classList.add('opacity-0'), 2200);
+      } catch (e) {}
+    }
+
+    // Initialize Everything on Load
+    window.addEventListener('DOMContentLoaded', () => {
+      renderDialTicks('rotor-dial-ticks', 50);
+      renderDialTicks('hub-dial-ticks', 13);
+      setRotorPreset('B');
+      setHubPreset('A');
+      setDtvMode('fail');
+      buildWarrantyReport();
+      requestAnimationFrame(masterLoop);
+    });
+  </script>
+</body>
+</html>
