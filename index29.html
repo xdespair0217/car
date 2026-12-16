@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JEEP JL (XMB) ACC 自適應巡航系統｜大師級技術教學與動態架構實驗室</title>
+  <style>
+    :root {
+      --bg-dark: #0e1310;
+      --panel-bg: #161e19;
+      --panel-border: #2c3b31;
+      --jeep-olive: #587246;
+      --jeep-olive-bright: #7ca362;
+      --amber-warn: #e09f3e;
+      --signal-cyan: #38bdf8;
+      --signal-red: #ef4444;
+      --text-main: #e8ede9;
+      --text-muted: #98a89d;
+      --mono: 'Consolas', 'Courier New', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: 'Segoe UI', 'Microsoft JhengHei', sans-serif;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* 頂部標題列 */
+    header {
+      height: 58px;
+      background: linear-gradient(90deg, #131a15 0%, #1d2921 100%);
+      border-bottom: 1px solid var(--panel-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .jeep-badge {
+      background-color: var(--jeep-olive);
+      color: #fff;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-size: 13px;
+      border: 1px solid var(--jeep-olive-bright);
+    }
+
+    .brand-title h1 {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .master-tag {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--amber-warn);
+      background: rgba(224, 159, 62, 0.12);
+      border: 1px solid rgba(224, 159, 62, 0.35);
+      padding: 5px 10px;
+      border-radius: 4px;
+    }
+
+    .ext-doc-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      background: linear-gradient(135deg, #25382c 0%, #365240 100%);
+      color: #e8ede9;
+      border: 1px solid var(--jeep-olive-bright);
+      padding: 5px 12px;
+      border-radius: 4px;
+      font-size: 12.5px;
+      font-weight: 700;
+      transition: all 0.2s;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+    }
+
+    .ext-doc-link:hover {
+      background: var(--jeep-olive);
+      color: #fff;
+      transform: translateY(-1px);
+      box-shadow: 0 0 12px rgba(124, 163, 98, 0.45);
+    }
+
+    /* 主工作區雙欄固定網格 */
+    .workspace {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 52% 48%;
+      gap: 14px;
+      padding: 14px 20px;
+      overflow: hidden;
+    }
+
+    .card {
+      background-color: var(--panel-bg);
+      border: 1px solid var(--panel-border);
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .card-header {
+      padding: 10px 16px;
+      background-color: rgba(0, 0, 0, 0.25);
+      border-bottom: 1px solid var(--panel-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--jeep-olive-bright);
+    }
+
+    /* 左側：透視圖與上方 HUD 資訊舞台 */
+    .visual-stage {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 12px 14px;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .sim-controls {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .sim-btn {
+      background: #1f2b23;
+      color: var(--text-main);
+      border: 1px solid var(--panel-border);
+      padding: 6px 12px;
+      border-radius: 5px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-weight: 600;
+    }
+
+    .sim-btn:hover {
+      border-color: var(--jeep-olive-bright);
+      background: #28382e;
+    }
+
+    .sim-btn.active {
+      background: var(--jeep-olive);
+      border-color: var(--jeep-olive-bright);
+      color: #fff;
+      box-shadow: 0 0 10px rgba(124, 163, 98, 0.35);
+    }
+
+    /* 透視圖主容器（內含上方紅框位置的 HUD 情報視窗） */
+    .svg-wrapper {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      background: radial-gradient(circle at center 70%, #1b2620 0%, #0d120f 100%);
+      border-radius: 6px;
+      border: 1px solid #2a3a30;
+      margin: 10px 0;
+      padding: 12px;
+      overflow: hidden;
+    }
+
+    /* 紅框位置內嵌模組解說框 (HUD Inspector) */
+    .hud-inspector {
+      width: 100%;
+      background: rgba(16, 23, 19, 0.92);
+      border: 1.5px solid var(--jeep-olive-bright);
+      border-radius: 6px;
+      padding: 12px 15px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      z-index: 5;
+      transition: border-color 0.2s;
+    }
+
+    .hud-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .hud-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--amber-warn);
+    }
+
+    .hud-badges {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .hud-tag {
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--signal-cyan);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+
+    .hud-desc {
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--text-main);
+    }
+
+    .hud-tip {
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: #fde68a;
+      background: rgba(224, 159, 62, 0.1);
+      border-left: 3px solid var(--amber-warn);
+      padding: 5px 10px;
+      border-radius: 0 4px 4px 0;
+    }
+
+    .svg-canvas-box {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 0;
+    }
+
+    svg#jeep-xray {
+      width: 100%;
+      height: 100%;
+      max-height: 330px;
+    }
+
+    /* 模組節點動畫與互動樣式 */
+    .module-node {
+      cursor: pointer;
+      transition: filter 0.2s;
+    }
+
+    .module-node:hover {
+      filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.7));
+    }
+
+    .module-node:hover .node-ring {
+      stroke: #ffffff;
+      stroke-width: 3;
+    }
+
+    .node-pulse {
+      animation: pulseRing 2s infinite;
+      transform-origin: center;
+      transform-box: fill-box;
+    }
+
+    @keyframes pulseRing {
+      0% { transform: scale(1); opacity: 0.9; }
+      70% { transform: scale(1.7); opacity: 0; }
+      100% { transform: scale(1.7); opacity: 0; }
+    }
+
+    /* 訊號流光點動畫 */
+    .bus-line {
+      fill: none;
+      stroke: #2f4236;
+      stroke-width: 2.5;
+      stroke-dasharray: 5 4;
+    }
+
+    .bus-flow {
+      fill: none;
+      stroke-width: 4;
+      stroke-linecap: round;
+      stroke-dasharray: 12 24;
+      animation: flowDash 1.2s linear infinite;
+      opacity: 0;
+    }
+
+    .bus-flow.visible {
+      opacity: 1;
+    }
+
+    @keyframes flowDash {
+      to { stroke-dashoffset: -36; }
+    }
+
+    /* 左下精簡訊號流狀態列 */
+    .flow-status-bar {
+      background: #111713;
+      border: 1px solid var(--panel-border);
+      border-radius: 6px;
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+    }
+
+    .flow-status-text {
+      color: var(--text-main);
+    }
+
+    .flow-status-badge {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--amber-warn);
+      background: rgba(224, 159, 62, 0.12);
+      border: 1px solid rgba(224, 159, 62, 0.35);
+      padding: 3px 8px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    /* ================= 右側：大師教學導覽分頁區 ================= */
+    .tabs-nav {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: #111713;
+      border-bottom: 1px solid var(--panel-border);
+    }
+
+    .tab-btn {
+      padding: 11px 6px;
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      color: var(--text-muted);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tab-btn:hover {
+      color: var(--text-main);
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .tab-btn.active {
+      color: var(--amber-warn);
+      border-bottom-color: var(--amber-warn);
+      background: rgba(224, 159, 62, 0.08);
+    }
+
+    .tab-content {
+      flex: 1;
+      padding: 16px;
+      overflow-y: auto;
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .tab-content.active {
+      display: flex;
+    }
+
+    .mentor-quote {
+      background: rgba(88, 114, 70, 0.16);
+      border-left: 3px solid var(--jeep-olive-bright);
+      padding: 10px 12px;
+      font-size: 13px;
+      line-height: 1.55;
+      border-radius: 0 5px 5px 0;
+    }
+
+    .mentor-quote strong {
+      color: var(--amber-warn);
+    }
+
+    .info-box {
+      background: #111713;
+      border: 1px solid var(--panel-border);
+      border-radius: 6px;
+      padding: 12px;
+    }
+
+    .info-box h3 {
+      font-size: 13.5px;
+      color: var(--signal-cyan);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    table.tech-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+
+    table.tech-table th, table.tech-table td {
+      border: 1px solid var(--panel-border);
+      padding: 7px 9px;
+      text-align: left;
+      line-height: 1.45;
+    }
+
+    table.tech-table th {
+      background: #1c2620;
+      color: var(--jeep-olive-bright);
+    }
+
+    .bullet-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .bullet-list li::before {
+      content: "▸ ";
+      color: var(--amber-warn);
+      font-weight: bold;
+    }
+
+    .timer-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #1a211d;
+      border: 1px solid #35473c;
+      padding: 8px 12px;
+      border-radius: 6px;
+    }
+
+    .timer-display {
+      font-family: var(--mono);
+      font-size: 18px;
+      font-weight: bold;
+      color: var(--signal-cyan);
+    }
+
+    .diag-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .diag-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #161f1a;
+      border: 1px solid var(--panel-border);
+      padding: 8px 10px;
+      border-radius: 5px;
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+
+    .diag-toggle input {
+      accent-color: var(--jeep-olive-bright);
+      width: 15px;
+      height: 15px;
+    }
+
+    .diag-result {
+      padding: 10px 12px;
+      border-radius: 6px;
+      font-size: 13px;
+      line-height: 1.5;
+      font-weight: 600;
+      background: rgba(88, 114, 70, 0.2);
+      border: 1px solid var(--jeep-olive-bright);
+      color: #b7e49b;
+    }
+
+    .diag-result.fault {
+      background: rgba(239, 68, 68, 0.15);
+      border-color: var(--signal-red);
+      color: #fca5a5;
+    }
+
+    .step-badge {
+      display: inline-block;
+      background: var(--jeep-olive);
+      color: #fff;
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 3px;
+      margin-right: 5px;
+    }
+
+    .doc-footer-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 10px 12px;
+      border-radius: 6px;
+      margin-top: auto;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand-title">
+      <span class="jeep-badge">JEEP JL</span>
+      <h1>ACC 自適應巡航與主動煞停系統（XMB 架構）實務教學</h1>
+    </div>
+    <div class="header-actions">
+      <a class="ext-doc-link" href="https://drive.google.com/file/d/1PydFG_yo2m2zDElg4S-1TzyPJUBAweyx/view?usp=sharing" target="_blank" rel="noopener noreferrer">
+        <span>📄 講師原始講義 (Google Drive)</span>
+        <span style="font-size: 11px;">↗</span>
+      </a>
+      <div class="master-tag">TECH MASTER LAB // XMB</div>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <!-- 左欄：上方內嵌情報窗 + 下方 7大模組透視圖與訊號流動畫 -->
+    <section class="card">
+      <div class="card-header">
+        <span>01 // 整車 7 大模組實體座標與動態神經流</span>
+        <span style="font-size: 11.5px; color: var(--amber-warn);">💡 點擊下方車身 ①～⑦ 節點即時顯示解說</span>
+      </div>
+
+      <div class="visual-stage">
+        <div class="sim-controls">
+          <button class="sim-btn active" onclick="setFlowMode('idle', this)">靜態總覽（7 模組）</button>
+          <button class="sim-btn" onclick="setFlowMode('btn', this)">① 按鍵請求流 (LIN→CAN-C)</button>
+          <button class="sim-btn" onclick="setFlowMode('acc', this)">② 跟車減速執行 (CADM→ABS)</button>
+          <button class="sim-btn" onclick="setFlowMode('fcw', this)">③ FCW+ 緊急煞停介入</button>
+        </div>
+
+        <div class="svg-wrapper">
+          <!-- 紅框位置：上方直覺式模組情報視窗 -->
+          <div class="hud-inspector" id="hud-inspector">
+            <div class="hud-top">
+              <span class="hud-title" id="hud-title">⑤ CADM 中央 ADAS 決策模組</span>
+              <div class="hud-badges">
+                <span class="hud-tag" id="hud-loc">位置：後行李廂左側內飾板後方</span>
+                <span class="hud-tag" id="hud-bus">網路：CAN-C（拓樸圖仍顯示 DASM）</span>
+              </div>
+            </div>
+            <div class="hud-desc" id="hud-desc">
+              台灣總代理 XMB 車型的真正決策大腦！負責融合前方 LRCF 攝影機與 LRRF 雷達資料，計算動態跟車時距並發出加減速、扭力與檔位請求，同時傳送警示畫面給儀表（IPC）。
+            </div>
+            <div class="hud-tip" id="hud-tip">
+              ⚠️ 大師查修叮嚀：wiTECH 2.0 拓樸圖上依然寫「DASM」，千萬別被誤導！更換 CADM 必須依循「CADM 程式設計程序」執行編程與校準。
+            </div>
+          </div>
+
+          <!-- 下方吉普車透視圖 -->
+          <div class="svg-canvas-box">
+            <svg id="jeep-xray" viewBox="0 55 760 245">
+              <defs>
+                <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse">
+                  <path d="M 30 0 L 0 0 0 30" fill="none" stroke="#1e2922" stroke-width="1"/>
+                </pattern>
+              </defs>
+              <rect x="0" y="55" width="760" height="245" fill="url(#grid)" />
+
+              <!-- JEEP Wrangler JL 側面透視輪廓線 -->
+              <g stroke="#465c4e" stroke-width="2" fill="rgba(45, 62, 51, 0.25)">
+                <path d="M 95 235 L 95 168 L 115 158 L 245 148 L 285 75 L 575 75 L 595 155 L 635 160 L 642 235 L 585 235 A 48 48 0 0 0 489 235 L 255 235 A 48 48 0 0 0 159 235 Z" />
+                <line x1="245" y1="148" x2="285" y2="75" stroke="#7ca362" stroke-width="2.5" />
+                <polygon points="295,88 415,88 415,152 262,152" fill="rgba(16,24,19,0.5)" />
+                <polygon points="430,88 560,88 575,152 430,152" fill="rgba(16,24,19,0.5)" />
+                <rect x="75" y="218" width="28" height="24" rx="4" fill="#2c3b31" />
+                <rect x="638" y="135" width="24" height="82" rx="6" fill="#2c3b31" />
+              </g>
+
+              <!-- 前後輪胎 -->
+              <g fill="#141a16" stroke="#587246" stroke-width="3">
+                <circle cx="207" cy="242" r="44" />
+                <circle cx="207" cy="242" r="22" fill="#222e26" />
+                <circle cx="537" cy="242" r="44" />
+                <circle cx="537" cy="242" r="22" fill="#222e26" />
+              </g>
+
+              <!-- 雷達與攝影機前方偵測扇形波 -->
+              <path id="radar-cone" d="M 262 102 L 45 62 L 45 150 Z" fill="rgba(56, 189, 248, 0.14)" stroke="rgba(56, 189, 248, 0.4)" stroke-dasharray="4 4" />
+
+              <!-- 基礎通訊線路底圖 -->
+              <path class="bus-line" d="M 318 148 L 302 178" />
+              <path class="bus-line" d="M 302 178 L 430 205 L 588 168" />
+              <path class="bus-line" d="M 265 102 L 440 102 L 588 168" />
+              <path class="bus-line" d="M 588 168 L 430 218 L 228 198" />
+              <path class="bus-line" d="M 228 198 L 145 190" />
+              <path class="bus-line" d="M 228 198 L 210 155" />
+
+              <!-- 動態訊號光點層 -->
+              <path id="flow-btn-lin" class="bus-flow" stroke="#e09f3e" d="M 318 148 L 302 178" />
+              <path id="flow-btn-can" class="bus-flow" stroke="#38bdf8" d="M 302 178 L 430 205 L 588 168" />
+              <path id="flow-sensor" class="bus-flow" stroke="#38bdf8" d="M 265 102 L 440 102 L 588 168" />
+              <path id="flow-exec-abs" class="bus-flow" stroke="#ef4444" d="M 588 168 L 430 218 L 228 198" />
+              <path id="flow-exec-pcm" class="bus-flow" stroke="#7ca362" d="M 228 198 L 145 190" />
+              <path id="flow-exec-bcm" class="bus-flow" stroke="#e09f3e" d="M 228 198 L 210 155" />
+
+              <!-- 1. PCM -->
+              <g class="module-node" onclick="selectModule(1)">
+                <circle class="node-pulse" cx="145" cy="190" r="16" fill="none" stroke="#eab308" stroke-width="2" />
+                <circle class="node-ring" cx="145" cy="190" r="15" fill="#ca8a04" stroke="#fef08a" stroke-width="2" />
+                <text x="145" y="195" text-anchor="middle" fill="#fff" font-weight="bold" font-size="13">1</text>
+                <text x="145" y="220" text-anchor="middle" fill="#fef08a" font-size="11.5" font-weight="bold">PCM</text>
+              </g>
+
+              <!-- 2. BCM -->
+              <g class="module-node" onclick="selectModule(2)">
+                <circle class="node-ring" cx="210" cy="155" r="15" fill="#b45309" stroke="#fed7aa" stroke-width="2" />
+                <text x="210" y="160" text-anchor="middle" fill="#fff" font-weight="bold" font-size="13">2</text>
+                <text x="210" y="135" text-anchor="middle" fill="#fed7aa" font-size="11.5" font-weight="bold">BCM</text>
+              </g>
+
+              <!-- 3. FFC / LRCF + LRRF -->
+              <g class="module-node" onclick="selectModule(3)">
+                <rect x="241" y="78" width="48" height="48" rx="6" fill="none" stroke="#ef4444" stroke-width="2" stroke-dasharray="4 2" />
+                <circle class="node-pulse" cx="265" cy="102" r="17" fill="none" stroke="#38bdf8" stroke-width="2" />
+                <circle class="node-ring" cx="265" cy="102" r="15" fill="#0284c7" stroke="#bae6fd" stroke-width="2" />
+                <text x="265" y="107" text-anchor="middle" fill="#fff" font-weight="bold" font-size="13">3</text>
+                <text x="325" y="106" text-anchor="start" fill="#38bdf8" font-size="11.5" font-weight="bold">FFC/LRCF+LRRF</text>
+              </g>
+
+              <!-- 4. CSWC -->
+              <g class="module-node" onclick="selectModule(4)">
+                <circle class="node-ring" cx="318" cy="148" r="14" fill="#dc2626" stroke="#fecaca" stroke-width="2" />
+                <text x="318" y="153" text-anchor="middle" fill="#fff" font-weight="bold" font-size="12.5">4</text>
+                <text x="348" y="146" text-anchor="start" fill="#fecaca" font-size="11.5" font-weight="bold">CSWC</text>
+              </g>
+
+              <!-- 6. SCCM -->
+              <g class="module-node" onclick="selectModule(6)">
+                <circle class="node-ring" cx="302" cy="178" r="14" fill="#991b1b" stroke="#fca5a5" stroke-width="2" />
+                <text x="302" y="183" text-anchor="middle" fill="#fff" font-weight="bold" font-size="12.5">6</text>
+                <text x="302" y="206" text-anchor="middle" fill="#fca5a5" font-size="11.5" font-weight="bold">SCCM</text>
+              </g>
+
+              <!-- 7. ABS -->
+              <g class="module-node" onclick="selectModule(7)">
+                <circle class="node-pulse" cx="228" cy="198" r="17" fill="none" stroke="#7ca362" stroke-width="2" />
+                <circle class="node-ring" cx="228" cy="198" r="15" fill="#4d7c0f" stroke="#d9f99d" stroke-width="2" />
+                <text x="228" y="203" text-anchor="middle" fill="#fff" font-weight="bold" font-size="13">7</text>
+                <text x="228" y="228" text-anchor="middle" fill="#d9f99d" font-size="11.5" font-weight="bold">ABS (執行中樞)</text>
+              </g>
+
+              <!-- 5. CADM -->
+              <g class="module-node" onclick="selectModule(5)">
+                <circle class="node-pulse" cx="588" cy="168" r="18" fill="none" stroke="#e09f3e" stroke-width="2.5" />
+                <circle class="node-ring" cx="588" cy="168" r="16" fill="#b45309" stroke="#fde68a" stroke-width="2.5" />
+                <text x="588" y="173" text-anchor="middle" fill="#fff" font-weight="bold" font-size="13.5">5</text>
+                <text x="588" y="144" text-anchor="middle" fill="#fde68a" font-size="12" font-weight="bold">CADM (大腦)</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <!-- 精簡訊號流狀態列 -->
+        <div class="flow-status-bar">
+          <span class="flow-status-text" id="flow-status-text">目前顯示：全車 7 大參與模組空間配置（點擊任一編號更新上方情報框）</span>
+          <span class="flow-status-badge" id="flow-status-badge">STANDBY // 7 MODULES</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 右欄：吉普車技術大師教學講義精萃 -->
+    <section class="card">
+      <nav class="tabs-nav">
+        <button class="tab-btn active" onclick="switchTab(0, this)">01 架構與休眠</button>
+        <button class="tab-btn" onclick="switchTab(1, this)">02 訊號與功能</button>
+        <button class="tab-btn" onclick="switchTab(2, this)">03 停用模擬診斷</button>
+        <button class="tab-btn" onclick="switchTab(3, this)">04 動態校準 SOP</button>
+      </nav>
+
+      <!-- TAB 0: 車型辨識與 8 分鐘休眠 -->
+      <div class="tab-content active" id="tab-0">
+        <div class="mentor-quote">
+          <strong>「修 JEEP 的第一條鐵律：別看診斷電腦叫它什麼，先查 Sales Code！」</strong><br>
+          同年份、外觀一模一樣的 Wrangler，總代理（XMB）與水貨車（XRT）骨子裡完全不同。進手冊前先開 Service Library 查三碼配置。
+        </div>
+
+        <div class="info-box">
+          <h3>XMB（台灣總代理）vs. XRT（水貨對照）核心差異</h3>
+          <table class="tech-table">
+            <thead>
+              <tr>
+                <th style="width: 24%;">比較項目</th>
+                <th style="width: 42%;">XMB（本市場標配）</th>
+                <th style="width: 34%;">XRT（美規常見）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>主控決策模組</strong></td>
+                <td>獨立 <strong>CADM</strong>（位於車尾左側）</td>
+                <td>整合於前擋 <strong>DASM 總成</strong></td>
+              </tr>
+              <tr>
+                <td><strong>前擋風玻璃元件</strong></td>
+                <td>獨立 <strong>LRCF 攝影機 + LRRF 雷達</strong></td>
+                <td>DASM 單一整合模組</td>
+              </tr>
+              <tr>
+                <td><strong>拓樸圖顯示名稱</strong></td>
+                <td>仍顯示 <strong>DASM</strong>（極易誤判！）</td>
+                <td>顯示 DASM</td>
+              </tr>
+              <tr>
+                <td><strong>機械俯仰調整</strong></td>
+                <td><strong>無調整螺絲、免用傾角儀</strong></td>
+                <td>具備支架調整與自動對準</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="info-box">
+          <h3>JEEP 專屬「8 分鐘全車斷電休眠」清碼法則</h3>
+          <p style="font-size: 12.5px; color: var(--text-muted); margin-bottom: 8px;">
+            不同於 PEUGEOT 一般休眠約 10 分鐘，JEEP 遇到頑固暫態 DTC 無法清除時，必須<strong>關閉點火開關滿 8 分鐘</strong>讓全車完全斷電休眠後再清碼。
+          </p>
+          <div class="timer-bar">
+            <div>
+              <div style="font-size: 11px; color: var(--text-muted);">JEEP 斷電休眠倒數工具</div>
+              <div class="timer-display" id="sleep-timer">08:00</div>
+            </div>
+            <div style="display: flex; gap: 6px;">
+              <button class="sim-btn" onclick="toggleTimer()" id="timer-btn">開始計時</button>
+              <button class="sim-btn" onclick="resetTimer()">重設</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 1: 訊號流、Stop & Go 與 FCW+ -->
+      <div class="tab-content" id="tab-1">
+        <div class="info-box">
+          <h3>一、神經控制鏈：CADM 下令，ABS 才是執行中樞</h3>
+          <ul class="bullet-list">
+            <li><strong>按鍵輸入路徑：</strong>方向盤開關（CSWC）走 <strong>LIN 線</strong>進轉向柱（SCCM），再轉 <strong>CAN-C</strong> 給 CADM。按鍵失靈先抓 SCCM 內的 LIN 故障碼。</li>
+            <li><strong>ABS 執行中樞：</strong>CADM 算出減速需求後交給 <strong>ABS</strong>；由 ABS 整合 ESC 執行煞車保持、來令片預充、施放 EPB，並轉送扭力與最大檔位請求給 PCM 與 TCM。</li>
+          </ul>
+        </div>
+
+        <div class="info-box">
+          <h3>二、車距演算法與 Stop & Go 運作門檻</h3>
+          <ul class="bullet-list">
+            <li><strong>時間間隔非固定公尺：</strong>雷達依電磁波往返時間差（<code>d = c × Δt ÷ 2</code>）換算動態安全時距。</li>
+            <li><strong>32 km/h 啟動、0 km/h 煞停：</strong>時速 <strong>32~36 km/h 以上</strong>才可設定啟動，跟車時可一路減速至完全靜止。</li>
+            <li><strong>Stop & Go 倒數接手：</strong>前車停下後 ABS 保持煞車倒數（約 2~5 秒），逾時未動則改由 <strong>EPB 接手</strong>；若在坡道逾時，需駕駛<strong>輕踩油門（PCM 偵測）或按 RES（SCCM 偵測）</strong>才起步。</li>
+          </ul>
+        </div>
+
+        <div class="info-box">
+          <h3>三、XMB 專屬 FCW+ 前碰撞預警（免開 ACC 即作動）</h3>
+          <p style="font-size: 12.5px; line-height: 1.55;">
+            只要排入 D 檔前進且時速 <strong>5 km/h 以上</strong>，即便未開啟 ACC，FCW+ 仍全時守護：包含<strong>聲光警示 → 煞車預充（貼近碟盤）→ 短促點動提醒 → 低速自動完全煞停</strong>，以及駕駛踩踏力道不足時的 <strong>ABA 煞車輔助</strong>。
+          </p>
+        </div>
+      </div>
+
+      <!-- TAB 2: 實務停用條件與互動診斷模擬器 -->
+      <div class="tab-content" id="tab-2">
+        <div class="mentor-quote">
+          <strong>「客訴 ACC 不能用或開一半自己跳掉？先別急著換雷達！」</strong><br>
+          勾選下方實車狀態模擬，看看是哪一個模組的輸入條件觸發了系統保護性取消：
+        </div>
+
+        <div class="diag-grid">
+          <label class="diag-toggle">
+            <span>駕駛座安全帶已扣 (ORC)</span>
+            <input type="checkbox" id="chk-belt" checked onchange="evaluateDiag()">
+          </label>
+          <label class="diag-toggle">
+            <span>駕駛側車門已關妥 (BCM)</span>
+            <input type="checkbox" id="chk-door" checked onchange="evaluateDiag()">
+          </label>
+          <label class="diag-toggle">
+            <span>檔位 D 檔且非 4LO (DTCM)</span>
+            <input type="checkbox" id="chk-4lo" checked onchange="evaluateDiag()">
+          </label>
+          <label class="diag-toggle">
+            <span>未開啟拖車模式 (ITBM)</span>
+            <input type="checkbox" id="chk-tow" checked onchange="evaluateDiag()">
+          </label>
+          <label class="diag-toggle">
+            <span>前擋無改裝配件遮擋視野</span>
+            <input type="checkbox" id="chk-block" checked onchange="evaluateDiag()">
+          </label>
+          <label class="diag-toggle">
+            <span>ABS / ESC 系統無故障碼</span>
+            <input type="checkbox" id="chk-abs" checked onchange="evaluateDiag()">
+          </label>
+        </div>
+
+        <div class="diag-result" id="diag-output">
+          ✅ 系統就緒：所有輸入邊界條件正常，時速達 32 km/h 以上即可正常接合 ACC。
+        </div>
+
+        <div class="info-box">
+          <h3>師傅級抓漏暗礁（最容易忽略的客訴真因）</h3>
+          <ul class="bullet-list">
+            <li><strong>外改拖車勾陷阱：</strong>車主加裝拖車勾並透過電腦開啟拖車模式後，<strong>ITBM 廣播拖車狀態會直接禁用 ACC</strong>。</li>
+            <li><strong>停止期間解安全帶：</strong>紅燈跟車煞停期間，若駕駛解開安全帶或開車門，系統會立刻拉起 EPB 並強制取消 ACC。</li>
+            <li><strong>前擋大型行車記錄器：</strong>突出於後視鏡感測器視野外的配件，會直接干擾 LRCF 辨識與校準。</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- TAB 3: XMB 動態校準 SOP 與禁忌 -->
+      <div class="tab-content" id="tab-3">
+        <div class="mentor-quote" style="border-left-color: var(--signal-red); background: rgba(239, 68, 68, 0.12);">
+          <strong style="color: #fca5a5;">⚠️ 施工最高禁忌：XMB 感測器無機械調整機構！</strong><br>
+          安裝於內後視鏡處的整合式 LRCF + LRRF 組件不具備俯仰調節螺絲，<strong>校準時絕對不需要、也嚴禁使用傾角儀</strong>，切勿強行扳動支架。
+        </div>
+
+        <div class="info-box">
+          <h3>何時必須執行編程或動態校準？</h3>
+          <ul class="bullet-list">
+            <li><strong>更換 CADM 模組：</strong>必須執行完整的 ACC 系統編程與校準。</li>
+            <li><strong>更換前置攝影機（LRCF）、出現「校準遺失」DTC、更換前擋風玻璃、或變更車高（舉升改裝）與輪胎尺寸：</strong>需依 CADM 程式設計程序執行<strong>前置攝影機動態校準</strong>。</li>
+          </ul>
+        </div>
+
+        <div class="info-box">
+          <h3>前置攝影機 LRCF 動態校準 4 步驟</h3>
+          <ul class="bullet-list">
+            <li><span class="step-badge">STEP 1</span><strong>檢查後視鏡支架：</strong>施工前先確認內後視鏡底座無任何鬆脫，支架鬆動必導致校準失敗。</li>
+            <li><span class="step-badge">STEP 2</span><strong>實際量測車高：</strong>依廠家規範量測四輪車高（Ride Height）數值並記錄。</li>
+            <li><span class="step-badge">STEP 3</span><strong>進入診斷路徑：</strong>掃描工具進入 <code>DASM</code> → <code>其他功能</code> → <code>Forward Facing Camera Dynamic Service Alignment / Calibration</code>。</li>
+            <li><span class="step-badge">STEP 4</span><strong>輸入車高並路試：</strong>依提示輸入車高後上路行駛完成動態學習，確認無故障碼並實測跟車功能正常。</li>
+          </ul>
+        </div>
+
+        <div class="doc-footer-card">
+          <div style="font-size: 12px; color: var(--text-main);">
+            <strong>原廠技術支援講義原檔</strong><br>
+            <span style="color: var(--text-muted);">Stellantis 技術支援 Eric 授課簡報（含實車支架拆裝圖照）</span>
+          </div>
+          <a class="ext-doc-link" href="https://drive.google.com/file/d/1PydFG_yo2m2zDElg4S-1TzyPJUBAweyx/view?usp=sharing" target="_blank" rel="noopener noreferrer">
+            開啟雲端講義 ↗
+          </a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const modulesData = {
+      1: {
+        title: "① PCM 動力系統控制模組",
+        loc: "位置：引擎室左側",
+        bus: "網路：CAN-C 動力匯流排",
+        desc: "接收由 ABS 轉送過來的扭力管理與加減速請求，精準控制電子節氣門與噴油量以維持設定車速；同時在坡道 Stop & Go 逾時後，負責偵測駕駛「輕踩油門」的再起步訊號。",
+        tip: "💡 大師查修叮嚀：若 ACC 無法自動加速或坡道踩油門無反應，需確認 PCM 與 ABS 間扭力請求訊號是否受限。"
+      },
+      2: {
+        title: "② BCM 車身控制模組",
+        loc: "位置：防火牆右側",
+        bus: "網路：CAN 閘道器 // 車身訊號中樞",
+        desc: "負責監控駕駛座車門開關、雨刷作動、外氣溫度與電瓶電壓，並接收 ABS 送來的 ACC 接合狀態訊號，經閘控後廣播給全車相關模組。",
+        tip: "💡 大師查修叮嚀：駕駛車門未關妥、電瓶電壓過低或大雨刷高速作動時，BCM 送出的狀態會使 ACC 拒絕接合或自動取消。"
+      },
+      3: {
+        title: "③ FFC / LRCF 前置攝影機 + LRRF 遠端雷達",
+        loc: "位置：前擋風玻璃內後視鏡座（紅框核心）",
+        bus: "架構：獨立感測元件 → 直連車尾 CADM",
+        desc: "台灣總代理 XMB 車型在此處安裝整合式 LRCF 前置攝影機與 LRRF 遠端雷達（非美規 XRT 的 DASM 總成），負責偵測前方移動、停止與靜止目標並回傳原始資料給 CADM 運算。",
+        tip: "⚠️ 大師查修叮嚀：此組件無任何機械調整螺絲，嚴禁使用傾角儀！更換前擋、舉升改裝車高或支架鬆脫都會導致動態校準失敗，前擋也嚴禁加裝突出後視鏡視野的配件。"
+      },
+      4: {
+        title: "④ CSWC 巡航控制開關",
+        loc: "位置：方向盤右側巡航按鍵組",
+        bus: "網路：LIN 單線網路 → SCCM",
+        desc: "負責傳遞 ACC 開/關、一般定速切換、SET+/SET- 車速設定、RES 恢復、CANCEL 取消，以及跟車時間間隔（遠/中/近）調整指令。",
+        tip: "💡 大師查修叮嚀：所有按鍵訊號都先走 LIN 線進 SCCM！遇到按鍵完全沒反應，第一步先查 SCCM 裡的 LIN 相關 DTC，別直接盲換開關。"
+      },
+      5: {
+        title: "⑤ CADM 中央 ADAS 決策模組",
+        loc: "位置：後行李廂左側內飾板後方",
+        bus: "網路：CAN-C（拓樸圖仍顯示 DASM）",
+        desc: "台灣總代理 XMB 車型的真正決策大腦！負責融合前方 LRCF 攝影機與 LRRF 雷達資料，計算動態跟車時距並發出加減速、扭力與檔位請求，同時傳送警示畫面給儀表（IPC）。",
+        tip: "⚠️ 大師查修叮嚀：wiTECH 2.0 拓樸圖上依然寫「DASM」，千萬別被誤導！更換 CADM 必須依循「CADM 程式設計程序」執行編程與校準。"
+      },
+      6: {
+        title: "⑥ SCCM 轉向柱控制模組",
+        loc: "位置：方向盤下方時鐘彈簧總成",
+        bus: "網路：LIN 接收 → CAN-C 轉發",
+        desc: "扮演按鍵訊號的翻譯官，將 CSWC 的 LIN 訊號轉發至 CAN-C 給 CADM（部分按鍵訊號亦同步送往 ABS）；同時提供方向盤轉角與方向燈訊號判斷車道曲率。",
+        tip: "💡 大師查修叮嚀：若轉向角度感測器（SAS）未歸零或 LIN 通訊異常，會直接造成 ACC 無法啟用。"
+      },
+      7: {
+        title: "⑦ ABS 防鎖死煞車模組",
+        loc: "位置：引擎室煞車液壓總成",
+        bus: "網路：CAN-C // ACC 真正執行中樞",
+        desc: "ACC 系統的執行長！接收 CADM 指令後，整合 ESC/ESP 執行煞車保持（Stop & Go）、來令片預充、緊急自動煞停與施放 EPB，並負責轉送扭力與檔位請求給 PCM/TCM。",
+        tip: "💡 大師查修叮嚀：查 ACC 故障務必「CADM、ABS、SCCM 三顆一起看」！只要 ABS 亮燈或輪速訊號異常，ACC 必定連帶停用。"
+      }
+    };
+
+    // 直接更新紅框位置的上方 HUD 情報框
+    function selectModule(id) {
+      const m = modulesData[id];
+      const box = document.getElementById('hud-inspector');
+      document.getElementById('hud-title').textContent = m.title;
+      document.getElementById('hud-loc').textContent = m.loc;
+      document.getElementById('hud-bus').textContent = m.bus;
+      document.getElementById('hud-desc').textContent = m.desc;
+      document.getElementById('hud-tip').textContent = m.tip;
+
+      // 輕微邊框閃爍提示切換成功
+      box.style.borderColor = "#e09f3e";
+      setTimeout(() => {
+        box.style.borderColor = "#7ca362";
+      }, 280);
+    }
+
+    // 切換動態訊號流模式
+    function setFlowMode(mode, btn) {
+      document.querySelectorAll('.sim-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      document.querySelectorAll('.bus-flow').forEach(el => el.classList.remove('visible'));
+
+      const statusText = document.getElementById('flow-status-text');
+      const statusBadge = document.getElementById('flow-status-badge');
+
+      if (mode === 'btn') {
+        document.getElementById('flow-btn-lin').classList.add('visible');
+        document.getElementById('flow-btn-can').classList.add('visible');
+        selectModule(4);
+        statusText.textContent = "訊號流：④ 方向盤按鍵 (LIN) → ⑥ SCCM 轉譯 (CAN-C) → ⑤ 車尾 CADM 接收";
+        statusBadge.textContent = "LIN → CAN-C";
+      } else if (mode === 'acc') {
+        document.getElementById('flow-sensor').classList.add('visible');
+        document.getElementById('flow-exec-abs').classList.add('visible');
+        document.getElementById('flow-exec-pcm').classList.add('visible');
+        document.getElementById('flow-exec-bcm').classList.add('visible');
+        selectModule(7);
+        statusText.textContent = "訊號流：③ 感測器 → ⑤ CADM 演算 → ⑦ ABS 煞車保持/轉送扭力至 ① PCM & ② BCM";
+        statusBadge.textContent = "ACC EXECUTION";
+      } else if (mode === 'fcw') {
+        document.getElementById('flow-sensor').classList.add('visible');
+        document.getElementById('flow-exec-abs').classList.add('visible');
+        selectModule(3);
+        statusText.textContent = "訊號流：③ 雷達/攝影機偵測障礙 → ⑤ CADM 緊急判定 → ⑦ ABS 預充/點動/自動煞停";
+        statusBadge.textContent = "FCW+ EMERGENCY";
+      } else {
+        selectModule(5);
+        statusText.textContent = "目前顯示：全車 7 大參與模組空間配置（點擊任一編號更新上方情報框）";
+        statusBadge.textContent = "STANDBY // 7 MODULES";
+      }
+    }
+
+    function switchTab(index, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(`tab-${index}`).classList.add('active');
+    }
+
+    let sleepSeconds = 480;
+    let timerInterval = null;
+
+    function updateTimerDisplay() {
+      const m = String(Math.floor(sleepSeconds / 60)).padStart(2, '0');
+      const s = String(sleepSeconds % 60).padStart(2, '0');
+      document.getElementById('sleep-timer').textContent = `${m}:${s}`;
+    }
+
+    function toggleTimer() {
+      const btn = document.getElementById('timer-btn');
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        btn.textContent = "繼續計時";
+      } else {
+        btn.textContent = "暫停";
+        timerInterval = setInterval(() => {
+          if (sleepSeconds > 0) {
+            sleepSeconds--;
+            updateTimerDisplay();
+          } else {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            btn.textContent = "休眠完成";
+            document.getElementById('sleep-timer').style.color = "#7ca362";
+          }
+        }, 1000);
+      }
+    }
+
+    function resetTimer() {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      sleepSeconds = 480;
+      document.getElementById('timer-btn').textContent = "開始計時";
+      document.getElementById('sleep-timer').style.color = "#38bdf8";
+      updateTimerDisplay();
+    }
+
+    function evaluateDiag() {
+      const belt = document.getElementById('chk-belt').checked;
+      const door = document.getElementById('chk-door').checked;
+      const gear = document.getElementById('chk-4lo').checked;
+      const tow = document.getElementById('chk-tow').checked;
+      const block = document.getElementById('chk-block').checked;
+      const abs = document.getElementById('chk-abs').checked;
+
+      const out = document.getElementById('diag-output');
+      let reasons = [];
+
+      if (!belt) reasons.push("ORC 偵測駕駛安全帶未扣（若在跟車煞停中解開，會直接拉起 EPB 並取消 ACC）");
+      if (!door) reasons.push("BCM 偵測駕駛座車門未關妥");
+      if (!gear) reasons.push("TCM/DTCM 偵測非前進檔或分動箱切入 4LO 低速四驅");
+      if (!tow) reasons.push("ITBM 偵測車輛處於拖車模式（常見於車主外改拖車勾並開啟電腦設定）");
+      if (!block) reasons.push("前擋後視鏡感測器視野遭後裝配件遮蔽或髒污，LRCF/LRRF 無法有效辨識");
+      if (!abs) reasons.push("ABS/ESC 存在故障碼或功能關閉，執行中樞無法接受 CADM 減速請求");
+
+      if (reasons.length === 0) {
+        out.className = "diag-result";
+        out.innerHTML = "✅ 系統就緒：所有輸入邊界條件正常，時速達 32 km/h 以上即可正常接合 ACC。";
+      } else {
+        out.className = "diag-result fault";
+        out.innerHTML = "🚫 ACC 停用 / 自動跳脫觸發原因：<br>• " + reasons.join("<br>• ");
+      }
+    }
+  </script>
+</body>
+</html>
