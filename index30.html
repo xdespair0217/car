@@ -1,0 +1,1193 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PEUGEOT 508 P00BA 互動診斷實驗室 | </title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --peugeot-cyan: #00A3E0;
+      --peugeot-blue: #0077B5;
+      --obsidian-bg: #0B1120;
+      --obsidian-card: #111827;
+      --obsidian-border: #1E293B;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      background-color: var(--obsidian-bg);
+      color: #F1F5F9;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    @media (min-width: 1024px) {
+      body {
+        height: 100vh;
+        overflow: hidden;
+      }
+    }
+
+    .font-mono-tech {
+      font-family: 'JetBrains Mono', Consolas, monospace;
+    }
+
+    /* 背景網格科技紋理 */
+    .cyber-grid {
+      background-image: 
+        linear-gradient(to right, rgba(0, 163, 224, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 163, 224, 0.05) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+
+    /* 分頁切換平滑漸變動畫 */
+    .tab-panel {
+      display: none;
+      opacity: 0;
+      transform: translateY(10px);
+    }
+
+    .tab-panel.active {
+      display: flex;
+      animation: panelFadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes panelFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* 自訂捲軸（僅在內容區必要時平滑滾動） */
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: rgba(15, 23, 42, 0.6);
+      border-radius: 9999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: rgba(0, 163, 224, 0.35);
+      border-radius: 9999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb:hover {
+      background: rgba(0, 163, 224, 0.65);
+    }
+
+    /* 脈衝警示燈 */
+    @keyframes servicePulse {
+      0%, 100% { box-shadow: 0 0 8px rgba(245, 158, 11, 0.5); }
+      50% { box-shadow: 0 0 20px rgba(245, 158, 11, 0.95); }
+    }
+    .service-glow {
+      animation: servicePulse 2s infinite;
+    }
+
+    /* 範圍滑桿樣式 */
+    input[type="range"] {
+      -webkit-appearance: none;
+      background: transparent;
+    }
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 8px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #00A3E0 0%, #1E293B 100%);
+      border: 1px solid rgba(0, 163, 224, 0.4);
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      height: 20px;
+      width: 20px;
+      border-radius: 50%;
+      background: #00A3E0;
+      border: 2px solid #FFFFFF;
+      margin-top: -7px;
+      cursor: pointer;
+      box-shadow: 0 0 12px rgba(0, 163, 224, 0.8);
+      transition: transform 0.15s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+    }
+  </style>
+</head>
+<body class="cyber-grid flex flex-col min-h-screen lg:h-screen select-none">
+
+  <!-- 頂部 Header：廠長視角標題與案件銘牌 -->
+  <header class="bg-[#0B1120]/95 border-b border-slate-800 px-4 py-3 lg:px-6 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 shrink-0 z-20 backdrop-blur-md">
+    <div class="flex items-start sm:items-center gap-3.5">
+      <!-- PEUGEOT 盾徽意象科技標誌 -->
+      <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-[#00A3E0] to-[#005587] p-[1px] shrink-0 shadow-lg shadow-sky-500/20">
+        <div class="w-full h-full bg-[#0B1120] rounded-[11px] flex flex-col items-center justify-center">
+          <span class="text-[10px] font-mono-tech font-bold tracking-widest text-[#00A3E0]">PSA</span>
+          <span class="text-xs font-black text-white leading-none mt-0.5">DIAG</span>
+        </div>
+      </div>
+      <div>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="px-2 py-0.5 text-[11px] font-bold rounded-md bg-[#00A3E0]/15 text-[#00A3E0] border border-[#00A3E0]/40">
+            尚鵬汽車內湖廠長 謝或翰  手札
+          </span>
+          <span class="px-2 py-0.5 text-[11px] font-mono-tech rounded-md bg-amber-500/15 text-amber-400 border border-amber-500/40 service-glow">
+            DTC: P00BA 00
+          </span>
+        </div>
+        <h1 class="text-base sm:text-lg lg:text-xl font-black tracking-tight text-white mt-1">
+          Peugeot 508 2.0 BlueHDi <span class="text-[#00A3E0] font-mono-tech">(AHW / DCM6.2)</span> 低壓燃油迴路深度解構
+        </h1>
+      </div>
+    </div>
+
+    <!-- 右側車輛參數與技術支援講師原始講義連結 -->
+    <div class="flex flex-wrap items-center gap-2.5">
+      <div class="hidden sm:flex items-center gap-3 px-3 py-1.5 rounded-xl bg-slate-900/90 border border-slate-800 text-xs font-mono-tech text-slate-300">
+        <div><span class="text-slate-500">ENG:</span> <span class="text-white font-semibold">DW10FC (180hp)</span></div>
+        <span class="text-slate-700">|</span>
+        <div><span class="text-slate-500">ODO:</span> <span class="text-[#00A3E0] font-semibold">194,432 km</span></div>
+        <span class="text-slate-700">|</span>
+        <div><span class="text-slate-500">ECU:</span> <span class="text-rose-400 font-semibold">Stage 1 + AdBlue Off</span></div>
+      </div>
+
+      <!-- 技術支援講師原始講義連結按鈕 -->
+      <a id="lecturerLinkBtn" href="https://drive.google.com/file/d/1gMGYF9zYJ6a2RCOG4dR38U1KDBsQKfl8/view?usp=sharing" target="_blank" rel="noopener noreferrer"
+        class="px-3.5 py-2 rounded-xl bg-[#00A3E0]/20 hover:bg-[#00A3E0]/30 text-white border border-[#00A3E0] text-xs font-bold flex items-center gap-2 transition-all cursor-pointer">
+        <svg class="w-4 h-4 text-[#00A3E0]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
+        </svg>
+        <span id="lecturerBtnText">開啟技術支援 Eric 原始講義 ↗</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- 分頁籤導航列 (Navigation Tabs) -->
+  <nav class="bg-[#0F172A] border-b border-slate-800 px-4 lg:px-6 py-2 flex items-center gap-2 overflow-x-auto shrink-0">
+    <button onclick="switchTab(0)" class="tab-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 transition-all whitespace-nowrap cursor-pointer bg-[#00A3E0] text-slate-950 shadow-md shadow-sky-500/25">
+      <span class="font-mono-tech px-1.5 py-0.5 rounded bg-black/20 text-[11px]">01</span>
+      現場案情解構
+    </button>
+    <button onclick="switchTab(1)" class="tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 transition-all whitespace-nowrap cursor-pointer bg-slate-900/80 text-slate-400 hover:text-white hover:bg-slate-800 border border-slate-800">
+      <span class="font-mono-tech px-1.5 py-0.5 rounded bg-slate-800 text-[#00A3E0] text-[11px]">02</span>
+      反向數據與示波器邏輯實驗室
+    </button>
+    <button onclick="switchTab(2)" class="tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 transition-all whitespace-nowrap cursor-pointer bg-slate-900/80 text-slate-400 hover:text-white hover:bg-slate-800 border border-slate-800">
+      <span class="font-mono-tech px-1.5 py-0.5 rounded bg-slate-800 text-[#00A3E0] text-[11px]">03</span>
+      P1 與 P2 邊界隔離互動模擬器
+    </button>
+    <button onclick="switchTab(3)" class="tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 transition-all whitespace-nowrap cursor-pointer bg-slate-900/80 text-slate-400 hover:text-white hover:bg-slate-800 border border-slate-800">
+      <span class="font-mono-tech px-1.5 py-0.5 rounded bg-slate-800 text-[#00A3E0] text-[11px]">04</span>
+      速查修 SOP 決策樹
+    </button>
+  </nav>
+
+  <!-- 主內容顯示區 (SPA Viewport Container) -->
+  <main class="flex-1 overflow-y-auto lg:overflow-hidden p-4 lg:p-6 flex flex-col">
+
+    <!-- =========================================================
+         TAB 01: 現場案情解構
+         ========================================================= -->
+    <section id="tab-0" class="tab-panel active flex-col lg:flex-row gap-5 h-full overflow-y-auto custom-scroll">
+      <!-- 左側：廠長第一人稱口吻敘述 -->
+      <div class="lg:w-7/12 flex flex-col gap-4">
+        <div class="bg-[#111827]/95 border border-slate-800 rounded-2xl p-5 shadow-xl relative overflow-hidden">
+          <div class="absolute top-0 left-0 w-1.5 h-full bg-gradient-to-b from-[#00A3E0] to-[#0077B5]"></div>
+          <div class="flex items-center justify-between mb-3">
+            <div class="flex items-center gap-2.5">
+              <div class="w-9 h-9 rounded-full bg-[#00A3E0]/20 border border-[#00A3E0]/50 flex items-center justify-center text-[#00A3E0] font-black text-sm">
+                謝
+              </div>
+              <div>
+                <h2 class="text-base font-bold text-white">第一人稱接車思維：別被「改裝迷霧」牽著鼻子走</h2>
+                <p class="text-xs text-slate-400">尚鵬汽車內湖廠長 謝或翰  · 現場診斷筆記</p>
+              </div>
+            </div>
+            <span class="text-xs font-mono-tech text-slate-500">CASE #508-AHW</span>
+          </div>
+
+          <div class="space-y-3 text-sm text-slate-300 leading-relaxed">
+            <p>
+              「這台里程將近二十萬公里的 <span class="text-white font-bold">Peugeot 508 2.0 BlueHDi</span> 進廠時，客訴非常典型：<span class="text-amber-300 font-semibold">平常順順開、高速巡航到 120 km/h 都完全正常，但只要遇到顛簸路面或重踩大腳油門，儀表立刻跳出 SERVICE 燈</span>；更微妙的是，只要鬆開油門，故障燈過一會兒又會自己熄滅，體感上甚至沒有明顯頓挫。」
+            </p>
+            <p>
+              「接手這種車，最考驗廠長的定力。前手已經換過一顆全新的<span class="text-white font-semibold">油箱低壓燃油泵</span>，甚至連引擎室保險絲盒裡量到 <span class="font-mono-tech text-amber-400">0.1V 壓降</span>的供電保險絲也換新了，結果故障依舊！更棘手的是，這台車的 Delphi DCM6.2 電腦<span class="text-rose-400 font-bold">刷過一階動力、還關閉了尿素系統</span>，連上 DiagBox 一看，低壓泵 PWM（RCO）竟然死死卡在 <span class="font-mono-tech text-[#00A3E0] font-bold">9%</span>！」
+            </p>
+            <div class="p-3.5 rounded-xl bg-slate-950/80 border border-rose-500/30 text-slate-200">
+              <div class="flex items-center gap-2 text-rose-400 font-bold text-xs mb-1">
+                <span>⚠️ 現場最致命的思維陷阱</span>
+              </div>
+              <p class="text-xs leading-relaxed text-slate-300">
+                當我們看到「改裝一階電腦」加上「油泵 RCO 只有 9%」，甚至在濾芯進油端量到 6 bar 油壓、電腦卻只顯示 3 bar 時，90% 的人第一反應都會懷疑：<strong class="text-white">『是不是外面的改裝程式把供油 Map 寫壞了？』</strong>——但只要記住千萬別太相信當下的結論。
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 凍結資料 Freeze Frame 儀表盤 -->
+        <div class="bg-[#111827]/95 border border-slate-800 rounded-2xl p-5 shadow-xl flex-1">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-sm font-bold text-white flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-[#00A3E0]"></span>
+              P00BA 故障當下凍結資料（Freeze Frame 實測數據）
+            </h3>
+            <span class="text-[11px] font-mono-tech text-slate-400">觸發門檻：低於 3.2 bar 持續 1 秒</span>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+            <div class="p-3 rounded-xl bg-rose-950/30 border border-rose-500/40">
+              <div class="text-[11px] text-rose-300">低壓油壓 (13C3 讀值)</div>
+              <div class="text-2xl font-mono-tech font-black text-rose-400 mt-0.5">3.0 <span class="text-xs font-normal">bar</span></div>
+              <div class="text-[10px] text-rose-300/80 mt-1">低於 3.2 bar 門檻觸發</div>
+            </div>
+
+            <div class="p-3 rounded-xl bg-sky-950/30 border border-[#00A3E0]/40">
+              <div class="text-[11px] text-sky-300">低壓泵 RCO 占空比</div>
+              <div class="text-2xl font-mono-tech font-black text-[#00A3E0] mt-0.5">9 <span class="text-xs font-normal">%</span></div>
+              <div class="text-[10px] text-sky-300/80 mt-1">反向邏輯＝實際出力 91%</div>
+            </div>
+
+            <div class="p-3 rounded-xl bg-slate-900 border border-slate-800">
+              <div class="text-[11px] text-slate-400">共軌高壓 (Rail Pressure)</div>
+              <div class="text-2xl font-mono-tech font-black text-white mt-0.5">1848 <span class="text-xs font-normal">bar</span></div>
+              <div class="text-[10px] text-slate-400 mt-1">高負荷瞬時需求峰值</div>
+            </div>
+
+            <div class="p-3 rounded-xl bg-slate-900 border border-slate-800">
+              <div class="text-[11px] text-slate-400">引擎轉速 / 車速</div>
+              <div class="text-lg font-mono-tech font-bold text-white mt-0.5">2580 <span class="text-xs font-normal">rpm</span></div>
+              <div class="text-[11px] font-mono-tech text-slate-400 mt-0.5">車速：69 km/h</div>
+            </div>
+
+            <div class="p-3 rounded-xl bg-slate-900 border border-slate-800">
+              <div class="text-[11px] text-slate-400">油門踏板 / 噴油量</div>
+              <div class="text-lg font-mono-tech font-bold text-amber-400 mt-0.5">96% <span class="text-xs font-normal text-slate-400">全油門</span></div>
+              <div class="text-[11px] font-mono-tech text-slate-300 mt-0.5">83.69 mg/stroke</div>
+            </div>
+
+            <div class="p-3 rounded-xl bg-slate-900 border border-slate-800">
+              <div class="text-[11px] text-slate-400">柴油含水偵測狀態</div>
+              <div class="text-lg font-bold text-slate-300 mt-0.5">顯示「有」</div>
+              <div class="text-[10px] text-amber-400/90 mt-0.5">實戰經驗：DCM6.2 易誤報</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 右側：Delphi DCM6.2 故障碼定義與降級策略 -->
+      <div class="lg:w-5/12 flex flex-col gap-4">
+        <div class="bg-[#111827]/95 border border-slate-800 rounded-2xl p-5 shadow-xl">
+          <h3 class="text-sm font-bold text-[#00A3E0] uppercase tracking-wider mb-3 flex items-center justify-between">
+            <span>Delphi DCM6.2 判定條件規範</span>
+            <span class="font-mono-tech text-xs text-slate-400">P00BA 00</span>
+          </h3>
+          <div class="divide-y divide-slate-800 text-xs">
+            <div class="py-2.5 flex justify-between gap-4">
+              <span class="text-slate-400 shrink-0">ECU 量測位置</span>
+              <span class="text-white font-semibold text-right">柴油濾清器之後（13C3 感知器），即高壓泵進口端</span>
+            </div>
+            <div class="py-2.5 flex justify-between gap-4">
+              <span class="text-slate-400 shrink-0">正常恆壓標準</span>
+              <span class="text-emerald-400 font-mono-tech font-bold text-right">長時間維持 5.0 bar 以上</span>
+            </div>
+            <div class="py-2.5 flex justify-between gap-4">
+              <span class="text-slate-400 shrink-0">故障成立條件</span>
+              <span class="text-rose-400 font-bold text-right">低壓油壓低於 3.2 bar 持續 1 秒</span>
+            </div>
+            <div class="py-2.5 flex justify-between gap-4">
+              <span class="text-slate-400 shrink-0">診斷前提條件</span>
+              <span class="text-slate-200 text-right">點火開啟、引擎運轉中</span>
+            </div>
+            <div class="py-2.5 flex justify-between gap-4">
+              <span class="text-slate-400 shrink-0">故障自動消失條件</span>
+              <span class="text-sky-300 text-right">油壓恢復正常並持續行駛 5 分鐘（燈號自滅）</span>
+            </div>
+            <div class="py-2.5 flex justify-between gap-4">
+              <span class="text-slate-400 shrink-0">降級保護模式</span>
+              <span class="text-amber-300 text-right">點亮 SERVICE 燈、取消定速與限速功能、循跡系統限制引擎扭力</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-[#111827]/95 border border-slate-800 rounded-2xl p-5 shadow-xl flex-1 flex flex-col justify-between">
+          <div>
+            <h3 class="text-sm font-bold text-white mb-2.5">原廠技術手冊疑似區域（Suspect Areas）</h3>
+            <div class="grid grid-cols-2 gap-2 text-xs">
+              <div class="p-2.5 rounded-lg bg-slate-900/90 border border-slate-800 text-slate-300 flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-slate-500"></span>低壓燃油迴路管線
+              </div>
+              <div class="p-2.5 rounded-lg bg-slate-900/90 border border-slate-800 text-slate-300 flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-slate-500"></span>低壓壓力溫度感知器 (13C3)
+              </div>
+              <div class="p-2.5 rounded-lg bg-[#00A3E0]/15 border border-[#00A3E0]/50 text-[#00A3E0] font-bold flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-[#00A3E0] animate-ping"></span>柴油濾清器（本案真兇）
+              </div>
+              <div class="p-2.5 rounded-lg bg-slate-900/90 border border-slate-800 text-slate-400 line-through flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-slate-600"></span>油箱燃油泵模組（已換無效）
+              </div>
+              <div class="p-2.5 rounded-lg bg-slate-900/90 border border-slate-800 text-slate-300 flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-slate-500"></span>高壓燃油泵 (IMV)
+              </div>
+              <div class="p-2.5 rounded-lg bg-slate-900/90 border border-slate-800 text-slate-300 flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-slate-500"></span>油箱吸油端/粗濾網
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between">
+            <span class="text-xs text-slate-400">下一步：破解「RCO 9%」的反向控制密碼</span>
+            <button onclick="switchTab(1)" class="px-3.5 py-1.5 rounded-lg bg-[#00A3E0] hover:bg-sky-400 text-slate-950 font-bold text-xs transition-colors cursor-pointer">
+              進入數據實驗室 →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         TAB 02: 反向數據與示波器邏輯實驗室
+         ========================================================= -->
+    <section id="tab-1" class="tab-panel flex-col lg:flex-row gap-5 h-full overflow-y-auto custom-scroll">
+      <!-- 左側：互動 PWM 計算與 PicoScope 示波器波形 -->
+      <div class="lg:w-7/12 flex flex-col gap-4">
+        <div class="bg-[#111827]/95 border border-slate-800 rounded-2xl p-5 shadow-xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div>
+              <h2 class="text-base font-bold text-white">關鍵觀念解構：DiagBox RCO 9% ≠ 油泵只開 9%</h2>
+              <p class="text-xs text-slate-400">拖動下方 RCO 滑桿，觀察 ECU 負占空比與 PicoScope 實際供電波形的反向關係</p>
+            </div>
+            <button onclick="resetRcoToCase()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[#00A3E0] border border-slate-700 text-xs font-mono-tech cursor-pointer">
+              還原案件實測 (9.19%)
+            </button>
+          </div>
+
+          <!-- 互動公式顯示面板 -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
+            <div class="p-3 rounded-xl bg-slate-950 border border-slate-800">
+              <div class="text-[11px] text-slate-400">DiagBox 顯示 RCO (Negative Duty)</div>
+              <div id="rcoDisplayVal" class="text-2xl font-mono-tech font-black text-amber-400 mt-1">9.19 %</div>
+              <div class="text-[10px] text-slate-500 mt-0.5">數字越小 ＝ 泵出力越猛</div>
+            </div>
+
+            <div class="p-3 rounded-xl bg-[#00A3E0]/10 border border-[#00A3E0]/50">
+              <div class="text-[11px] text-sky-300">油泵實際通電比 (100% - RCO)</div>
+              <div id="actualDutyVal" class="text-2xl font-mono-tech font-black text-[#00A3E0] mt-1">90.81 %</div>
+              <div id="pumpStatusBadge" class="text-[10px] text-rose-400 font-bold mt-0.5">已達 ECU 滿載極限上限！</div>
+            </div>
+
+            <div class="p-3 rounded-xl bg-slate-950 border border-slate-800 flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] text-slate-400">低壓泵運轉模擬</span>
+                <span class="text-[11px] font-mono-tech text-emerald-400">100 Hz / 10.7~13.7V</span>
+              </div>
+              <div class="flex items-center gap-3 mt-1">
+                <!-- 旋轉葉輪 SVG -->
+                <svg id="impellerIcon" class="w-8 h-8 text-[#00A3E0]" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                  <circle cx="12" cy="12" r="9" stroke-width="2" stroke-opacity="0.3"/>
+                  <path stroke-linecap="round" stroke-width="2.2" d="M12 3v4m0 10v4M3 12h4m10 0h4m-2.6-6.4-2.8 2.8m-7.2 7.2-2.8 2.8m12.8 0-2.8-2.8M8.4 8.4 5.6 5.6"/>
+                </svg>
+                <div class="text-xs font-mono-tech">
+                  <div id="rpmEstText" class="text-white font-bold">極限全速轉動中</div>
+                  <div class="text-[10px] text-slate-400">接頭 1211 Pin 2 PWM</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 滑桿控制 -->
+          <div class="mb-4 px-1">
+            <div class="flex justify-between text-[11px] font-mono-tech text-slate-400 mb-1.5">
+              <span>RCO 9% (油泵 91% 滿載上限)</span>
+              <span>RCO 50% (怠速/巡航恆壓)</span>
+              <span>RCO 85% (低負載減壓)</span>
+            </div>
+            <input id="rcoSlider" type="range" min="9" max="85" step="0.5" value="9.19" oninput="updatePwmLab(this.value)" class="w-full" />
+          </div>
+
+          <!-- PicoScope 動態波形 Canvas -->
+          <div class="rounded-xl bg-[#060A12] border border-slate-800 p-3">
+            <div class="flex items-center justify-between text-[11px] font-mono-tech text-slate-400 mb-2">
+              <span class="text-[#00A3E0] font-bold">PicoScope Ch.A — 油泵控制腳位 (1211 Pin 2) PWM 波形</span>
+              <span>Timebase: 10ms/div (100Hz)</span>
+            </div>
+            <canvas id="pwmCanvas" class="w-full h-36 rounded-lg block"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- 右側：DiagBox MRI 路試連動因果圖 -->
+      <div class="lg:w-5/12 flex flex-col gap-4">
+        <div class="bg-[#111827]/95 border border-slate-800 rounded-2xl p-5 shadow-xl flex-1 flex flex-col justify-between">
+          <div>
+            <h3 class="text-sm font-bold text-white mb-1 flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+              DiagBox MRI 路試連動因果鏈（重踩油門瞬間）
+            </h3>
+            <p class="text-xs text-slate-400 mb-4">
+              廠長解讀：「為什麼不能只看單一數據？把低壓油壓、IMV 閥開度、共軌壓力三條曲線疊在一起，高壓泵『吃不到油』的證據就無所遁形。」
+            </p>
+
+            <!-- 因果階梯視覺化 -->
+            <div class="space-y-3">
+              <div class="p-3.5 rounded-xl bg-slate-900/90 border-l-4 border-[#00A3E0]">
+                <div class="flex justify-between items-center text-xs font-bold text-[#00A3E0]">
+                  <span>1. 低壓燃油泵全力輸出（頂在上限）</span>
+                  <span class="font-mono-tech">通電 90.8% (RCO 9.19%)</span>
+                </div>
+                <p class="text-xs text-slate-300 mt-1">
+                  路試開始約 28 秒後，油泵通電比即頂到 90.8% 天花板且幾乎沒退下來，代表 ECU 早已偵測到下游供油吃緊。
+                </p>
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-slate-900/90 border-l-4 border-rose-500">
+                <div class="flex justify-between items-center text-xs font-bold text-rose-400">
+                  <span>2. 重踩油門：低壓油壓跌破警戒線</span>
+                  <span class="font-mono-tech">最低掉至 2.48 bar</span>
+                </div>
+                <p class="text-xs text-slate-300 mt-1">
+                  轉速拉升至 2500~3800 rpm 大量需油時，濾芯後方壓力瞬間跌破 <span class="font-mono-tech text-white">3.2 bar / 1s</span> 門檻，觸發 P00BA 亮燈。
+                </p>
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-slate-900/90 border-l-4 border-emerald-400">
+                <div class="flex justify-between items-center text-xs font-bold text-emerald-400">
+                  <span>3. 高壓泵進油計量閥 (IMV) 全開求救</span>
+                  <span class="font-mono-tech">IMV RCO ≈ 12.4% (全開)</span>
+                </div>
+                <p class="text-xs text-slate-300 mt-1">
+                  高壓泵電磁閥開啟到物理極限（12.4%）試圖吞入更多柴油，但前端低壓油路供不上量。
+                </p>
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-slate-900/90 border-l-4 border-amber-400">
+                <div class="flex justify-between items-center text-xs font-bold text-amber-400">
+                  <span>4. 共軌高壓崩落（實測跟不上目標）</span>
+                  <span class="font-mono-tech">目標 1830 → 實測 792 bar</span>
+                </div>
+                <p class="text-xs text-slate-300 mt-1">
+                  高壓泵無油可壓縮，共軌實際壓力暴跌超過 1000 bar！但單靠電腦數據，<strong class="text-white">仍無法區分是「濾芯堵死」還是「感知器/電腦報假帳」</strong>，必須進入下一步實體壓力邊界隔離！
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between">
+            <span class="text-xs text-slate-400">下一步：用實體壓力表抓出壓差邊界</span>
+            <button onclick="switchTab(2)" class="px-3.5 py-1.5 rounded-lg bg-[#00A3E0] hover:bg-sky-400 text-slate-950 font-bold text-xs transition-colors cursor-pointer">
+              開啟油路邊界模擬器 →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         TAB 03: P1 與 P2 邊界隔離互動模擬器
+         ========================================================= -->
+    <section id="tab-2" class="tab-panel flex-col gap-4 h-full overflow-y-auto custom-scroll">
+      <!-- 頂部工況切換按鈕列 -->
+      <div class="bg-[#111827]/95 border border-slate-800 rounded-2xl p-4 shadow-xl shrink-0">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-3">
+          <div>
+            <h2 class="text-base font-bold text-white">P1（濾芯進油）與 P2（濾芯出油）邊界隔離互動模擬器</h2>
+            <p class="text-xs text-slate-400">點擊切換四種現場實戰工況，觀察油流變化、兩點實體壓力表差值（ΔP）與 DiagBox 讀值如何一秒定生死</p>
+          </div>
+          <span class="px-3 py-1 rounded-lg bg-amber-500/15 border border-amber-500/40 text-amber-300 text-xs font-bold">
+            鐵律：壓力表必須接在與 13C3 同一側（P2 出油端）！
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+          <button onclick="setScenario(0)" id="scen-btn-0" class="scen-btn active p-3 rounded-xl text-left border transition-all cursor-pointer bg-[#00A3E0]/20 border-[#00A3E0] text-white">
+            <div class="text-[11px] font-mono-tech text-[#00A3E0] font-bold">SCENARIO 01 · 本案真兇</div>
+            <div class="text-xs font-bold mt-0.5">柴油濾清器嚴重堵塞</div>
+          </button>
+
+          <button onclick="setScenario(1)" id="scen-btn-1" class="scen-btn p-3 rounded-xl text-left border transition-all cursor-pointer bg-slate-900/90 border-slate-800 text-slate-300 hover:border-slate-600">
+            <div class="text-[11px] font-mono-tech text-slate-400 font-bold">SCENARIO 02 · 前端衰退</div>
+            <div class="text-xs font-bold mt-0.5">低壓泵衰退 / 供電大電流壓降</div>
+          </button>
+
+          <button onclick="setScenario(2)" id="scen-btn-2" class="scen-btn p-3 rounded-xl text-left border transition-all cursor-pointer bg-slate-900/90 border-slate-800 text-slate-300 hover:border-slate-600">
+            <div class="text-[11px] font-mono-tech text-slate-400 font-bold">SCENARIO 03 · 電訊假帳</div>
+            <div class="text-xs font-bold mt-0.5">13C3 感知器失真 / 電腦異常</div>
+          </button>
+
+          <button onclick="setScenario(3)" id="scen-btn-3" class="scen-btn p-3 rounded-xl text-left border transition-all cursor-pointer bg-slate-900/90 border-slate-800 text-slate-300 hover:border-slate-600">
+            <div class="text-[11px] font-mono-tech text-slate-400 font-bold">SCENARIO 04 · 高壓內漏</div>
+            <div class="text-xs font-bold mt-0.5">高壓泵磨損 / 噴油嘴回油過大</div>
+          </button>
+        </div>
+      </div>
+
+      <!-- 動態油路架構視覺化畫布 + 儀表讀數 -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 flex-1">
+        <!-- 左側 8 欄：動態油路圖 -->
+        <div class="lg:col-span-8 bg-[#090E1A] border border-slate-800 rounded-2xl p-4 flex flex-col justify-between relative overflow-hidden">
+          <div class="flex items-center justify-between text-xs mb-2">
+            <span class="font-bold text-slate-300">低壓至高壓燃油系統動態流向圖（重踩油門工況）</span>
+            <span id="deltaPBadge" class="px-2.5 py-0.5 rounded-md font-mono-tech font-bold bg-rose-500/20 text-rose-400 border border-rose-500/40">
+              濾芯前後壓差 ΔP = 4.70 bar (嚴重阻塞)
+            </span>
+          </div>
+
+          <!-- SVG 動態油路圖 -->
+          <div class="w-full overflow-x-auto py-2">
+            <svg viewBox="0 0 820 250" class="w-full min-w-[640px] h-auto">
+              <defs>
+                <linearGradient id="pipeNormal" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#00A3E0" stop-opacity="0.3"/>
+                  <stop offset="100%" stop-color="#00A3E0" stop-opacity="0.8"/>
+                </linearGradient>
+                <linearGradient id="pipeStarved" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#F43F5E" stop-opacity="0.3"/>
+                  <stop offset="100%" stop-color="#F43F5E" stop-opacity="0.8"/>
+                </linearGradient>
+              </defs>
+
+              <!-- 管路底線：油箱泵 -> 濾芯進油 P1 -->
+              <rect x="115" y="112" width="145" height="16" rx="8" fill="#1E293B" stroke="#334155" stroke-width="1.5"/>
+              <rect id="pipe1Fill" x="115" y="114" width="145" height="12" rx="6" fill="url(#pipeNormal)"/>
+
+              <!-- 管路底線：濾芯出油 P2 -> 13C3 -> 高壓泵 -->
+              <rect x="410" y="112" width="245" height="16" rx="8" fill="#1E293B" stroke="#334155" stroke-width="1.5"/>
+              <rect id="pipe2Fill" x="410" y="114" width="245" height="12" rx="6" fill="url(#pipeStarved)"/>
+
+              <!-- 管路底線：高壓泵 -> 共軌 -->
+              <rect x="725" y="112" width="45" height="16" rx="4" fill="#1E293B" stroke="#334155" stroke-width="1.5"/>
+
+              <!-- 動態油流粒子群組 (由 JS 驅動) -->
+              <g id="particlesP1"></g>
+              <g id="particlesP2"></g>
+
+              <!-- 1. 油箱低壓燃油泵 (1211) -->
+              <g transform="translate(20, 72)">
+                <rect width="100" height="96" rx="14" fill="#111827" stroke="#00A3E0" stroke-width="2"/>
+                <text x="50" y="24" text-anchor="middle" fill="#00A3E0" font-size="11" font-weight="bold">油箱低壓泵</text>
+                <text x="50" y="40" text-anchor="middle" fill="#94A3B8" font-size="10" font-family="monospace">1211 (6V JN)</text>
+                <rect x="12" y="50" width="76" height="22" rx="6" fill="#0F172A"/>
+                <text id="svgPumpDuty" x="50" y="65" text-anchor="middle" fill="#38BDF8" font-size="11" font-family="monospace" font-weight="bold">PWM 91.5%</text>
+                <text x="50" y="86" text-anchor="middle" fill="#64748B" font-size="9">100Hz / 13.71V</text>
+              </g>
+
+              <!-- P1 量測點標記 (C 接頭) -->
+              <g transform="translate(185, 22)">
+                <rect x="-52" y="0" width="104" height="66" rx="10" fill="#0F172A" stroke="#38BDF8" stroke-width="1.5"/>
+                <text x="0" y="18" text-anchor="middle" fill="#38BDF8" font-size="10" font-weight="bold">P1 進油端 (C頭)</text>
+                <text id="svgP1Val" x="0" y="40" text-anchor="middle" fill="#FFFFFF" font-size="16" font-family="monospace" font-weight="bold">6.59 bar</text>
+                <text x="0" y="56" text-anchor="middle" fill="#94A3B8" font-size="9">DiagBox 讀不到</text>
+                <line x1="0" y1="66" x2="0" y2="90" stroke="#38BDF8" stroke-width="1.5" stroke-dasharray="3,3"/>
+                <circle cx="0" cy="94" r="4" fill="#38BDF8"/>
+              </g>
+
+              <!-- 2. 柴油濾清器 + 電加熱器 (B插頭) -->
+              <g transform="translate(260, 62)">
+                <rect id="filterBox" width="150" height="116" rx="16" fill="#111827" stroke="#F43F5E" stroke-width="2.5"/>
+                <text x="75" y="24" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="bold">柴油濾清器總成</text>
+                <!-- 濾紙波浪意象 -->
+                <path d="M25 45 L35 65 L45 45 L55 65 L65 45 L75 65 L85 45 L95 65 L105 45 L115 65 L125 45" fill="none" id="filterPaperStroke" stroke="#F43F5E" stroke-width="2.5"/>
+                <text id="svgFilterState" x="75" y="84" text-anchor="middle" fill="#FDA4AF" font-size="11" font-weight="bold">濾紙深褐變形阻塞！</text>
+                <!-- B插頭標示 -->
+                <rect x="14" y="92" width="122" height="18" rx="5" fill="#1E293B"/>
+                <text x="75" y="104" text-anchor="middle" fill="#FBBF24" font-size="9.5" font-weight="bold">上蓋 B 插頭：柴油電加熱器</text>
+              </g>
+
+              <!-- P2 量測點標記 (A 接頭) -->
+              <g transform="translate(465, 22)">
+                <rect x="-54" y="0" width="108" height="66" rx="10" fill="#0F172A" stroke="#F43F5E" stroke-width="1.5"/>
+                <text x="0" y="18" text-anchor="middle" fill="#FDA4AF" font-size="10" font-weight="bold">P2 出油端 (A頭)</text>
+                <text id="svgP2Val" x="0" y="40" text-anchor="middle" fill="#F43F5E" font-size="16" font-family="monospace" font-weight="bold">1.89 bar</text>
+                <text x="0" y="56" text-anchor="middle" fill="#94A3B8" font-size="9">與 13C3 同一油軌</text>
+                <line x1="0" y1="66" x2="0" y2="90" stroke="#F43F5E" stroke-width="1.5" stroke-dasharray="3,3"/>
+                <circle cx="0" cy="94" r="4" fill="#F43F5E"/>
+              </g>
+
+              <!-- 3. 13C3 壓力溫度感知器 -->
+              <g transform="translate(530, 145)">
+                <rect x="-48" y="0" width="96" height="72" rx="10" fill="#111827" stroke="#A855F7" stroke-width="1.5"/>
+                <text x="0" y="18" text-anchor="middle" fill="#D8B4FE" font-size="10.5" font-weight="bold">13C3 感知器</text>
+                <text id="svgSensorVolt" x="0" y="37" text-anchor="middle" fill="#FFFFFF" font-size="13" font-family="monospace" font-weight="bold">1.29 V</text>
+                <text id="svgDiagVal" x="0" y="54" text-anchor="middle" fill="#F43F5E" font-size="10" font-family="monospace">ECU: ~2.5 bar</text>
+                <text x="0" y="66" text-anchor="middle" fill="#64748B" font-size="8.5">12C9 訊號 → ECU 31</text>
+                <line x1="0" y1="0" x2="0" y2="-17" stroke="#A855F7" stroke-width="1.5"/>
+              </g>
+
+              <!-- 4. 高壓泵 (IMV) -->
+              <g transform="translate(650, 76)">
+                <rect width="80" height="88" rx="12" fill="#111827" stroke="#10B981" stroke-width="1.5"/>
+                <text x="40" y="24" text-anchor="middle" fill="#34D399" font-size="11" font-weight="bold">高壓泵</text>
+                <text x="40" y="42" text-anchor="middle" fill="#94A3B8" font-size="9.5">IMV 計量閥</text>
+                <text id="svgImvVal" x="40" y="62" text-anchor="middle" fill="#FFFFFF" font-size="11" font-family="monospace" font-weight="bold">12.4%全開</text>
+                <text x="40" y="78" text-anchor="middle" fill="#64748B" font-size="8.5">極限吸油</text>
+              </g>
+
+              <!-- 5. 共軌 Rail -->
+              <g transform="translate(765, 76)">
+                <rect width="45" height="88" rx="10" fill="#111827" stroke="#F59E0B" stroke-width="1.5"/>
+                <text x="22" y="24" text-anchor="middle" fill="#FBBF24" font-size="10.5" font-weight="bold">共軌</text>
+                <text id="svgRailVal" x="22" y="50" text-anchor="middle" fill="#F43F5E" font-size="11" font-family="monospace" font-weight="bold">792</text>
+                <text x="22" y="64" text-anchor="middle" fill="#94A3B8" font-size="8.5">bar</text>
+                <text x="22" y="79" text-anchor="middle" fill="#64748B" font-size="8">目標1830</text>
+              </g>
+            </svg>
+          </div>
+
+          <!-- 柴油濾芯上蓋 B 插頭小教室 -->
+          <div class="mt-2 p-3 rounded-xl bg-slate-900/90 border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-bold shrink-0">技師隨堂考</span>
+              <span class="text-slate-300">柴油濾芯上蓋 <strong class="text-white">B 插頭（黑色 3 腳）</strong>的作用為何？</span>
+            </div>
+            <span class="text-[#00A3E0] font-bold">正解：柴油電加熱器（Electric fuel heater，開電門即供電防結蠟，非含水偵測）</span>
+          </div>
+        </div>
+
+        <!-- 右側 4 欄：當前工況廠長判定結論 -->
+        <div class="lg:col-span-4 bg-[#111827]/95 border border-slate-800 rounded-2xl p-5 shadow-xl flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-2 text-xs font-mono-tech text-[#00A3E0] mb-1">
+              <span>DIAGNOSTIC VERDICT</span>
+            </div>
+            <h3 id="verdictTitle" class="text-base font-black text-white mb-3">
+              判定：柴油濾清器內部堵塞（本案實況）
+            </h3>
+
+            <div class="space-y-3 text-xs text-slate-300 leading-relaxed">
+              <div class="p-3 rounded-xl bg-slate-950 border border-slate-800">
+                <div class="text-slate-400 mb-1">兩點物理量測數據對照：</div>
+                <ul class="space-y-1 font-mono-tech">
+                  <li class="flex justify-between">
+                    <span>P1 濾芯進油壓力：</span>
+                    <span id="panelP1" class="text-sky-400 font-bold">6.599 bar</span>
+                  </li>
+                  <li class="flex justify-between">
+                    <span>P2 濾芯出油壓力：</span>
+                    <span id="panelP2" class="text-rose-400 font-bold">1.897 bar</span>
+                  </li>
+                  <li class="flex justify-between">
+                    <span>13C3 訊號電壓：</span>
+                    <span id="panelVolt" class="text-amber-300 font-bold">1.292 V</span>
+                  </li>
+                </ul>
+              </div>
+
+              <p id="verdictDesc">
+                當我們把 PicoScope 壓力套件從濾芯進油端（C頭）改接到出油端（A頭）後，重踩油門瞬間實體油壓直接掉到 1.89 bar，與 13C3 感知器電壓（1.29V）完全吻合！這證明改裝電腦沒有亂報假帳，而是濾芯內部濾紙嚴重堵塞，大油門高流量時產生高達 4.7 bar 的壓差。更換全新柴油濾芯後，故障徹底排除！
+              </p>
+            </div>
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-slate-800">
+            <div class="text-[11px] text-slate-400 mb-1.5">建議維修處置動作：</div>
+            <div id="verdictAction" class="p-2.5 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 font-bold text-xs">
+              ✓ 立即更換正廠柴油濾清器濾芯，並檢查 B 插頭加熱器接點無融蝕。
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         TAB 04: 最速查修 SOP 決策樹與腳位速查
+         ========================================================= -->
+    <section id="tab-3" class="tab-panel flex-col lg:flex-row gap-5 h-full overflow-y-auto custom-scroll">
+      <!-- 左側：四步最速標準化查修 SOP -->
+      <div class="lg:w-7/12 flex flex-col gap-3">
+        <div class="bg-[#111827]/95 border border-slate-800 rounded-2xl p-5 shadow-xl">
+          <h2 class="text-base font-bold text-white mb-1">廠長實戰心法：如何在 15 分鐘內秒殺低壓油路故障？</h2>
+          <p class="text-xs text-slate-400 mb-4">遇到 P00BA / P0087 進廠，別再盲目拆油箱換油泵！照著這四步邏輯走：</p>
+
+          <div class="space-y-2.5" id="sopAccordion">
+            <!-- Step 1 -->
+            <div class="rounded-xl bg-slate-900/90 border border-[#00A3E0]/50 overflow-hidden">
+              <button onclick="toggleSop(0)" class="w-full p-3.5 text-left flex items-center justify-between cursor-pointer">
+                <div class="flex items-center gap-3">
+                  <span class="px-2 py-0.5 rounded bg-[#00A3E0] text-slate-950 font-mono-tech font-black text-xs">STEP 01</span>
+                  <span class="text-sm font-bold text-white">先看 DiagBox「極限求救指令」，排除軟體誤判</span>
+                </div>
+                <span id="sop-icon-0" class="text-[#00A3E0] font-mono-tech text-xs">▼</span>
+              </button>
+              <div id="sop-body-0" class="px-4 pb-3.5 text-xs text-slate-300 leading-relaxed border-t border-slate-800/80 pt-2.5">
+                連上診斷電腦看凍結資料或動態數據：只要看到 <strong class="text-[#00A3E0]">低壓泵 RCO 逼近 9%（實際出力 91% 上限）</strong> 且 <strong class="text-emerald-400">高壓泵 IMV 全開至 12%</strong>，就代表 ECU 已經偵測到缺油並拚命補償。這時請把 90% 的精力放在「實體油路與供電負載」，千萬別先懷疑改裝程式。
+              </div>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="rounded-xl bg-slate-900/90 border border-slate-800 overflow-hidden">
+              <button onclick="toggleSop(1)" class="w-full p-3.5 text-left flex items-center justify-between cursor-pointer">
+                <div class="flex items-center gap-3">
+                  <span class="px-2 py-0.5 rounded bg-slate-800 text-[#00A3E0] font-mono-tech font-black text-xs">STEP 02</span>
+                  <span class="text-sm font-bold text-white">供電端只做「帶載壓降測試」，一分鐘結案</span>
+                </div>
+                <span id="sop-icon-1" class="text-slate-400 font-mono-tech text-xs">▶</span>
+              </button>
+              <div id="sop-body-1" class="hidden px-4 pb-3.5 text-xs text-slate-300 leading-relaxed border-t border-slate-800/80 pt-2.5">
+                低壓油泵全速運轉時電流最大，拔插頭量靜態電壓完全沒有意義！直接在油泵運轉時量測：<br/>
+                1. 引擎室保險絲兩端跨接量壓降（若超過 0.1V~0.2V 需處理接點氧化）。<br/>
+                2. 直接在油泵接頭（6針黃色接頭 <span class="font-mono-tech text-white">Pin 1 供電 / Pin 6 搭鐵</span>）量測全負載電壓（本案實測 13.71V 正常），確認動力源頭沒問題立刻跳下一關。
+              </div>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="rounded-xl bg-slate-900/90 border border-slate-800 overflow-hidden">
+              <button onclick="toggleSop(2)" class="w-full p-3.5 text-left flex items-center justify-between cursor-pointer">
+                <div class="flex items-center gap-3">
+                  <span class="px-2 py-0.5 rounded bg-slate-800 text-[#00A3E0] font-mono-tech font-black text-xs">STEP 03</span>
+                  <span class="text-sm font-bold text-white">物理壓力表直上「P2 濾芯出油端」，與感知器對帳</span>
+                </div>
+                <span id="sop-icon-2" class="text-slate-400 font-mono-tech text-xs">▶</span>
+              </button>
+              <div id="sop-body-2" class="hidden px-4 pb-3.5 text-xs text-slate-300 leading-relaxed border-t border-slate-800/80 pt-2.5">
+                <strong class="text-amber-300">最高指導原則：要驗證感知器準不準，壓力表必須接在「與感知器同一段油軌」上！</strong><br/>
+                直接接在柴油濾清器出油管（A 接頭，即 13C3 感知器同側），路試重踩油門：若「實體壓力表掉壓」與「DiagBox 讀值掉壓」同步，代表感知器與電腦完全正常，問題 100% 是實體供油不足！
+              </div>
+            </div>
+
+            <!-- Step 4 -->
+            <div class="rounded-xl bg-slate-900/90 border border-slate-800 overflow-hidden">
+              <button onclick="toggleSop(3)" class="w-full p-3.5 text-left flex items-center justify-between cursor-pointer">
+                <div class="flex items-center gap-3">
+                  <span class="px-2 py-0.5 rounded bg-slate-800 text-[#00A3E0] font-mono-tech font-black text-xs">STEP 04</span>
+                  <span class="text-sm font-bold text-white">比對 P1（進油）與 P2（出油）壓差，精準鎖定元件</span>
+                </div>
+                <span id="sop-icon-3" class="text-slate-400 font-mono-tech text-xs">▶</span>
+              </button>
+              <div id="sop-body-3" class="hidden px-4 pb-3.5 text-xs text-slate-300 leading-relaxed border-t border-slate-800/80 pt-2.5">
+                一旦確認 P2 出油端真的掉壓，只要再量一下 P1 進油端（C 接頭）：<br/>
+                • <strong class="text-emerald-400">P1 高（>6 bar）、P2 低（<3 bar）</strong>：巨大壓差證明 <strong class="text-white">柴油濾芯堵塞</strong>。<br/>
+                • <strong class="text-sky-400">P1 與 P2 皆低且無壓差</strong>：問題在濾芯之前（油箱泵本體衰退、油箱粗濾網堵塞或供電迴路異常）。
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 右側：線路圖針腳速查卡 + 廠長結語 -->
+      <div class="lg:w-5/12 flex flex-col gap-4">
+        <div class="bg-[#111827]/95 border border-slate-800 rounded-2xl p-5 shadow-xl">
+          <h3 class="text-sm font-bold text-white mb-3 flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-[#00A3E0]"></span>
+            DCM6.2 關鍵線路與接頭腳位速查表
+          </h3>
+
+          <div class="space-y-3 text-xs">
+            <div class="p-3 rounded-xl bg-slate-950 border border-slate-800">
+              <div class="font-bold text-[#00A3E0] mb-1.5">1211 油箱低壓燃油泵（6 針黃色接頭 6V JN）</div>
+              <div class="grid grid-cols-3 gap-2 font-mono-tech text-[11px]">
+                <div class="p-2 rounded bg-slate-900">
+                  <span class="text-emerald-400 font-bold">Pin 1 (0017A)</span><br/>
+                  <span class="text-slate-300">油泵主供電 (+12V)</span>
+                </div>
+                <div class="p-2 rounded bg-slate-900">
+                  <span class="text-rose-400 font-bold">Pin 2 (14D7)</span><br/>
+                  <span class="text-slate-300">PWM 控制 (ECU 54)</span>
+                </div>
+                <div class="p-2 rounded bg-slate-900">
+                  <span class="text-slate-400 font-bold">Pin 6 (M1211)</span><br/>
+                  <span class="text-slate-300">主搭鐵 (MC30A)</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="p-3 rounded-xl bg-slate-950 border border-slate-800">
+              <div class="font-bold text-purple-400 mb-1.5">13C3 低壓壓力溫度感知器（4 針灰色接頭 4V RG）</div>
+              <div class="grid grid-cols-2 gap-2 font-mono-tech text-[11px]">
+                <div class="p-2 rounded bg-slate-900 flex justify-between">
+                  <span class="text-amber-300">12C8 (5V 電源)</span>
+                  <span class="text-slate-400">→ ECU 52</span>
+                </div>
+                <div class="p-2 rounded bg-slate-900 flex justify-between">
+                  <span class="text-sky-300">12C9 (壓力訊號)</span>
+                  <span class="text-slate-400">→ ECU 31</span>
+                </div>
+                <div class="p-2 rounded bg-slate-900 flex justify-between">
+                  <span class="text-slate-300">12C7 (感知器搭鐵)</span>
+                  <span class="text-slate-400">→ ECU 10</span>
+                </div>
+                <div class="p-2 rounded bg-slate-900 flex justify-between">
+                  <span class="text-emerald-300">12D1 (油溫訊號)</span>
+                  <span class="text-slate-400">→ ECU 72</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 廠長總結 -->
+        <div class="bg-gradient-to-br from-[#00A3E0]/20 via-[#111827] to-[#0B1120] border border-[#00A3E0]/50 rounded-2xl p-5 shadow-xl flex-1 flex flex-col justify-center">
+          <div class="text-xs font-bold text-[#00A3E0] uppercase tracking-widest mb-2">
+            SOROS MASTER DIAGNOSTIC RULE
+          </div>
+          <blockquote class="text-sm sm:text-base font-bold text-white leading-relaxed">
+            「診斷電腦看的是『結果與指令』，物理壓力表量的是『邊界與壓降』。永遠把壓力表接在感知器同一側（濾芯出口），只要『表壓』與『電腦讀值』一致，就別去懷疑電腦改裝；只要濾芯前後出現巨大壓差，答案就寫在濾紙裡。」
+          </blockquote>
+          <div class="mt-3 text-xs text-slate-400 text-right">
+            —— 尚鵬汽車內湖廠長 謝或翰 
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // ==========================================
+    // 1. 分頁籤平滑切換控制
+    // ==========================================
+    function switchTab(index) {
+      const panels = document.querySelectorAll('.tab-panel');
+      const btns = document.querySelectorAll('.tab-btn');
+
+      panels.forEach((panel, idx) => {
+        if (idx === index) {
+          panel.classList.add('active');
+        } else {
+          panel.classList.remove('active');
+        }
+      });
+
+      btns.forEach((btn, idx) => {
+        if (idx === index) {
+          btn.className = 'tab-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 transition-all whitespace-nowrap cursor-pointer bg-[#00A3E0] text-slate-950 shadow-md shadow-sky-500/25';
+          btn.querySelector('span').className = 'font-mono-tech px-1.5 py-0.5 rounded bg-black/20 text-[11px]';
+        } else {
+          btn.className = 'tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 transition-all whitespace-nowrap cursor-pointer bg-slate-900/80 text-slate-400 hover:text-white hover:bg-slate-800 border border-slate-800';
+          btn.querySelector('span').className = 'font-mono-tech px-1.5 py-0.5 rounded bg-slate-800 text-[#00A3E0] text-[11px]';
+        }
+      });
+
+      if (index === 1) {
+        resizePwmCanvas();
+      }
+    }
+
+    // ==========================================
+    // 2. Tab 2: PWM 反向邏輯計算與示波器動畫
+    // ==========================================
+    let currentRco = 9.19;
+    let pwmPhase = 0;
+    let impellerAngle = 0;
+
+    function updatePwmLab(val) {
+      currentRco = parseFloat(val);
+      const actualDuty = Math.max(0, Math.min(100, 100 - currentRco));
+
+      document.getElementById('rcoDisplayVal').textContent = currentRco.toFixed(2) + ' %';
+      document.getElementById('actualDutyVal').textContent = actualDuty.toFixed(2) + ' %';
+
+      const badge = document.getElementById('pumpStatusBadge');
+      const rpmText = document.getElementById('rpmEstText');
+
+      if (actualDuty >= 88) {
+        badge.textContent = '已達 ECU 滿載極限上限（90.8%）！';
+        badge.className = 'text-[10px] text-rose-400 font-bold mt-0.5';
+        rpmText.textContent = '極限全速運轉中';
+      } else if (actualDuty >= 45) {
+        badge.textContent = '正常恆壓閉迴路調節區間';
+        badge.className = 'text-[10px] text-emerald-400 font-bold mt-0.5';
+        rpmText.textContent = '中高速穩定供油';
+      } else {
+        badge.textContent = '低負荷/怠速減壓運轉區間';
+        badge.className = 'text-[10px] text-sky-400 font-bold mt-0.5';
+        rpmText.textContent = '低速省電運轉';
+      }
+    }
+
+    function resetRcoToCase() {
+      const slider = document.getElementById('rcoSlider');
+      slider.value = 9.19;
+      updatePwmLab(9.19);
+    }
+
+    function resizePwmCanvas() {
+      const canvas = document.getElementById('pwmCanvas');
+      if (!canvas) return;
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width > 0 && rect.height > 0) {
+        canvas.width = rect.width * window.devicePixelRatio;
+        canvas.height = rect.height * window.devicePixelRatio;
+      }
+    }
+
+    function drawPwmScope() {
+      const canvas = document.getElementById('pwmCanvas');
+      if (canvas && canvas.width > 0) {
+        const ctx = canvas.getContext('2d');
+        const w = canvas.width;
+        const h = canvas.height;
+        ctx.clearRect(0, 0, w, h);
+
+        // 繪製格線
+        ctx.strokeStyle = 'rgba(30, 41, 59, 0.7)';
+        ctx.lineWidth = 1;
+        const cols = 10;
+        const rows = 4;
+        for (let i = 1; i < cols; i++) {
+          ctx.beginPath();
+          ctx.moveTo((w / cols) * i, 0);
+          ctx.lineTo((w / cols) * i, h);
+          ctx.stroke();
+        }
+        for (let j = 1; j < rows; j++) {
+          ctx.beginPath();
+          ctx.moveTo(0, (h / rows) * j);
+          ctx.lineTo(w, (h / rows) * j);
+          ctx.stroke();
+        }
+
+        // 繪製方波 (100Hz PWM，高電位比例 = 100 - RCO)
+        const actualDutyRatio = (100 - currentRco) / 100;
+        const cycles = 6;
+        const cycleWidth = w / cycles;
+        const highY = h * 0.22;
+        const lowY = h * 0.82;
+
+        ctx.strokeStyle = '#00A3E0';
+        ctx.lineWidth = 2.5 * window.devicePixelRatio;
+        ctx.shadowColor = 'rgba(0, 163, 224, 0.6)';
+        ctx.shadowBlur = 8;
+        ctx.beginPath();
+
+        pwmPhase = (pwmPhase + 1.5) % cycleWidth;
+
+        for (let c = -1; c <= cycles + 1; c++) {
+          const startX = c * cycleWidth - pwmPhase;
+          const highEndX = startX + cycleWidth * actualDutyRatio;
+          const cycleEndX = startX + cycleWidth;
+
+          if (c === -1) {
+            ctx.moveTo(startX, highY);
+          } else {
+            ctx.lineTo(startX, highY);
+          }
+          ctx.lineTo(highEndX, highY);
+          ctx.lineTo(highEndX, lowY);
+          ctx.lineTo(cycleEndX, lowY);
+          ctx.lineTo(cycleEndX, highY);
+        }
+        ctx.stroke();
+        ctx.shadowBlur = 0;
+
+        // 電壓標註
+        ctx.fillStyle = '#94A3B8';
+        ctx.font = `${11 * window.devicePixelRatio}px monospace`;
+        ctx.fillText('13.7V (High)', 10, highY - 6);
+        ctx.fillText('0.0V (GND)', 10, lowY + 14);
+      }
+
+      // 葉輪旋轉動畫
+      const impeller = document.getElementById('impellerIcon');
+      if (impeller) {
+        const speed = ((100 - currentRco) / 100) * 14 + 2;
+        impellerAngle = (impellerAngle + speed) % 360;
+        impeller.style.transform = `rotate(${impellerAngle}deg)`;
+      }
+
+      requestAnimationFrame(drawPwmScope);
+    }
+
+    // ==========================================
+    // 3. Tab 3: P1/P2 邊界隔離模擬器邏輯與粒子動畫
+    // ==========================================
+    const scenarios = [
+      {
+        title: '判定：柴油濾清器內部堵塞（本案實況）',
+        p1: '6.599 bar',
+        p2: '1.897 bar',
+        volt: '1.292 V',
+        diag: 'ECU: ~2.5 bar',
+        imv: '12.4%全開',
+        rail: '792',
+        deltaP: '濾芯前後壓差 ΔP = 4.70 bar (嚴重阻塞)',
+        deltaClass: 'bg-rose-500/20 text-rose-400 border-rose-500/40',
+        filterText: '濾紙深褐變形阻塞！',
+        filterColor: '#F43F5E',
+        p2Color: '#F43F5E',
+        speedP1: 2.8,
+        speedP2: 0.6,
+        desc: '當我們把 PicoScope 壓力套件從濾芯進油端（C頭）改接到出油端（A頭）後，重踩油門瞬間實體油壓直接掉到 1.89 bar，與 13C3 感知器電壓（1.29V）完全吻合！這證明改裝電腦沒有亂報假帳，而是濾芯內部濾紙嚴重堵塞，大油門高流量時產生高達 4.7 bar 的壓差。',
+        action: '✓ 立即更換正廠柴油濾清器濾芯，並檢查 B 插頭加熱器接點無融蝕。'
+      },
+      {
+        title: '判定：低壓泵衰退 / 供電大電流壓降',
+        p1: '2.150 bar',
+        p2: '2.050 bar',
+        volt: '1.330 V',
+        diag: 'ECU: 2.1 bar',
+        imv: '12.4%全開',
+        rail: '850',
+        deltaP: '濾芯前後壓差 ΔP = 0.10 bar (濾芯正常)',
+        deltaClass: 'bg-amber-500/20 text-amber-300 border-amber-500/40',
+        filterText: '濾芯通暢（無壓差）',
+        filterColor: '#10B981',
+        p2Color: '#F43F5E',
+        speedP1: 0.7,
+        speedP2: 0.7,
+        desc: 'P1 進油端與 P2 出油端壓力都低於 3.2 bar，兩者幾乎沒有壓差！這代表濾芯本身沒有堵住，問題出在更上游：油箱低壓泵葉輪衰退、油箱內吸油粗濾網被膠質堵塞，或是 1211 Pin 1 / Pin 6 在全負載大電流下出現嚴重壓降。',
+        action: '✓ 量測油泵接頭 1211 帶載電壓與工作電流，拆檢油箱內粗濾網或更換低壓泵總成。'
+      },
+      {
+        title: '判定：13C3 感知器失真 / ECU 軟體異常',
+        p1: '6.450 bar',
+        p2: '6.300 bar',
+        volt: '1.250 V',
+        diag: 'ECU: 2.4 bar',
+        imv: '38.0%正常',
+        rail: '1830',
+        deltaP: '實體表壓完全充足，但 ECU 讀值失真！',
+        deltaClass: 'bg-purple-500/20 text-purple-300 border-purple-500/40',
+        filterText: '濾芯正常（實體 6.3 bar）',
+        filterColor: '#10B981',
+        p2Color: '#38BDF8',
+        speedP1: 2.8,
+        speedP2: 2.8,
+        desc: '大油門重踩時，接在 P2 出油端的實體壓力表穩穩維持在 6.3 bar 以上，共軌壓力也跟得上目標，唯獨 DiagBox 讀到的低壓油壓掉破 3.2 bar！這才是真正的「電訊假帳」，兇手是 13C3 感知器內部漂移、線路阻抗過高，或 ECU 改裝程式異常。',
+        action: '✓ 檢查 13C3 三線（5V電源/訊號/搭鐵）與 ECU 針腳，更換 13C3 感知器或還原原廠軟體測試。'
+      },
+      {
+        title: '判定：高壓泵磨損 / 噴油嘴內漏過大',
+        p1: '6.200 bar',
+        p2: '5.850 bar',
+        volt: '2.450 V',
+        diag: 'ECU: 5.8 bar',
+        imv: '12.4%全開',
+        rail: '810',
+        deltaP: '低壓迴路完全正常，問題在低壓之後！',
+        deltaClass: 'bg-sky-500/20 text-sky-300 border-sky-500/40',
+        filterText: '濾芯正常（低壓充足）',
+        filterColor: '#10B981',
+        p2Color: '#38BDF8',
+        speedP1: 2.6,
+        speedP2: 2.6,
+        desc: '低壓油路從 P1 到 P2 甚至 DiagBox 讀值都在 5.8 bar 以上非常健康，此時不會報 P00BA，而是報共軌壓力過低（P0087）。既然低壓端已經把足夠的油送到高壓泵門口了，共軌壓力依然崩落，問題就鎖定在高壓泵柱塞磨損或噴油嘴回油量過大洩壓。',
+        action: '✓ 執行四缸噴油嘴回油量測試（量杯法），若回油正常則更換高壓燃油泵總成。'
+      }
+    ];
+
+    let activeScen = scenarios[0];
+    let p1Offsets = [0, 35, 70, 105];
+    let p2Offsets = [0, 60, 120, 180];
+
+    function setScenario(idx) {
+      activeScen = scenarios[idx];
+
+      document.querySelectorAll('.scen-btn').forEach((btn, i) => {
+        if (i === idx) {
+          btn.className = 'scen-btn active p-3 rounded-xl text-left border transition-all cursor-pointer bg-[#00A3E0]/20 border-[#00A3E0] text-white';
+          btn.querySelector('div:first-child').className = 'text-[11px] font-mono-tech text-[#00A3E0] font-bold';
+        } else {
+          btn.className = 'scen-btn p-3 rounded-xl text-left border transition-all cursor-pointer bg-slate-900/90 border-slate-800 text-slate-300 hover:border-slate-600';
+          btn.querySelector('div:first-child').className = 'text-[11px] font-mono-tech text-slate-400 font-bold';
+        }
+      });
+
+      document.getElementById('svgP1Val').textContent = activeScen.p1;
+      document.getElementById('svgP2Val').textContent = activeScen.p2;
+      document.getElementById('svgP2Val').setAttribute('fill', activeScen.p2Color);
+      document.getElementById('svgSensorVolt').textContent = activeScen.volt;
+      document.getElementById('svgDiagVal').textContent = activeScen.diag;
+      document.getElementById('svgImvVal').textContent = activeScen.imv;
+      document.getElementById('svgRailVal').textContent = activeScen.rail;
+
+      const deltaBadge = document.getElementById('deltaPBadge');
+      deltaBadge.textContent = activeScen.deltaP;
+      deltaBadge.className = `px-2.5 py-0.5 rounded-md font-mono-tech font-bold border ${activeScen.deltaClass}`;
+
+      document.getElementById('filterBox').setAttribute('stroke', activeScen.filterColor);
+      document.getElementById('filterPaperStroke').setAttribute('stroke', activeScen.filterColor);
+      const filterStateEl = document.getElementById('svgFilterState');
+      filterStateEl.textContent = activeScen.filterText;
+      filterStateEl.setAttribute('fill', activeScen.filterColor === '#F43F5E' ? '#FDA4AF' : '#6EE7B7');
+
+      document.getElementById('verdictTitle').textContent = activeScen.title;
+      document.getElementById('panelP1').textContent = activeScen.p1;
+      document.getElementById('panelP2').textContent = activeScen.p2;
+      document.getElementById('panelVolt').textContent = activeScen.volt;
+      document.getElementById('verdictDesc').textContent = activeScen.desc;
+      document.getElementById('verdictAction').textContent = activeScen.action;
+    }
+
+    function animateFuelParticles() {
+      const g1 = document.getElementById('particlesP1');
+      const g2 = document.getElementById('particlesP2');
+
+      if (g1 && g2) {
+        let html1 = '';
+        for (let i = 0; i < p1Offsets.length; i++) {
+          p1Offsets[i] = (p1Offsets[i] + activeScen.speedP1) % 135;
+          const cx = 122 + p1Offsets[i];
+          html1 += `<circle cx="${cx}" cy="120" r="4" fill="#38BDF8" opacity="0.9" />`;
+        }
+        g1.innerHTML = html1;
+
+        let html2 = '';
+        const p2Color = activeScen.speedP2 < 1.0 ? '#F43F5E' : '#38BDF8';
+        for (let i = 0; i < p2Offsets.length; i++) {
+          p2Offsets[i] = (p2Offsets[i] + activeScen.speedP2) % 235;
+          const cx = 416 + p2Offsets[i];
+          html2 += `<circle cx="${cx}" cy="120" r="4" fill="${p2Color}" opacity="0.9" />`;
+        }
+        g2.innerHTML = html2;
+      }
+
+      requestAnimationFrame(animateFuelParticles);
+    }
+
+    // ==========================================
+    // 4. Tab 4: SOP 決策樹手風琴展開
+    // ==========================================
+    function toggleSop(idx) {
+      for (let i = 0; i < 4; i++) {
+        const body = document.getElementById(`sop-body-${i}`);
+        const icon = document.getElementById(`sop-icon-${i}`);
+        const card = body.parentElement;
+
+        if (i === idx) {
+          const isHidden = body.classList.contains('hidden');
+          if (isHidden) {
+            body.classList.remove('hidden');
+            icon.textContent = '▼';
+            icon.className = 'text-[#00A3E0] font-mono-tech text-xs';
+            card.classList.add('border-[#00A3E0]/50');
+            card.classList.remove('border-slate-800');
+          } else {
+            body.classList.add('hidden');
+            icon.textContent = '▶';
+            icon.className = 'text-slate-400 font-mono-tech text-xs';
+            card.classList.remove('border-[#00A3E0]/50');
+            card.classList.add('border-slate-800');
+          }
+        } else {
+          body.classList.add('hidden');
+          icon.textContent = '▶';
+          icon.className = 'text-slate-400 font-mono-tech text-xs';
+          card.classList.remove('border-[#00A3E0]/50');
+          card.classList.add('border-slate-800');
+        }
+      }
+    }
+
+    // 初始化啟動
+    window.addEventListener('resize', resizePwmCanvas);
+    window.onload = function () {
+      resizePwmCanvas();
+      updatePwmLab(9.19);
+      setScenario(0);
+      drawPwmScope();
+      animateFuelParticles();
+    };
+  </script>
+</body>
+</html>
