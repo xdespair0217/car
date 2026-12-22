@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>圖只畫了一半：短路查修的邊界與斷離 | Soros 邏輯推演</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f7f5f2;
+      --surface: #ffffff;
+      --navy: #1b2a4a;
+      --navy-soft: #2b3f6b;
+      --gold: #b08d57;
+      --gold-light: #e8dcc8;
+      --text: #22262e;
+      --muted: #5e6675;
+      --border: #dfd9ce;
+      --danger: #9e2a2b;
+      --safe: #2d6a4f;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Noto Serif TC', 'Songti TC', 'PMingLiU', serif;
+      line-height: 1.85;
+      font-size: 17px;
+      padding: 0 0 80px;
+    }
+
+    .topbar {
+      background: var(--navy);
+      color: #f7f5f2;
+      padding: 14px 28px;
+      border-bottom: 3px solid var(--gold);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'Noto Sans TC', sans-serif;
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .topbar .brand { color: var(--gold-light); font-weight: 700; }
+
+    .container {
+      max-width: 880px;
+      margin: 48px auto 0;
+      padding: 0 24px;
+    }
+
+    header.hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 5px solid var(--navy);
+      padding: 44px 40px 36px;
+      margin-bottom: 36px;
+      box-shadow: 0 10px 30px rgba(27, 42, 74, 0.06);
+    }
+
+    .eyebrow {
+      font-family: 'Noto Sans TC', sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      color: var(--gold);
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: 32px;
+      color: var(--navy);
+      line-height: 1.35;
+      margin-bottom: 18px;
+      font-weight: 900;
+    }
+
+    blockquote.lead {
+      border-left: 4px solid var(--gold);
+      padding: 10px 18px;
+      background: #faf8f4;
+      color: var(--navy);
+      font-size: 18px;
+      font-weight: 600;
+      margin: 18px 0 22px;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      padding-top: 18px;
+      border-top: 1px dashed var(--border);
+      font-family: 'Noto Sans TC', sans-serif;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .meta-grid .full-row {
+      grid-column: 1 / -1;
+    }
+    .meta-grid strong { color: var(--navy); }
+
+    section.chapter {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 36px 40px;
+      margin-bottom: 28px;
+      box-shadow: 0 6px 20px rgba(27, 42, 74, 0.04);
+    }
+
+    h2 {
+      font-size: 22px;
+      color: var(--navy);
+      margin-bottom: 18px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--gold-light);
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+    h2 .num {
+      font-family: 'Noto Sans TC', sans-serif;
+      font-size: 13px;
+      background: var(--navy);
+      color: #fff;
+      padding: 2px 9px;
+      border-radius: 2px;
+      letter-spacing: 0.06em;
+    }
+
+    p { margin-bottom: 14px; }
+    ul, ol { margin: 12px 0 16px 22px; }
+    li { margin-bottom: 8px; }
+    code {
+      font-family: Consolas, Monaco, monospace;
+      background: #f0ece3;
+      color: var(--navy);
+      padding: 1px 6px;
+      border-radius: 3px;
+      font-size: 0.9em;
+    }
+
+    /* 圖片卡片與燈箱觸發樣式 */
+    figure.evidence {
+      margin: 22px 0;
+      background: #faf9f6;
+      border: 1px solid var(--border);
+      padding: 12px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    figure.evidence:hover {
+      border-color: var(--gold);
+      box-shadow: 0 8px 22px rgba(27, 42, 74, 0.12);
+      transform: translateY(-2px);
+    }
+    figure.evidence img {
+      width: 100%;
+      height: auto;
+      display: block;
+      cursor: zoom-in;
+      border: 1px solid #e6e1d6;
+      background: #fff;
+    }
+    figure.evidence figcaption {
+      margin-top: 10px;
+      font-family: 'Noto Sans TC', sans-serif;
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .zoom-hint {
+      font-size: 12px;
+      color: var(--gold);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* 歐姆定律表格與計算器 */
+    table.ohm {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 18px 0;
+      font-family: 'Noto Sans TC', sans-serif;
+      font-size: 14px;
+    }
+    table.ohm th, table.ohm td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+    }
+    table.ohm th {
+      background: var(--navy);
+      color: #fff;
+      font-weight: 600;
+    }
+    table.ohm tr.blow td:last-child { color: var(--danger); font-weight: 700; }
+    table.ohm tr.safe td:last-child { color: var(--safe); font-weight: 700; }
+
+    .calc-box {
+      margin-top: 20px;
+      padding: 18px 20px;
+      background: #f3efe7;
+      border-left: 4px solid var(--navy);
+      font-family: 'Noto Sans TC', sans-serif;
+      font-size: 14px;
+    }
+    .calc-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-top: 10px;
+    }
+    .calc-row input {
+      width: 110px;
+      padding: 6px 10px;
+      border: 1px solid #bfb6a6;
+      font-size: 15px;
+      font-family: Consolas, monospace;
+      background: #fff;
+    }
+    .calc-result {
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .path-strip {
+      background: var(--navy);
+      color: #f7f5f2;
+      padding: 14px 18px;
+      font-family: Consolas, Monaco, monospace;
+      font-size: 13.5px;
+      border-radius: 3px;
+      margin: 16px 0;
+      overflow-x: auto;
+      line-height: 1.7;
+    }
+    .path-strip span.arrow { color: var(--gold); margin: 0 6px; }
+
+    blockquote.closing {
+      border-left: 4px solid var(--navy);
+      padding: 14px 20px;
+      background: #f3efe7;
+      color: var(--navy);
+      font-size: 17px;
+      font-weight: 600;
+      margin: 22px 0 6px;
+    }
+
+    /* 全螢幕燈箱 */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(12, 18, 30, 0.92);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 28px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox-inner {
+      position: relative;
+      max-width: 92vw;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .lightbox img {
+      max-width: 92vw;
+      max-height: 78vh;
+      object-fit: contain;
+      border: 2px solid var(--gold);
+      background: #fff;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+    }
+    .lightbox-caption {
+      margin-top: 14px;
+      color: #f7f5f2;
+      font-family: 'Noto Sans TC', sans-serif;
+      font-size: 14px;
+      text-align: center;
+    }
+    .lb-btn {
+      position: fixed;
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.3);
+      font-size: 26px;
+      width: 48px;
+      height: 48px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      transition: background 0.2s;
+    }
+    .lb-btn:hover { background: var(--gold); color: var(--navy); border-color: var(--gold); }
+    .lb-close { top: 20px; right: 24px; font-size: 24px; }
+    .lb-prev { left: 20px; top: 50%; transform: translateY(-50%); }
+    .lb-next { right: 20px; top: 50%; transform: translateY(-50%); }
+
+    @media (max-width: 640px) {
+      header.hero, section.chapter { padding: 24px 20px; }
+      h1 { font-size: 24px; }
+      .lb-prev { left: 8px; }
+      .lb-next { right: 8px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="brand">SOROS 邏輯推演教案</div>
+    <div>2025 ALFA ROMEO STELVIO ・ F51 短路查修</div>
+  </div>
+
+  <main class="container">
+    <header class="hero">
+      <div class="eyebrow">Technical Case Study ・ Electrical Diagnostics</div>
+      <h1>圖只畫了一半：短路查修的邊界與斷離</h1>
+      <blockquote class="lead">
+        「有時候當我們順著正常邏輯查詢，發現好像有不合理的狀況，我們應該思索一下，是不是本身一開始圖紙給我們的訊息，跟我們理解的實際上有落差，而是你手上的線路圖，只畫了你以為有問題的那一半。」
+      </blockquote>
+      <div class="meta-grid">
+        <div><strong>案例標的：</strong>2025 Alfa Romeo Stelvio</div>
+        <div><strong>VIN：</strong>ZARPAHPN4S7E10637</div>
+        <div><strong>側寫視角：</strong>Soros</div>
+        <div class="full-row"><strong>核心現象：</strong>冷氣面板黑屏 F51 (7.5A) 開紅火即秒燒</div>
+      </div>
+    </header>
+
+    <!-- 第一章 -->
+    <section class="chapter">
+      <h2><span class="num">01</span>當「唯一線索」失效之後</h2>
+      <p>面對這台冷氣不冷、中控面板（H080）黑屏、診斷讀不到 M070 的車，我們順著電源查下去，發現車身電腦 <code>M001</code> 上的 <strong>F51 (7.5A)</strong> 保險絲一開紅火插上就立刻燒斷。</p>
+      <p>打開 <code>E60 - 空調控制系統</code> 線路圖，F51 出去走的是 <strong>C 插頭第 18 腳</strong>。照理說把 C 插頭拔掉不燒，兇手就在冷氣系統後端。但實測拔開 C 插頭後開紅火，<strong>F51 居然繼續燒</strong>。</p>
+      <p>在沒有上帝視角的情況下，我們不盲猜 BCM 內部故障，而是逐一斷開 M001 上的其他插頭。當拔到 C 插頭正上方的 <strong>綠色 G 插頭（M001G）</strong> 時，保險絲忽然不燒了。</p>
+
+      <figure class="evidence">
+        <img src="https://xdespair0217.github.io/car/images/A1.png" alt="M001G 綠色插頭位置與針腳示意圖" class="lb-target" data-caption="圖 1｜M001G（綠色插頭）位置與針腳示意圖 — 拔開此插頭後 F51 不再燒斷" />
+        <figcaption>
+          <span><strong>圖 1｜</strong>M001G 綠色插頭位置與針腳示意圖（A1.png）</span>
+          <span class="zoom-hint">點擊放大檢視</span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- 第二章 -->
+    <section class="chapter">
+      <h2><span class="num">02</span>刪去法與歐姆定律：接近 0 Ω 才是硬短路</h2>
+      <p>面對 M001G 裡的十幾條線，先扣除本來就搭鐵的第 1、11 號腳（黑線 <code>N</code>），再用三用電錶量剩下腳位的對地電阻，結果在 <strong>第 8 號腳（LR 藍/紅線）</strong> 量出了接近 0 Ω 的硬短路。</p>
+      <p>以車上 <strong>12V</strong> 計算歐姆定律 $I = V / R$，只要抓住 <strong>1.6 Ω</strong> 這條分界線，瞬間就能看穿哪些數字會秒燒 7.5A 保險絲：</p>
+
+      <table class="ohm">
+        <thead>
+          <tr>
+            <th>對地電阻 (R)</th>
+            <th>12V 瞬間電流 (I)</th>
+            <th>對 F51 (7.5A) 保險絲的結果</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="blow">
+            <td><strong>0.007 Ω</strong></td>
+            <td>約 1,714 A</td>
+            <td>理論極端值（實務上受表筆內阻影響不可能這麼低）</td>
+          </tr>
+          <tr class="blow">
+            <td><strong>0.7 Ω</strong>（尾門實測）</td>
+            <td>約 17.1 A</td>
+            <td>立刻燒斷（扣除表筆內阻後實際電流更高）</td>
+          </tr>
+          <tr>
+            <td><strong>1.6 Ω</strong>（臨界值）</td>
+            <td>7.5 A</td>
+            <td>剛好在熔斷邊緣</td>
+          </tr>
+          <tr class="safe">
+            <td><strong>7 Ω</strong></td>
+            <td>約 1.7 A</td>
+            <td>不會燒斷</td>
+          </tr>
+          <tr class="safe">
+            <td><strong>100.1 Ω</strong>（拔開後）</td>
+            <td>約 0.12 A</td>
+            <td>絕對不會燒斷（硬短路已排除）</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="calc-box">
+        <strong>互動小工具｜12V 短路電流即時換算器</strong>
+        <div class="calc-row">
+          <label for="ohmInput">輸入實測對地電阻 (Ω)：</label>
+          <input type="number" id="ohmInput" step="0.1" min="0.01" value="0.7" />
+          <span class="calc-result" id="ohmOutput">電流約 17.14 A → 會燒斷 7.5A 保險絲</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 第三章 -->
+    <section class="chapter">
+      <h2><span class="num">03</span>順藤摸瓜：從右前下方一路追到尾門</h2>
+      <p>鎖定 <strong>M001G 第 8 號腳</strong> 後，我們一站一站往下追：</p>
+      <ul>
+        <li><strong>第一站：<code>D020B</code> 第 7 號腳</strong> — 位於右前方下方（儀表板與後段線束交接處）的轉接插頭。</li>
+        <li><strong>第二站：<code>D085B</code> 第 3 號腳</strong> — 位於尾門上方過線蛇管旁的扁長 24 孔黑色大插頭。</li>
+      </ul>
+      <p>在「定位故障邊界」的層面上，走到 <strong>D085B</strong> 一拔開，勝負就已分出：插著時對地電阻為 <code>000.7 Ω</code>，拔開隔離後立刻跳升至 <code>100.1 Ω</code>，前段車身主線束全數正常。</p>
+
+      <figure class="evidence">
+        <img src="https://xdespair0217.github.io/car/images/A2.png" alt="D020B 右前方下方轉接插頭" class="lb-target" data-caption="圖 2｜D020B 儀表板／後連接插頭位置與針腳示意圖（右前方下方）" />
+        <figcaption>
+          <span><strong>圖 2｜</strong>D020B 儀表板／後連接插頭位置與針腳示意圖（A2.png）</span>
+          <span class="zoom-hint">點擊放大檢視</span>
+        </figcaption>
+      </figure>
+
+      <figure class="evidence">
+        <img src="https://xdespair0217.github.io/car/images/A3.png" alt="D085B 尾門過線處扁長插頭" class="lb-target" data-caption="圖 3｜D085B 後耦合器／尾門插頭位置與針腳示意圖（尾門過線處）" />
+        <figcaption>
+          <span><strong>圖 3｜</strong>D085B 後耦合器／尾門插頭位置與針腳示意圖（A3.png）</span>
+          <span class="zoom-hint">點擊放大檢視</span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- 第四章 -->
+    <section class="chapter">
+      <h2><span class="num">04</span>最終拼圖：E3093 駐車輔助系統電路圖</h2>
+      <p>當我們從 <code>E60 - 空調控制系統</code> 轉進 <strong><code>E3093 - 駐車輔助系統電路圖</code>（第 2 頁）</strong> 時，真相完全大白：冷氣系統只是共用 F51 的受害者，真正的分支一路經由 <strong>D271</strong>（譯為「牌照燈接線盒」，實為 12 孔公母對接插頭）通往車尾的 <strong>K151 倒車顯影鏡頭</strong>。</p>
+
+      <div class="path-strip">
+        <strong>正電：</strong>M001(F51 7.5A)<span class="arrow">➔</span>G8(LR)<span class="arrow">➔</span>D020B(7, LR)<span class="arrow">➔</span>D085B(3, 轉 R)<span class="arrow">➔</span>D271(3, R)<span class="arrow">➔</span>K151(3, +)<br />
+        <strong>搭鐵：</strong>K151(1, N)<span class="arrow">➔</span>D271(1)<span class="arrow">➔</span>D085B(1)<span class="arrow">➔</span>D020B(8)<span class="arrow">➔</span>C020(車身搭鐵)
+      </div>
+
+      <figure class="evidence">
+        <img src="https://xdespair0217.github.io/car/images/A4.png" alt="E3093 駐車輔助系統電路圖第 2 頁" class="lb-target" data-caption="圖 4｜E3093 駐車輔助系統電路圖（第 2 頁）— 完整呈現 F51 經 D020B / D085B / D271 至 K151" />
+        <figcaption>
+          <span><strong>圖 4｜</strong>E3093 駐車輔助系統電路圖第 2 頁（A4.png）</span>
+          <span class="zoom-hint">點擊放大檢視</span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- 第五章 -->
+    <section class="chapter">
+      <h2><span class="num">05</span>結案與推理總結</h2>
+      <p>回頭梳理整起查修，這其實是一場純粹的刪去法演練：保險絲一開紅火就燒，我們先拔開 <strong>C 插頭</strong>，沒有解決；於是不再執著於冷氣圖面，轉而逐一測試其他插頭，剛好拔到<strong>綠色 G 插頭</strong>時，保險絲不再燒了。</p>
+      <p>順著綠色插頭的線路圖一路往下推演，我們先找到右前方的中繼插頭（<code>D020B</code>），再一路追到後廂尾門裡面的插頭（<code>D085B</code>）。事實上，在沒有上帝視角的現場，<strong>當我們把這顆插頭拔掉、保險絲不再燒斷的那一刻，邏輯上的邊界劃分就已經結束了</strong>——照理說我們甚至不會立刻跳去懷疑後端的倒車鏡頭。</p>
+      <p>但也正是因為謹慎：拔開插頭不燒了，並不代表鏡頭本體一定沒問題，當下我們或許還沒意識到是插頭或線束出了狀況。直到<strong>把插頭插回去、改拔鏡頭卻發現依然照燒</strong>，我們才真正把懷疑收斂回這顆插頭與它的線路本身，仔細端詳之後，才終於揪出腳位與線束上的破綻。</p>
+      <blockquote class="closing">
+        福爾摩斯這麼說的：「當你排除了所有的不可能，剩下的那個無論多麼難以置信，它必然就是真相。」
+      </blockquote>
+    </section>
+  </main>
+
+  <!-- 全螢幕燈箱 -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="圖片放大檢視">
+    <button class="lb-btn lb-close" id="lbClose" title="關閉 (ESC)">&times;</button>
+    <button class="lb-btn lb-prev" id="lbPrev" title="上一張 (←)">&#8249;</button>
+    <div class="lightbox-inner">
+      <img id="lbImg" src="" alt="" />
+      <div class="lightbox-caption" id="lbCaption"></div>
+    </div>
+    <button class="lb-btn lb-next" id="lbNext" title="下一張 (→)">&#8250;</button>
+  </div>
+
+  <script>
+    // 歐姆定律即時計算
+    const ohmInput = document.getElementById('ohmInput');
+    const ohmOutput = document.getElementById('ohmOutput');
+    function updateOhm() {
+      const r = parseFloat(ohmInput.value);
+      if (!r || r <= 0) {
+        ohmOutput.textContent = '請輸入大於 0 的電阻值';
+        ohmOutput.style.color = '#5e6675';
+        return;
+      }
+      const amps = 12 / r;
+      if (amps >= 7.5) {
+        ohmOutput.textContent = `電流約 ${amps.toFixed(2)} A → 會燒斷 7.5A 保險絲`;
+        ohmOutput.style.color = '#9e2a2b';
+      } else {
+        ohmOutput.textContent = `電流約 ${amps.toFixed(2)} A → 不會燒斷 7.5A 保險絲`;
+        ohmOutput.style.color = '#2d6a4f';
+      }
+    }
+    ohmInput.addEventListener('input', updateOhm);
+
+    // 燈箱互動邏輯
+    const targets = Array.from(document.querySelectorAll('.lb-target'));
+    const lightbox = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lbImg');
+    const lbCaption = document.getElementById('lbCaption');
+    let currentIndex = 0;
+
+    function showImage(index) {
+      currentIndex = (index + targets.length) % targets.length;
+      const el = targets[currentIndex];
+      lbImg.src = el.src;
+      lbImg.alt = el.alt;
+      lbCaption.textContent = `${el.dataset.caption || el.alt}（${currentIndex + 1} / ${targets.length}）`;
+      lightbox.classList.add('open');
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+    }
+
+    targets.forEach((img, idx) => {
+      img.addEventListener('click', () => showImage(idx));
+    });
+
+    document.getElementById('lbClose').addEventListener('click', closeLightbox);
+    document.getElementById('lbPrev').addEventListener('click', () => showImage(currentIndex - 1));
+    document.getElementById('lbNext').addEventListener('click', () => showImage(currentIndex + 1));
+
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (!lightbox.classList.contains('open')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') showImage(currentIndex - 1);
+      if (e.key === 'ArrowRight') showImage(currentIndex + 1);
+    });
+  </script>
+</body>
+</html>
