@@ -372,6 +372,74 @@
             </div>
           </section>
 
+          <!-- 新增獨立第六章：5W 試燈串聯限流與直白判讀 -->
+          <section id="v1-ch6" class="scroll-mt-24 space-y-5">
+            <h2 class="text-xl sm:text-2xl font-black text-navyDeep flex items-baseline gap-3 border-b-2 border-copper/45 pb-2">
+              <span class="font-mono text-copper text-lg">06</span>
+              <span>現場補充：為什麼用 5W 試燈、不用 LED 測電筆？（國中生直白版）</span>
+            </h2>
+            <p>
+              前面提到查細線迴路時可以用試燈泡串聯代替保險絲，實務上針對 <strong>F51（7.5A）</strong> 這種細線供電，建議優先使用 <strong>12V 5W 鎢絲小燈泡</strong>（例如 T10／牌照燈泡），而不是 21W 大燈泡，更不能用一般 LED 測電筆。
+            </p>
+
+            <div class="rounded-xl bg-paperDark/85 border border-copper/45 p-5 space-y-3 text-sm sm:text-base">
+              <div class="font-bold text-navyDeep">一、0.42A 跟 28.8 Ω 是怎麼算出來的？（以車上 12V 計算）</div>
+              <ul class="list-disc pl-5 space-y-1.5 text-slate-800">
+                <li><strong>先算電流：</strong>瓦數 ÷ 電壓 ＝ 電流 ➔ <span class="font-mono font-bold text-navyDeep">5W ÷ 12V ≈ 0.42A</span>（代表這顆燈泡吃滿 12V 全亮時，最多只放 0.42 安培過去）。</li>
+                <li><strong>再算電阻：</strong>電壓 ÷ 電流 ＝ 電阻 ➔ <span class="font-mono font-bold text-navyDeep">12V ÷ 0.4167A ≈ 28.8 Ω</span>（代表燈泡本身自帶約 28.8 歐姆的阻力）。</li>
+                <li><strong>串聯相加的效果：</strong>把它插在 F51 保險絲座兩孔之間，就算後端死短路只剩 0 Ω（或實測的 0.6 Ω），總電阻加起來還是有 <span class="font-mono font-bold text-navyDeep">28.8 + 0.6 = 29.4 Ω</span>，電流被死死卡在 0.42A，細線束與電腦都不會燒。</li>
+              </ul>
+            </div>
+
+            <div class="overflow-x-auto rounded-xl border border-stone-300 shadow-sm">
+              <table class="w-full text-left border-collapse font-sans text-xs sm:text-sm">
+                <thead>
+                  <tr class="bg-navy text-paper">
+                    <th class="px-4 py-3 font-semibold">測試工具</th>
+                    <th class="px-4 py-3 font-semibold">內阻 / 上限電流 (12V)</th>
+                    <th class="px-4 py-3 font-semibold">適用情境與原因</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-stone-200 bg-white">
+                  <tr class="bg-emerald-50/70">
+                    <td class="px-4 py-3 font-bold text-emerald-900">5W 鎢絲燈泡（推薦）</td>
+                    <td class="px-4 py-3 font-mono font-bold text-emerald-900">約 28.8 Ω / 0.42A</td>
+                    <td class="px-4 py-3 text-slate-800">適合 <strong>5A～10A 小保險絲與 0.35～0.5 mm² 細線束</strong>，限流保護最安全、反差最明顯。</td>
+                  </tr>
+                  <tr>
+                    <td class="px-4 py-3 font-semibold text-navyDeep">21W 鎢絲燈泡</td>
+                    <td class="px-4 py-3 font-mono text-navyDeep">約 6.86 Ω / 1.75A</td>
+                    <td class="px-4 py-3 text-slate-700">適合 <strong>15A 以上大保險絲、粗線束或馬達類</strong>，避免正常負載把燈泡點亮造成誤判。</td>
+                  </tr>
+                  <tr class="bg-red-50/60">
+                    <td class="px-4 py-3 font-semibold text-red-900">一般 LED 測電筆</td>
+                    <td class="px-4 py-3 font-mono text-red-900">數千 Ω / 約 0.005A</td>
+                    <td class="px-4 py-3 text-slate-700"><strong>不適合取代保險絲跨接：</strong>太敏感，待機微電流就會亮，分不清正常耗電與硬短路，且後端吃不到電。</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="rounded-xl border-l-4 border-red-700 bg-red-50/80 p-5">
+                <div class="font-bold text-red-900 mb-1.5">刺眼全亮 ＝ 短路還在</div>
+                <p class="text-sm text-red-950 leading-relaxed">
+                  電線磨破直通車殼（接近 0 Ω），後面沒有任何東西跟燈泡分電，<strong>12V 推力 100% 全部壓在 5W 燈泡身上</strong>，所以它會火力全開、非常刺眼，直接當成視覺警報。
+                </p>
+              </div>
+              <div class="rounded-xl border-l-4 border-emerald-700 bg-emerald-50/80 p-5">
+                <div class="font-bold text-emerald-950 mb-1.5">微亮暗紅 / 不亮 ＝ 短路已排除</div>
+                <p class="text-sm text-emerald-900 leading-relaxed">
+                  現在 12V 是燈泡跟冷氣面板、倒車鏡頭一起分；開紅火若僅微亮或熄滅，且搖動尾門線束<strong>不再突然變刺眼全亮</strong>，就代表這段線已經修好了。
+                </p>
+              </div>
+            </div>
+
+            <div class="rounded-xl bg-amber-50/90 border border-copper/50 p-5 text-sm text-navyDeep leading-relaxed">
+              <strong>提醒（插上 5W 試燈時，冷氣面板會作動嗎？）：</strong>通常<strong>不會正常作動</strong>。因為 5W 試燈泡就像一顆「會發光的限流保險絲」，它會把電流卡在 0.42A 以內，冷氣面板與模組可能吃不飽而無法正常開機。確認搖線束不再全亮後，<strong>務必拔掉 5W 試燈、插回全新的 7.5A 保險絲</strong>，冷氣面板與倒車顯影才會恢復正常運作。
+            </div>
+          </section>
+
           <footer class="pt-8 border-t border-stone-300 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-slate-500 font-mono">
             <div>《圖只畫了一半：硬短路查修的邊界與斷離》｜完整教案版</div>
             <div>側寫：Soros</div>
